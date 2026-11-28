@@ -595,12 +595,18 @@
     }
 
     /* Cardio Timer Mini */
+    .cardio-presets {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
     .cardio-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 8px;
       background: var(--surface-2);
       padding: 10px 12px;
       border-radius: 10px;
@@ -866,11 +872,11 @@
     <div class="tabs">
       <button id="tabA" class="tab-btn active" onclick="selectWorkout('A')">
         <span class="tab-title">SEDUTA A</span>
-        <span id="tabASub" class="tab-sub">Orizzontale · Leg Press · Tricipiti & Addome</span>
+        <span id="tabASub" class="tab-sub">Leg Press · Chest · Rematore · Tricipiti</span>
       </button>
       <button id="tabB" class="tab-btn" onclick="selectWorkout('B')">
         <span class="tab-title">SEDUTA B</span>
-        <span id="tabBSub" class="tab-sub">Verticale · Goblet Squat · Carry & Braccia</span>
+        <span id="tabBSub" class="tab-sub">Squat · Spalle · Lat · Alzate & Bicipiti</span>
       </button>
     </div>
 
@@ -892,14 +898,19 @@
     <!-- Phase Final: Cardio (Simone only) -->
     <div id="cardioSection" class="section-card">
       <div class="section-header">
-        <h2 class="section-title">Cardio Finale · Borg 12–14</h2>
-        <span class="chip">15 Minuti</span>
+        <h2 class="section-title">Cardio Finale · Borg 12–13</h2>
+        <span class="chip">5–10 Min (Opzionale)</span>
       </div>
       <div style="font-size: var(--fs-small); color: var(--muted);">
-        Tapis roulant in salita (4–6%, 4.5–5.5 km/h) o Cyclette. <strong>Test del parlato:</strong> devi riuscire a dire una frase di 4–5 parole ma non a parlare fluido.
+        Camminata in salita (3–5%, 4.5–5 km/h) o Cyclette leggera. <strong>Giorni di lavoro in cucina:</strong> bastano <strong>5–8 min</strong> (o saltalo se sei molto stanco: il dimagrimento è già coperto da dieta e turno).
+      </div>
+      <div class="cardio-presets">
+        <button class="d-btn" onclick="setCardioDuration(300)">5 min</button>
+        <button class="d-btn" onclick="setCardioDuration(480)">8 min (Std)</button>
+        <button class="d-btn" onclick="setCardioDuration(600)">10 min</button>
       </div>
       <div class="cardio-controls">
-        <div id="cardioDisplay" class="cardio-time">15:00</div>
+        <div id="cardioDisplay" class="cardio-time">08:00</div>
         <div style="display:flex; gap:6px;">
           <button id="cardioStartBtn" class="d-btn primary" style="padding:8px 14px;" onclick="toggleCardio()">Avvia</button>
           <button class="d-btn" style="padding:8px 12px;" onclick="resetCardio()">Reset</button>
@@ -975,13 +986,114 @@
       { id: "mob2", title: "2. Avvicinamento Spalle (1 serie × 6–8 rip)", desc: "Esegui 6–8 ripetizioni lente con metà peso sul primo esercizio della parte alta per scaldare la cuffia dei rotatori." }
     ];
 
+    // --- SHARED EXERCISE LIBRARY (ALIGNED STATIONS FOR SIMONE & LEONE) ---
+    const EX_DEFS = {
+      A_1A: {
+        code: "1A", name: "Leg Press (Macchina)", unitLabel: "rip",
+        videos: [{ label: "Video (59s)", url: "https://www.youtube.com/watch?v=nDh_BlnLCGc" }],
+        setup: "Schienale regolato per avere 90° alle ginocchia in partenza. Piedi larghezza spalle sulla pedana, punte leggermente in fuori.",
+        exec: "Spingi la pedana espirando senza bloccare del tutto le ginocchia a fine corsa. Scendi in 3 secondi inspirando fino a portare le cosce vicino al busto.",
+        err: "Alzare il sedere o staccare la bassa schiena dallo schienale a fine discesa."
+      },
+      A_1B: {
+        code: "1B", name: "Seated Leg Curl (Femorali Seduto)", unitLabel: "rip",
+        videos: [{ label: "Video (19s)", url: "https://www.youtube.com/watch?v=xdbEG3xGLI8" }],
+        setup: "Allinea il perno della macchina con il centro del ginocchio. Cuscino ben saldo sulle cosce, rullo appena sopra i talloni.",
+        exec: "Piega le gambe portando i talloni sotto il sedile espirando. Ferma 1 secondo, poi risali frenando il peso per 3 secondi.",
+        err: "Slanciarsi in avanti con il busto o far sbattere i pesi a fine corsa."
+      },
+      A_2A: {
+        code: "2A", name: "Chest Press (Macchina)", unitLabel: "rip",
+        videos: [{ label: "Video (14s)", url: "https://www.youtube.com/watch?v=YXjhMV7uz4c" }],
+        setup: "Sedile regolato con le maniglie all'altezza del centro del petto (mai alle spalle). Scapole appoggiate, spalle basse.",
+        exec: "Spingi in avanti espirando fino a quasi distendere i gomiti. Torna indietro in 3 secondi inspirando.",
+        err: "Alzare le spalle verso le orecchie durante la spinta o staccare le scapole."
+      },
+      A_2B: {
+        code: "2B", name: "Rematore con Manubrio su Panca", unitLabel: "rip",
+        videos: [{ label: "Video (19s)", url: "https://www.youtube.com/watch?v=qN54-QNO1eQ" }],
+        setup: "Ginocchio e mano dello stesso lato appoggiati su panca piana, schiena piatta parallela al suolo, altro piede ben piantato a terra.",
+        exec: "Tira il manubrio verso l'anca (non verso la spalla) con gomito vicino al fianco espirando. Ferma 1 sec in alto, scendi in 3 secondi.",
+        err: "Ruotare il busto o dare strattoni con la zona lombare per alzare il peso."
+      },
+      A_3A: {
+        code: "3A", name: "Face Pull ai Cavi (Postura Spalle)", unitLabel: "rip",
+        videos: [{ label: "Video (16s)", url: "https://www.youtube.com/watch?v=pB9qVPwWp1I" }],
+        setup: "Carrucola all'altezza del viso con corda doppia. Afferra con i pollici rivolti verso di te, due passi indietro, braccia tese.",
+        exec: "Tira la corda verso la fronte allargando i gomiti e ruotando indietro i polsi (mani ai lati delle orecchie) espirando. Torna in 3 secondi.",
+        err: "Tirare verso il petto o inarcare la schiena all'indietro."
+      },
+      A_3B: {
+        code: "3B", name: "Pushdown Tricipiti al Cavo", unitLabel: "rip",
+        videos: [{ label: "Pushdown (30s)", url: "https://www.youtube.com/watch?v=NvZKjiZ8NYc" }],
+        setup: "Al cavo alto con barra o corda, busto leggermente inclinato avanti e gomiti bloccati lungo i fianchi.",
+        exec: "Estendi completamente gli avambracci verso il basso espirando. Risali controllando il peso in 3 secondi tenendo i gomiti immobili.",
+        err: "Muovere i gomiti avanti e indietro o spingere col peso del corpo."
+      },
+      A_4: {
+        code: "4", name: "Ab Crunch (Macchina o Cavo Alto)", unitLabel: "rip",
+        videos: [
+          { label: "Macchina (19s)", url: "https://www.youtube.com/watch?v=mnRhbUB3Fjs" },
+          { label: "Cavo (15s)", url: "https://www.youtube.com/watch?v=dkGwcfo9zto" }
+        ],
+        setup: "Alla macchina: allinea il perno al centro del busto. Al cavo alto: corda ai lati della testa con fianchi fermi.",
+        exec: "Arrotola la parte alta della schiena avvicinando lo sterno all'ombelico ed espirando a fondo. Risali frenando il peso in 3 secondi.",
+        err: "Tirare con le braccia o chiudere solo le anche mantenendo la schiena dritta."
+      },
+      B_1A: {
+        code: "1A", name: "Goblet Squat con Manubrio", unitLabel: "rip",
+        videos: [{ label: "Video (22s)", url: "https://www.youtube.com/watch?v=lRYBbchqxtI" }],
+        setup: "Tieni un manubrio verticale davanti al petto con entrambe le mani sotto il disco superiore. Piedi poco più larghi delle spalle.",
+        exec: "Scendi in 3 secondi inspirando piegando ginocchia e anche con petto alto e talloni a terra. Risali spingendo sui talloni ed espirando.",
+        err: "Sollevare i talloni da terra o far cadere le ginocchia verso l'interno."
+      },
+      B_1B: {
+        code: "1B", name: "Lying Leg Curl (Femorali Sdraiato)", unitLabel: "rip",
+        videos: [{ label: "Video (21s)", url: "https://www.youtube.com/watch?v=uNPWyzhzbBI" }],
+        setup: "Sdraiati a pancia in giù con le rotule appena fuori dal bordo inferiore della panca e il rullo appoggiato dietro le caviglie.",
+        exec: "Porta i talloni verso i glutei espirando in 1–2 sec, ferma 1 secondo, ridiscendi in 3 secondi mantenendo il bacino premuto sul cuscino.",
+        err: "Sollevare il bacino inarcando la zona lombare mentre pieghi le gambe."
+      },
+      B_2A: {
+        code: "2A", name: "Shoulder Press (Macchina)", unitLabel: "rip",
+        videos: [{ label: "Video (11s)", url: "https://www.youtube.com/watch?v=GcY6TZxfS0k" }],
+        setup: "Sedile regolato con le maniglie all'altezza delle spalle. Schiena e testa ben appoggiate allo schienale, gomiti leggermente in avanti.",
+        exec: "Spingi le maniglie verso l'alto espirando senza bloccare del tutto i gomiti in cima. Scendi in 3 secondi inspirando fino al livello delle orecchie.",
+        err: "Alzare le spalle verso le orecchie o staccare la bassa schiena dallo schienale."
+      },
+      B_2B: {
+        code: "2B", name: "Lat Pulldown (Tirata Verticale)", unitLabel: "rip",
+        videos: [{ label: "Video (48s)", url: "https://www.youtube.com/watch?v=hnSqbBk15tw" }],
+        setup: "Blocca bene le cosce sotto il cuscino. Presa poco più larga delle spalle (o maniglia neutra triangolare). Petto aperto verso l'alto.",
+        exec: "Tira la sbarra fino alla parte alta dello sterno portando i gomiti verso il basso ed espirando. Risali in 3 secondi inspirando.",
+        err: "Dondolare eccessivamente indietro con la schiena o tirare la sbarra dietro la nuca."
+      },
+      B_3A: {
+        code: "3A", name: "Alzate Laterali con Manubri", unitLabel: "rip",
+        videos: [{ label: "Video (23s)", url: "https://www.youtube.com/watch?v=xyK8UiC-BUw" }],
+        setup: "In piedi (o seduto su panca), manubri lungo i fianchi con gomiti leggermente flessi e spalle abbassate lontano dalle orecchie.",
+        exec: "Solleva i manubri lateralmente fino all'altezza delle spalle (non oltre) guidando con i gomiti ed espirando. Scendi controllando in 3 secondi.",
+        err: "Slanciare la schiena, alzare i trapezi verso il collo o superare la linea delle spalle."
+      },
+      B_3B: {
+        code: "3B", name: "Curl Bicipiti Manubri + Calf Raise", unitLabel: "rip",
+        videos: [
+          { label: "Curl (15s)", url: "https://www.youtube.com/watch?v=iui51E31sX8" },
+          { label: "Polpacci (57s)", url: "https://www.youtube.com/watch?v=baEXLy09Ncc" }
+        ],
+        setup: "In piedi, manubri ai fianchi. Subito dopo il curl, passa alla macchina polpacci (o gradino/Leg Press) con avampiedi in appoggio.",
+        exec: "Curl: piega i gomiti ruotando i palmi in alto ed espirando, scendi in 3 sec. Polpacci: spingi sulle punte espirando, ferma 1s, scendi in 3s.",
+        err: "Slanciare la schiena nel curl o rimbalzare velocemente sui polpacci."
+      }
+    };
+
     // --- PROFILES & WORKOUT DATA ---
     const PROFILES_DATA = {
       simone: {
         label: "Simone",
         sub: "Profilo Simone · Forza & Resistenza",
-        tabASub: "Orizzontale · Leg Press · Tricipiti & Addome",
-        tabBSub: "Verticale · Goblet Squat · Carry & Braccia",
+        tabASub: "Leg Press · Chest · Rematore · Tricipiti & Addome",
+        tabBSub: "Goblet Squat · Spalle · Lat · Alzate & Braccia",
         breathNote: "<strong>Regola d'oro (Simone):</strong> Soffia fuori l'aria mentre spingi/tiri, inspira mentre scendi in <strong>3 sec</strong>. Mai trattenere il fiato (no Valsalva). Fermati sempre a <strong>1–2 rip</strong> dal cedimento tecnico (zero cedimento forzato).",
         mobTitle: "Fase 0 · Riscaldamento Condiviso (5 min)",
         mobilityItems: SHARED_MOBILITY,
@@ -991,75 +1103,30 @@
         rulesHtml: `
           <p style="margin:0 0 8px 0;"><strong>1. Peso & Margine (1–2 RIR):</strong> Scegli un carico con cui arrivi al numero previsto di ripetizioni fermandoti <strong>1–2 rip prima</strong> che il movimento rallenti eccessivamente o perda pulizia. Nessun cedimento estremo.</p>
           <p style="margin:0 0 8px 0;"><strong>2. Doppia Progressione:</strong> Aumenta prima le ripetizioni. Quando chiudi il massimo previsto in <strong>entrambe le serie</strong> con 3 sec di discesa e margine pulito, aumenta il peso (+1/+2.5 kg parte alta, +2.5/+5 kg gambe) e riparti dal minimo.</p>
-          <p style="margin:0;"><strong>3. Giorni Wegovy / Lavoro in Cucina:</strong> Se arrivi stanco o con poco apporto calorico, fermati a 2–3 RIR o riduci i pesi del 10–15% curando solo il controllo.</p>
+          <p style="margin:0;"><strong>3. Giorni Wegovy / Lavoro in Cucina:</strong> Se arrivi stanco o con poco apporto calorico, fermati a 2–3 RIR, riduci il cardio a 5 minuti (o saltalo) e cura solo il controllo.</p>
         `,
         workouts: {
           A: [
             {
               pair: "Coppia 1 · Gambe (Alterna 1A e 1B · Pausa 60s)",
               items: [
-                {
-                  id: "S_A_1A", code: "1A", name: "Leg Press (Macchina)", sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 40,
-                  videos: [{ label: "Video (59s)", url: "https://www.youtube.com/watch?v=nDh_BlnLCGc" }],
-                  setup: "Schienale regolato per avere 90° alle ginocchia in partenza. Piedi larghezza spalle sulla pedana, punte leggermente in fuori.",
-                  exec: "Spingi la pedana espirando senza bloccare del tutto le ginocchia a fine corsa. Scendi in 3 secondi inspirando fino a portare le cosce vicino al busto.",
-                  err: "Alzare il sedere o staccare la bassa schiena dallo schienale a fine discesa."
-                },
-                {
-                  id: "S_A_1B", code: "1B", name: "Seated Leg Curl (Femorali Seduto)", sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 25,
-                  videos: [{ label: "Video (19s)", url: "https://www.youtube.com/watch?v=xdbEG3xGLI8" }],
-                  setup: "Allinea il perno della macchina con il centro del ginocchio. Cuscino ben saldo sulle cosce, rullo appena sopra i talloni.",
-                  exec: "Piega le gambe portando i talloni sotto il sedile espirando. Ferma 1 secondo, poi risali frenando il peso per 3 secondi.",
-                  err: "Slanciarsi in avanti con il busto o far sbattere i pesi a fine corsa."
-                }
+                { id: "S_A_1A", ...EX_DEFS.A_1A, sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 40 },
+                { id: "S_A_1B", ...EX_DEFS.A_1B, sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 25 }
               ]
             },
             {
               pair: "Coppia 2 · Torace & Dorso (Alterna 2A e 2B · Pausa 60s)",
               items: [
-                {
-                  id: "S_A_2A", code: "2A", name: "Chest Press (Macchina)", sets: 2, minReps: 8, maxReps: 10, stepKg: 2.5, defaultKg: 25,
-                  videos: [{ label: "Video (14s)", url: "https://www.youtube.com/watch?v=YXjhMV7uz4c" }],
-                  setup: "Sedile regolato con le maniglie all'altezza del centro del petto (mai alle spalle). Scapole appoggiate, spalle basse.",
-                  exec: "Spingi in avanti espirando fino a quasi distendere i gomiti. Torna indietro in 3 secondi inspirando.",
-                  err: "Alzare le spalle verso le orecchie durante la spinta o staccare le scapole."
-                },
-                {
-                  id: "S_A_2B", code: "2B", name: "Rematore con Manubrio su Panca", sets: 2, minReps: 8, maxReps: 10, stepKg: 1, defaultKg: 12,
-                  videos: [{ label: "Video (19s)", url: "https://www.youtube.com/watch?v=qN54-QNO1eQ" }],
-                  setup: "Ginocchio e mano dello stesso lato appoggiati su panca piana, schiena piatta parallela al suolo, altro piede ben piantato a terra.",
-                  exec: "Tira il manubrio verso l'anca (non verso la spalla) con gomito vicino al fianco espirando. Ferma 1 sec in alto, scendi in 3 secondi.",
-                  err: "Ruotare il busto o dare strattoni con la zona lombare per alzare il peso."
-                }
+                { id: "S_A_2A", ...EX_DEFS.A_2A, sets: 2, minReps: 8, maxReps: 10, stepKg: 2.5, defaultKg: 25 },
+                { id: "S_A_2B", ...EX_DEFS.A_2B, sets: 2, minReps: 8, maxReps: 10, stepKg: 1, defaultKg: 12 }
               ]
             },
             {
               pair: "Coppia 3 · Spalle, Tricipiti & Addome (Pausa 45–60s)",
               items: [
-                {
-                  id: "S_A_3A", code: "3A", name: "Face Pull ai Cavi (Cuffia Rotatori)", sets: 2, minReps: 12, maxReps: 15, stepKg: 1.25, defaultKg: 10,
-                  videos: [{ label: "Video (16s)", url: "https://www.youtube.com/watch?v=pB9qVPwWp1I" }],
-                  setup: "Carrucola all'altezza del viso con corda doppia. Afferra con i pollici rivolti verso di te, due passi indietro, braccia tese.",
-                  exec: "Tira la corda verso la fronte allargando i gomiti e ruotando indietro i polsi (mani ai lati delle orecchie) espirando. Torna in 3 secondi.",
-                  err: "Tirare verso il petto o inarcare la schiena all'indietro."
-                },
-                {
-                  id: "S_A_3B", code: "3B", name: "Pushdown Tricipiti al Cavo", sets: 2, minReps: 12, maxReps: 15, stepKg: 1.25, defaultKg: 15,
-                  videos: [{ label: "Pushdown (30s)", url: "https://www.youtube.com/watch?v=NvZKjiZ8NYc" }],
-                  setup: "Al cavo alto con barra o corda, busto leggermente inclinato avanti e gomiti bloccati lungo i fianchi.",
-                  exec: "Estendi completamente gli avambracci verso il basso espirando. Risali controllando il peso in 3 secondi tenendo i gomiti immobili.",
-                  err: "Muovere i gomiti avanti e indietro o spingere col peso del corpo."
-                },
-                {
-                  id: "S_A_4", code: "4", name: "Ab Crunch (Macchina o Cavo Alto)", sets: 2, minReps: 10, maxReps: 15, stepKg: 2.5, defaultKg: 15,
-                  videos: [
-                    { label: "Macchina (19s)", url: "https://www.youtube.com/watch?v=mnRhbUB3Fjs" },
-                    { label: "Cavo (15s)", url: "https://www.youtube.com/watch?v=dkGwcfo9zto" }
-                  ],
-                  setup: "Alla macchina: allinea il perno al centro del busto. Al cavo alto: corda ai lati della testa con fianchi fermi.",
-                  exec: "Arrotola la parte alta della schiena avvicinando lo sterno all'ombelico ed espirando a fondo. Risali frenando il peso in 3 secondi.",
-                  err: "Tirare con le braccia o chiudere solo le anche mantenendo la schiena dritta."
-                }
+                { id: "S_A_3A", ...EX_DEFS.A_3A, sets: 2, minReps: 12, maxReps: 15, stepKg: 1.25, defaultKg: 10 },
+                { id: "S_A_3B", ...EX_DEFS.A_3B, sets: 2, minReps: 12, maxReps: 15, stepKg: 1.25, defaultKg: 15 },
+                { id: "S_A_4", ...EX_DEFS.A_4, sets: 2, minReps: 10, maxReps: 15, stepKg: 2.5, defaultKg: 15 }
               ]
             }
           ],
@@ -1067,61 +1134,22 @@
             {
               pair: "Coppia 1 · Gambe Funzionali (Alterna 1A e 1B · Pausa 60s)",
               items: [
-                {
-                  id: "S_B_1A", code: "1A", name: "Goblet Squat con Manubrio", sets: 2, minReps: 10, maxReps: 12, stepKg: 2, defaultKg: 12,
-                  videos: [{ label: "Video (22s)", url: "https://www.youtube.com/watch?v=lRYBbchqxtI" }],
-                  setup: "Tieni un manubrio verticale davanti al petto con entrambe le mani sotto il disco superiore. Piedi poco più larghi delle spalle.",
-                  exec: "Scendi in 3 secondi inspirando piegando ginocchia e anche con petto alto e talloni a terra. Risali spingendo sui talloni ed espirando.",
-                  err: "Sollevare i talloni da terra o far cadere le ginocchia verso l'interno."
-                },
-                {
-                  id: "S_B_1B", code: "1B", name: "Lying Leg Curl (Femorali Sdraiato)", sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 20,
-                  videos: [{ label: "Video (21s)", url: "https://www.youtube.com/watch?v=uNPWyzhzbBI" }],
-                  setup: "Sdraiati a pancia in giù con le rotule appena fuori dal bordo inferiore della panca e il rullo appoggiato dietro le caviglie.",
-                  exec: "Porta i talloni verso i glutei espirando in 1–2 sec, ferma 1 secondo, ridiscendi in 3 secondi mantenendo il bacino premuto sul cuscino.",
-                  err: "Sollevare il bacino inarcando la zona lombare mentre pieghi le gambe."
-                }
+                { id: "S_B_1A", ...EX_DEFS.B_1A, sets: 2, minReps: 10, maxReps: 12, stepKg: 2, defaultKg: 12 },
+                { id: "S_B_1B", ...EX_DEFS.B_1B, sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 20 }
               ]
             },
             {
               pair: "Coppia 2 · Spinta & Tirata Verticale (Alterna 2A e 2B · Pausa 60s)",
               items: [
-                {
-                  id: "S_B_2A", code: "2A", name: "Shoulder Press (Macchina)", sets: 2, minReps: 8, maxReps: 10, stepKg: 2.5, defaultKg: 15,
-                  videos: [{ label: "Video (11s)", url: "https://www.youtube.com/watch?v=GcY6TZxfS0k" }],
-                  setup: "Sedile regolato con le maniglie all'altezza delle spalle. Schiena e testa ben appoggiate allo schienale, gomiti leggermente in avanti.",
-                  exec: "Spingi le maniglie verso l'alto espirando senza bloccare del tutto i gomiti in cima. Scendi in 3 secondi inspirando fino al livello delle orecchie.",
-                  err: "Alzare le spalle verso le orecchie o staccare la bassa schiena dallo schienale."
-                },
-                {
-                  id: "S_B_2B", code: "2B", name: "Lat Pulldown (Tirata Verticale)", sets: 2, minReps: 8, maxReps: 12, stepKg: 2.5, defaultKg: 30,
-                  videos: [{ label: "Video (48s)", url: "https://www.youtube.com/watch?v=hnSqbBk15tw" }],
-                  setup: "Blocca bene le cosce sotto il cuscino. Presa poco più larga delle spalle (o maniglia neutra triangolare). Petto aperto verso l'alto.",
-                  exec: "Tira la sbarra fino alla parte alta dello sterno portando i gomiti verso il basso ed espirando. Risali in 3 secondi inspirando.",
-                  err: "Dondolare eccessivamente indietro con la schiena o tirare la sbarra dietro la nuca."
-                }
+                { id: "S_B_2A", ...EX_DEFS.B_2A, sets: 2, minReps: 8, maxReps: 10, stepKg: 2.5, defaultKg: 15 },
+                { id: "S_B_2B", ...EX_DEFS.B_2B, sets: 2, minReps: 8, maxReps: 12, stepKg: 2.5, defaultKg: 30 }
               ]
             },
             {
-              pair: "Coppia 3 · Trasporto & Braccia (Alterna 3A e 3B · Pausa 60s)",
+              pair: "Coppia 3 · Deltoidi, Braccia & Polpacci (Alterna 3A e 3B · Pausa 60s)",
               items: [
-                {
-                  id: "S_B_3A", code: "3A", name: "Farmer's Carry (Camminata con Pesi)", sets: 2, minReps: 30, maxReps: 40, unitLabel: "sec/m", stepKg: 2, defaultKg: 14,
-                  videos: [{ label: "Video (35s)", url: "https://www.youtube.com/watch?v=lLAw6fUccKA" }],
-                  setup: "Afferra due manubri pesanti lungo i fianchi. Spalle indietro e basse, addome contratto, sguardo dritto avanti.",
-                  exec: "Cammina a passi brevi e controllati per 30–40 secondi/metri mantenendo il busto immobile e respirando in modo fluido.",
-                  err: "Oscillare lateralmente con le spalle o trattenere il fiato mentre cammini."
-                },
-                {
-                  id: "S_B_3B", code: "3B", name: "Curl Bicipiti Manubri + Calf Raise", sets: 2, minReps: 10, maxReps: 12, stepKg: 1, defaultKg: 8,
-                  videos: [
-                    { label: "Curl (15s)", url: "https://www.youtube.com/watch?v=iui51E31sX8" },
-                    { label: "Polpacci (57s)", url: "https://www.youtube.com/watch?v=baEXLy09Ncc" }
-                  ],
-                  setup: "In piedi, manubri ai fianchi. Subito dopo il curl, passa alla macchina polpacci (o gradino) con avampiedi in appoggio.",
-                  exec: "Curl: piega i gomiti ruotando i palmi in alto ed espirando, scendi in 3 sec. Polpacci: spingi sulle punte espirando, ferma 1s, scendi in 3s.",
-                  err: "Slanciare la schiena nel curl o rimbalzare velocemente sui polpacci."
-                }
+                { id: "S_B_3A", ...EX_DEFS.B_3A, sets: 2, minReps: 12, maxReps: 15, stepKg: 1, defaultKg: 5 },
+                { id: "S_B_3B", ...EX_DEFS.B_3B, sets: 2, minReps: 10, maxReps: 12, stepKg: 1, defaultKg: 8 }
               ]
             }
           ]
@@ -1131,124 +1159,64 @@
       leone: {
         label: "Leone",
         sub: "Profilo Leone (16 anni) · Costruzione & Tecnica",
-        tabASub: "Squat · Chest · Rematore · Polpacci & Addome",
-        tabBSub: "Leg Press · Lat Pulldown · Spalle · Braccia",
-        breathNote: "<strong>Regola d'oro (Leone):</strong> Impara prima il gesto perfetto. Fermati sempre con <strong>2–3 ripetizioni di margine</strong> (zero cedimento estremo). Niente cardio a fine seduta: conserva energie e calorie per crescere.",
+        tabASub: "Leg Press · Chest · Rematore · Tricipiti & Addome",
+        tabBSub: "Goblet Squat · Spalle · Lat · Alzate & Braccia",
+        breathNote: "<strong>Regola d'oro (Leone):</strong> Stesse macchine di papà, ma con più volume (3 serie sui principali) e <strong>2–3 ripetizioni di margine</strong> (zero cedimento estremo). Niente cardio a fine seduta: conserva energie e calorie per crescere.",
         mobTitle: "Fase 0 · Riscaldamento Condiviso (5 min)",
         mobilityItems: SHARED_MOBILITY,
         hasCardio: false,
         hasDeload: false,
         restButtons: [90, 60],
         rulesHtml: `
-          <p style="margin:0 0 8px 0;"><strong>1. Obiettivo (174 cm × 55 kg):</strong> Costruire forza, coordinazione e massa magra pulita senza sovraccaricare le articolazioni in crescita.</p>
+          <p style="margin:0 0 8px 0;"><strong>1. Obiettivo (174 cm × 55 kg):</strong> Costruire forza, coordinazione e massa magra pulita seguendo le stesse postazioni di Simone senza sovraccaricare le articolazioni in crescita.</p>
           <p style="margin:0 0 8px 0;"><strong>2. Carico & Margine:</strong> Usa un peso che ti permette di fare 8–12 ripetizioni pulite lasciandone sempre <strong>2–3 in riserva</strong>. Mai storcere la schiena per chiudere una ripetizione.</p>
           <p style="margin:0;"><strong>3. Alimentazione & Sonno:</strong> Mangia a sufficienza (carboidrati + ~90g proteine al giorno) e dormi 8–9 ore: i muscoli crescono a riposo, non in palestra.</p>
         `,
         workouts: {
           A: [
             {
-              pair: "Esercizi Principali · Gambe & Spinta (Recupero 90s)",
+              pair: "Coppia 1 · Gambe (Stesse macchine di Simone · Recupero 90s)",
               items: [
-                {
-                  id: "L_A_1", code: "1", name: "Goblet Squat con Manubrio", sets: 3, minReps: 8, maxReps: 12, stepKg: 2, defaultKg: 8,
-                  videos: [{ label: "Video (22s)", url: "https://www.youtube.com/watch?v=lRYBbchqxtI" }],
-                  setup: "Tieni un manubrio verticale davanti al petto con entrambe le mani. Piedi poco più larghi delle spalle, punte leggermente in fuori.",
-                  exec: "Scendi controllando in 2–3 secondi inspirando, schiena dritta e talloni a terra. Risali spingendo sui talloni ed espirando.",
-                  err: "Alzare i talloni o far chiudere le ginocchia verso l'interno mentre risali."
-                },
-                {
-                  id: "L_A_2", code: "2", name: "Chest Press Machine", sets: 3, minReps: 8, maxReps: 12, stepKg: 2, defaultKg: 15,
-                  videos: [{ label: "Video (14s)", url: "https://www.youtube.com/watch?v=YXjhMV7uz4c" }],
-                  setup: "Sedile regolato con maniglie al centro del petto. Scapole appoggiate allo schienale, spalle basse lontane dalle orecchie.",
-                  exec: "Spingi in avanti espirando fino a quasi distendere i gomiti. Torna indietro in 2–3 secondi inspirando.",
-                  err: "Alzare le spalle verso il collo o staccare la schiena dallo schienale."
-                },
-                {
-                  id: "L_A_3", code: "3", name: "Rematore con Manubrio su Panca", sets: 3, minReps: 8, maxReps: 12, stepKg: 1, defaultKg: 8,
-                  videos: [{ label: "Video (19s)", url: "https://www.youtube.com/watch?v=qN54-QNO1eQ" }],
-                  setup: "Ginocchio e mano dello stesso lato appoggiati su panca piana, schiena piatta parallela al suolo, altro piede ben piantato a terra.",
-                  exec: "Tira il manubrio verso l'anca con il gomito vicino al fianco espirando. Scendi controllando in 2–3 secondi inspirando.",
-                  err: "Ruotare il busto per aiutarti a tirare su il manubrio."
-                }
+                { id: "L_A_1A", ...EX_DEFS.A_1A, sets: 3, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 30 },
+                { id: "L_A_1B", ...EX_DEFS.A_1B, sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 15 }
               ]
             },
             {
-              pair: "Complementari · Femorali, Polpacci & Addome (Recupero 45–60s)",
+              pair: "Coppia 2 · Torace & Dorso (Stesse macchine di Simone · Recupero 90s)",
               items: [
-                {
-                  id: "L_A_4", code: "4", name: "Seated Leg Curl (Femorali Seduto)", sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 15,
-                  videos: [{ label: "Video (19s)", url: "https://www.youtube.com/watch?v=xdbEG3xGLI8" }],
-                  setup: "Allinea il perno della macchina con il centro del ginocchio. Cuscino ben fermo sulle cosce, rullo appena sopra i talloni.",
-                  exec: "Piega le gambe portando i talloni sotto il sedile espirando. Risali frenando il peso in 2–3 secondi senza far sbattere i dischi.",
-                  err: "Darsi lo slancio con la schiena in avanti."
-                },
-                {
-                  id: "L_A_5", code: "5", name: "Calf Raise (Polpacci)", sets: 2, minReps: 12, maxReps: 15, stepKg: 2.5, defaultKg: 20,
-                  videos: [{ label: "Polpacci (57s)", url: "https://www.youtube.com/watch?v=baEXLy09Ncc" }],
-                  setup: "Alla macchina polpacci (o su gradino/Leg Press) con gli avampiedi ben appoggiati e i talloni liberi di scendere.",
-                  exec: "Spingi forte sulle punte verso l'alto espirando, ferma 1 secondo in massima contrazione, scendi lento in 3 secondi.",
-                  err: "Rimbalzare velocemente in basso senza fermarsi in cima."
-                },
-                {
-                  id: "L_A_6", code: "6", name: "Ab Crunch (Macchina o Cavo Alto)", sets: 2, minReps: 10, maxReps: 15, stepKg: 2.5, defaultKg: 10,
-                  videos: [
-                    { label: "Macchina (19s)", url: "https://www.youtube.com/watch?v=mnRhbUB3Fjs" },
-                    { label: "Cavo (15s)", url: "https://www.youtube.com/watch?v=dkGwcfo9zto" }
-                  ],
-                  setup: "Alla macchina: allinea il perno al centro del busto. Al cavo alto: corda ai lati della testa con fianchi fermi.",
-                  exec: "Arrotola la parte alta della schiena avvicinando lo sterno all'ombelico ed espirando a fondo. Risali frenando il peso in 2–3 secondi.",
-                  err: "Tirare con le braccia o muovere solo i fianchi tenendo la schiena rigida."
-                }
+                { id: "L_A_2A", ...EX_DEFS.A_2A, sets: 3, minReps: 8, maxReps: 12, stepKg: 2, defaultKg: 15 },
+                { id: "L_A_2B", ...EX_DEFS.A_2B, sets: 3, minReps: 8, maxReps: 12, stepKg: 1, defaultKg: 8 }
+              ]
+            },
+            {
+              pair: "Coppia 3 · Spalle, Tricipiti & Addome (Recupero 60s)",
+              items: [
+                { id: "L_A_3A", ...EX_DEFS.A_3A, sets: 2, minReps: 12, maxReps: 15, stepKg: 1.25, defaultKg: 7.5 },
+                { id: "L_A_3B", ...EX_DEFS.A_3B, sets: 2, minReps: 10, maxReps: 12, stepKg: 1.25, defaultKg: 10 },
+                { id: "L_A_4", ...EX_DEFS.A_4, sets: 2, minReps: 10, maxReps: 15, stepKg: 2.5, defaultKg: 10 }
               ]
             }
           ],
           B: [
             {
-              pair: "Esercizi Principali · Gambe, Dorso & Spalle (Recupero 90s)",
+              pair: "Coppia 1 · Gambe Funzionali (Stesse macchine di Simone · Recupero 90s)",
               items: [
-                {
-                  id: "L_B_1", code: "1", name: "Leg Press (Macchina)", sets: 3, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 30,
-                  videos: [{ label: "Video (59s)", url: "https://www.youtube.com/watch?v=nDh_BlnLCGc" }],
-                  setup: "Schienale regolato per avere circa 90° alle ginocchia in partenza. Piedi larghezza spalle sulla pedana.",
-                  exec: "Spingi la pedana espirando senza bloccare del tutto le ginocchia. Scendi controllando in 2–3 secondi inspirando.",
-                  err: "Staccare il sedere o la zona lombare dallo schienale a fine discesa."
-                },
-                {
-                  id: "L_B_2", code: "2", name: "Lat Pulldown (Tirata alla Sbarra)", sets: 3, minReps: 8, maxReps: 12, stepKg: 2.5, defaultKg: 20,
-                  videos: [{ label: "Video (48s)", url: "https://www.youtube.com/watch?v=hnSqbBk15tw" }],
-                  setup: "Blocca le cosce sotto il cuscino. Presa poco più larga delle spalle, petto aperto verso l'alto.",
-                  exec: "Tira la sbarra fino alla parte alta dello sterno portando i gomiti verso il basso ed espirando. Risali in 2–3 secondi.",
-                  err: "Dondolare eccessivamente indietro con il busto per tirare il peso."
-                },
-                {
-                  id: "L_B_3", code: "3", name: "Shoulder Press (Macchina)", sets: 3, minReps: 8, maxReps: 12, stepKg: 2, defaultKg: 10,
-                  videos: [{ label: "Video (11s)", url: "https://www.youtube.com/watch?v=GcY6TZxfS0k" }],
-                  setup: "Sedile regolato con le maniglie all'altezza delle spalle. Schiena ben appoggiata allo schienale, gomiti leggermente in avanti.",
-                  exec: "Spingi le maniglie verso l'alto espirando senza bloccare i gomiti in cima. Scendi controllando in 2–3 secondi inspirando.",
-                  err: "Alzare le spalle verso il collo o staccare la schiena dallo schienale."
-                }
+                { id: "L_B_1A", ...EX_DEFS.B_1A, sets: 3, minReps: 8, maxReps: 12, stepKg: 2, defaultKg: 8 },
+                { id: "L_B_1B", ...EX_DEFS.B_1B, sets: 2, minReps: 10, maxReps: 12, stepKg: 2.5, defaultKg: 15 }
               ]
             },
             {
-              pair: "Complementari · Postura & Braccia (Recupero 60s)",
+              pair: "Coppia 2 · Spinta & Tirata Verticale (Stesse macchine di Simone · Recupero 90s)",
               items: [
-                {
-                  id: "L_B_4", code: "4", name: "Face Pull ai Cavi (Postura Spalle)", sets: 2, minReps: 12, maxReps: 15, stepKg: 1.25, defaultKg: 7.5,
-                  videos: [{ label: "Video (16s)", url: "https://www.youtube.com/watch?v=pB9qVPwWp1I" }],
-                  setup: "Carrucola all'altezza del viso con corda doppia. Afferra con i pollici verso di te, due passi indietro, braccia tese.",
-                  exec: "Tira la corda verso la fronte allargando i gomiti e ruotando indietro i polsi espirando. Torna in 2–3 secondi.",
-                  err: "Inarcare la schiena all'indietro o tirare verso il petto."
-                },
-                {
-                  id: "L_B_5", code: "5", name: "Curl Bicipiti + Pushdown Tricipiti", sets: 2, minReps: 10, maxReps: 12, stepKg: 1, defaultKg: 6,
-                  videos: [
-                    { label: "Curl (15s)", url: "https://www.youtube.com/watch?v=iui51E31sX8" },
-                    { label: "Pushdown (30s)", url: "https://www.youtube.com/watch?v=NvZKjiZ8NYc" }
-                  ],
-                  setup: "Esegui prima i bicipiti con manubri (gomiti fermi ai fianchi) e subito dopo i tricipiti al cavo alto con barra o corda.",
-                  exec: "Movimenti fluidi e controllati senza slanciare la schiena, espirando in chiusura/spinta e frenando in ritorno.",
-                  err: "Muovere i gomiti avanti e indietro per aiutarti."
-                }
+                { id: "L_B_2A", ...EX_DEFS.B_2A, sets: 3, minReps: 8, maxReps: 12, stepKg: 2, defaultKg: 10 },
+                { id: "L_B_2B", ...EX_DEFS.B_2B, sets: 3, minReps: 8, maxReps: 12, stepKg: 2.5, defaultKg: 20 }
+              ]
+            },
+            {
+              pair: "Coppia 3 · Deltoidi, Braccia & Polpacci (Recupero 60s)",
+              items: [
+                { id: "L_B_3A", ...EX_DEFS.B_3A, sets: 2, minReps: 12, maxReps: 15, stepKg: 1, defaultKg: 4 },
+                { id: "L_B_3B", ...EX_DEFS.B_3B, sets: 2, minReps: 10, maxReps: 12, stepKg: 1, defaultKg: 6 }
               ]
             }
           ]
@@ -1257,8 +1225,9 @@
     };
 
     // --- STATE ---
-    const STORAGE_KEY = "gym_hit_2026_multiprofile_v2";
-    const TIMER_STORAGE_KEY = "gym_hit_2026_timers_v1";
+    const STORAGE_KEY = "gym_hit_2026_multiprofile_v3";
+    const TIMER_STORAGE_KEY = "gym_hit_2026_timers_v2";
+    const DEFAULT_CARDIO_SEC = 480; // 8 minuti
 
     function createDefaultState() {
       return {
@@ -1287,7 +1256,8 @@
     let timerState = {
       restEndTime: null,
       cardioEndTime: null,
-      cardioPausedSec: 900
+      cardioDefaultSec: DEFAULT_CARDIO_SEC,
+      cardioPausedSec: DEFAULT_CARDIO_SEC
     };
 
     function getActiveState() {
@@ -1303,22 +1273,11 @@
 
     function loadState() {
       try {
-        const oldRaw = localStorage.getItem("gym_hit_2026_state_v1");
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("gym_hit_2026_multiprofile_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === "object") {
             state = { ...createDefaultState(), ...parsed };
-          }
-        } else if (oldRaw) {
-          const oldParsed = JSON.parse(oldRaw);
-          state.profiles.simone.currentTab = oldParsed.currentTab || "A";
-          state.profiles.simone.completedCount = oldParsed.completedCount || 0;
-          state.profiles.simone.deloadMode = !!oldParsed.deloadMode;
-          if (oldParsed.logs) {
-            Object.keys(oldParsed.logs).forEach(k => {
-              state.profiles.simone.logs["S_" + k] = oldParsed.logs[k];
-            });
           }
         }
         const tRaw = localStorage.getItem(TIMER_STORAGE_KEY);
@@ -1780,8 +1739,19 @@
     // --- CARDIO TIMER (Timestamp-based via Date.now()) ---
     let cardioInterval = null;
 
+    function setCardioDuration(sec) {
+      clearInterval(cardioInterval);
+      timerState.cardioEndTime = null;
+      timerState.cardioDefaultSec = sec;
+      timerState.cardioPausedSec = sec;
+      saveTimerState();
+      document.getElementById("cardioDisplay").textContent = formatTime(sec);
+      document.getElementById("cardioStartBtn").textContent = "Avvia";
+    }
+
     function toggleCardio() {
       const btn = document.getElementById("cardioStartBtn");
+      const baseSec = timerState.cardioDefaultSec || DEFAULT_CARDIO_SEC;
       if (timerState.cardioEndTime) {
         const rem = Math.max(0, Math.ceil((timerState.cardioEndTime - Date.now()) / 1000));
         clearInterval(cardioInterval);
@@ -1791,7 +1761,7 @@
         document.getElementById("cardioDisplay").textContent = formatTime(rem);
         btn.textContent = "Riprendi";
       } else {
-        const startFrom = timerState.cardioPausedSec > 0 ? timerState.cardioPausedSec : 900;
+        const startFrom = timerState.cardioPausedSec > 0 ? timerState.cardioPausedSec : baseSec;
         timerState.cardioEndTime = Date.now() + startFrom * 1000;
         saveTimerState();
         btn.textContent = "Pausa";
@@ -1821,16 +1791,18 @@
     }
 
     function resetCardio() {
+      const baseSec = timerState.cardioDefaultSec || DEFAULT_CARDIO_SEC;
       clearInterval(cardioInterval);
       timerState.cardioEndTime = null;
-      timerState.cardioPausedSec = 900;
+      timerState.cardioPausedSec = baseSec;
       saveTimerState();
-      document.getElementById("cardioDisplay").textContent = "15:00";
+      document.getElementById("cardioDisplay").textContent = formatTime(baseSec);
       document.getElementById("cardioStartBtn").textContent = "Avvia";
     }
 
     function restoreCardioTimer() {
       const btn = document.getElementById("cardioStartBtn");
+      const baseSec = timerState.cardioDefaultSec || DEFAULT_CARDIO_SEC;
       if (timerState.cardioEndTime) {
         tickCardio();
         if (timerState.cardioEndTime) {
@@ -1838,9 +1810,9 @@
           cardioInterval = setInterval(tickCardio, 250);
         }
       } else {
-        const sec = timerState.cardioPausedSec !== undefined ? timerState.cardioPausedSec : 900;
+        const sec = timerState.cardioPausedSec !== undefined ? timerState.cardioPausedSec : baseSec;
         document.getElementById("cardioDisplay").textContent = formatTime(sec);
-        btn.textContent = (sec > 0 && sec < 900) ? "Riprendi" : "Avvia";
+        btn.textContent = (sec > 0 && sec < baseSec) ? "Riprendi" : "Avvia";
       }
     }
 
