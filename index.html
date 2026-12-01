@@ -139,7 +139,7 @@ body.profile-leone .ex-card.is-done{background:linear-gradient(180deg,rgba(56,18
   </div>
 
   <div class="tabs">
-    <button id="tabA" class="tab-btn active" onclick="selectWorkout('A')"><span class="tab-title">SEDUTA A</span><span id="tabASub" class="tab-sub">Leg Press · Lying Curl · Chest · Pallof</span></button>
+    <button id="tabA" class="tab-btn active" onclick="selectWorkout('A')"><span class="tab-title">SEDUTA A</span><span id="tabASub" class="tab-sub">Leg Press · Lying Curl · Chest · Core</span></button>
     <button id="tabB" class="tab-btn" onclick="selectWorkout('B')"><span class="tab-title">SEDUTA B</span><span id="tabBSub" class="tab-sub">Squat · Lying Curl · Spalle · Lat</span></button>
   </div>
 
@@ -224,7 +224,8 @@ const EX={
   A_2B:{c:"2B",n:"Rematore con Manubrio su Panca",v:[["Video (19s)","https://www.youtube.com/watch?v=qN54-QNO1eQ"]],s:"Ginocchio e mano su panca, schiena piatta.",e:"Tira il manubrio verso anca espirando, ferma 1s, scendi in 3s.",x:"Ruotare il busto o strattonare."},
   A_3A:{c:"3A",n:"Face Pull ai Cavi (Postura)",v:[["Video (16s)","https://www.youtube.com/watch?v=pB9qVPwWp1I"]],s:"Corda ad altezza viso, pollici verso di te.",e:"Tira verso la fronte allargando gomiti espirando, torna in 3s.",x:"Tirare verso il petto o inarcare la schiena."},
   A_3B:{c:"3B",n:"Pushdown Tricipiti al Cavo",v:[["Video (30s)","https://www.youtube.com/watch?v=NvZKjiZ8NYc"]],s:"Cavo alto, busto leggermente avanti, gomiti fermi ai fianchi.",e:"Estendi gli avambracci espirando, risali in 3s.",x:"Muovere i gomiti avanti e indietro."},
-  A_4:{c:"4",n:"Pallof Press ai Cavi (Core)",u:"rip/lato",v:[["Video (31s)","https://www.youtube.com/watch?v=AH_QZLm_0-s"]],s:"In piedi di fianco al cavo (altezza petto), piedi larghezza spalle, maniglia al centro del sterno con entrambe le mani.",e:"Spingi le mani dritto avanti in 2s espirando senza far ruotare il busto, ferma 1s a braccia tese, torna al petto in 3s.",x:"Lasciare che il cavo tiri e ruoti spalle o bacino verso la macchina."},
+  A_4A:{c:"4A",n:"Pallof Press ai Cavi (Anti-Rotazione)",u:"rip/lato",v:[["Video (31s)","https://www.youtube.com/watch?v=AH_QZLm_0-s"]],s:"In piedi di fianco al cavo (altezza petto), piedi larghezza spalle, maniglia al centro dello sterno con entrambe le mani.",e:"Spingi le mani dritto avanti in 2s espirando senza far ruotare il busto, ferma 1s a braccia tese, torna al petto in 3s.",x:"Lasciare che il cavo tiri e ruoti spalle o bacino verso la macchina."},
+  A_4B:{c:"4B",n:"Plank (Isometria Core)",u:"sec",rstep:5,v:[["Video (42s)","https://www.youtube.com/watch?v=pSHjTRCQxIw"]],s:"Gomiti sotto le spalle su tappetino (o mani su panca per versione piu leggera), corpo in linea retta.",e:"Contrai forte addome e glutei spingendo ombelico verso la colonna, respira lento e regolare per tutto il tempo.",x:"Lasciar cadere il bacino inarcando la bassa schiena o alzare troppo i glutei."},
   B_1A:{c:"1A",n:"Goblet Squat con Manubrio",v:[["Video (22s)","https://www.youtube.com/watch?v=lRYBbchqxtI"]],s:"Manubrio al petto, piedi poco piu larghi delle spalle.",e:"Scendi in 3s con petto alto e talloni a terra, risali espirando.",x:"Alzare i talloni o chiudere le ginocchia."},
   B_1B:{c:"1B",n:"Lying Leg Curl (Femorali Sdraiato)",v:[["Video (21s)","https://www.youtube.com/watch?v=uNPWyzhzbBI"]],s:"Rotule fuori dal bordo panca, rullo sopra i talloni.",e:"Porta talloni ai glutei espirando, ferma 1s, scendi in 3s.",x:"Alzare il bacino inarcando la schiena."},
   B_2A:{c:"2A",n:"Shoulder Press (Macchina)",v:[["Video (11s)","https://www.youtube.com/watch?v=GcY6TZxfS0k"]],s:"Maniglie ad altezza spalle, schiena ben appoggiata.",e:"Spingi in alto espirando senza bloccare gomiti, scendi in 3s.",x:"Alzare le spalle o staccare la schiena."},
@@ -235,7 +236,7 @@ const EX={
 const PROFILES={
   simone:{
     label:"Simone",sub:"Profilo Simone · Forza & Resistenza",
-    subA:"Leg Press · Lying Curl · Chest · Pallof",subB:"Squat · Lying Curl · Spalle · Lat · Alzate",
+    subA:"Leg Press · Lying Curl · Chest · Pallof & Plank",subB:"Squat · Lying Curl · Spalle · Lat · Alzate",
     breath:"<strong>Regola Simone:</strong> Espira in spinta/tirata, inspira in discesa (<strong>3 sec</strong>). No Valsalva. Fermati a <strong>1-2 rip</strong> dal cedimento.",
     cardio:true,deload:true,rest:[60,45],
     rules:"<p><strong>1. Margine (1-2 RIR):</strong> Fermati 1-2 rip prima che il movimento perda pulizia.</p><p><strong>2. Doppia Progressione:</strong> Quando chiudi il max rip in entrambe le serie, aumenta il peso e riparti dal minimo.</p>",
@@ -243,7 +244,8 @@ const PROFILES={
       A:[
         {p:"Coppia 1 · Gambe (Alterna 1A/1B · 60s)",i:[{id:"S_A_1A",...EX.A_1A,sets:2,min:10,max:12,step:2.5,kg:40},{id:"S_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:20}]},
         {p:"Coppia 2 · Torace & Dorso (Alterna 2A/2B · 60s)",i:[{id:"S_A_2A",...EX.A_2A,sets:2,min:8,max:10,step:2.5,kg:25},{id:"S_A_2B",...EX.A_2B,sets:2,min:8,max:10,step:1,kg:12}]},
-        {p:"Coppia 3 · Spalle, Tricipiti & Core (45-60s)",i:[{id:"S_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1.25,kg:10},{id:"S_A_3B",...EX.A_3B,sets:2,min:12,max:15,step:1.25,kg:15},{id:"S_A_4_PP",...EX.A_4,sets:2,min:10,max:12,step:1.25,kg:7.5}]}
+        {p:"Coppia 3 · Spalle & Tricipiti (Alterna 3A/3B · 45s)",i:[{id:"S_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1.25,kg:10},{id:"S_A_3B",...EX.A_3B,sets:2,min:12,max:15,step:1.25,kg:15}]},
+        {p:"Coppia 4 · Core Completo (Pallof + Plank · 45s)",i:[{id:"S_A_4_PP",...EX.A_4A,sets:2,min:10,max:12,step:1.25,kg:7.5},{id:"S_A_4_PL",...EX.A_4B,sets:2,min:30,max:45,step:0,kg:0}]}
       ],
       B:[
         {p:"Coppia 1 · Gambe Funzionali (Alterna 1A/1B · 60s)",i:[{id:"S_B_1A",...EX.B_1A,sets:2,min:10,max:12,step:2,kg:12},{id:"S_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:20}]},
@@ -254,7 +256,7 @@ const PROFILES={
   },
   leone:{
     label:"Leone",sub:"Profilo Leone (16 anni) · Costruzione & Tecnica",
-    subA:"Leg Press · Lying Curl · Chest · Pallof",subB:"Squat · Lying Curl · Spalle · Lat · Alzate",
+    subA:"Leg Press · Lying Curl · Chest · Pallof & Plank",subB:"Squat · Lying Curl · Spalle · Lat · Alzate",
     breath:"<strong>Regola Leone:</strong> Stesse macchine di papa, 3 serie sui principali e <strong>2-3 rip di margine</strong>. Niente cardio finale.",
     cardio:false,deload:false,rest:[90,60],
     rules:"<p><strong>1. Margine (2-3 RIR):</strong> Lascia sempre 2-3 rip in riserva con tecnica pulita.</p><p><strong>2. Recupero:</strong> Mangia bene e dormi 8-9 ore.</p>",
@@ -262,7 +264,8 @@ const PROFILES={
       A:[
         {p:"Coppia 1 · Gambe (Stesse macchine · 90s)",i:[{id:"L_A_1A",...EX.A_1A,sets:3,min:10,max:12,step:2.5,kg:30},{id:"L_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:15}]},
         {p:"Coppia 2 · Torace & Dorso (90s)",i:[{id:"L_A_2A",...EX.A_2A,sets:3,min:8,max:12,step:2,kg:15},{id:"L_A_2B",...EX.A_2B,sets:3,min:8,max:12,step:1,kg:8}]},
-        {p:"Coppia 3 · Spalle, Tricipiti & Core (60s)",i:[{id:"L_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1.25,kg:7.5},{id:"L_A_3B",...EX.A_3B,sets:2,min:10,max:12,step:1.25,kg:10},{id:"L_A_4_PP",...EX.A_4,sets:2,min:10,max:12,step:1.25,kg:5}]}
+        {p:"Coppia 3 · Spalle & Tricipiti (60s)",i:[{id:"L_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1.25,kg:7.5},{id:"L_A_3B",...EX.A_3B,sets:2,min:10,max:12,step:1.25,kg:10}]},
+        {p:"Coppia 4 · Core Completo (Pallof + Plank · 60s)",i:[{id:"L_A_4_PP",...EX.A_4A,sets:2,min:10,max:12,step:1.25,kg:5},{id:"L_A_4_PL",...EX.A_4B,sets:2,min:30,max:45,step:0,kg:0}]}
       ],
       B:[
         {p:"Coppia 1 · Gambe Funzionali (90s)",i:[{id:"L_B_1A",...EX.B_1A,sets:3,min:8,max:12,step:2,kg:8},{id:"L_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:15}]},
@@ -333,17 +336,19 @@ function render(){
   pc.w[ps.currentTab].forEach(g=>{
     const lbl=document.createElement("div");lbl.className="pair-label";lbl.textContent=g.p;cont.appendChild(lbl);
     g.i.forEach(ex=>{
-      const log=ps.logs[ex.id],dk=`${ps.currentTab}_${ex.id}`,done=!!ps.doneMap[dk],isBw=ex.step===0,unit=ex.u||"rip";
+      const log=ps.logs[ex.id],dk=`${ps.currentTab}_${ex.id}`,done=!!ps.doneMap[dk],isBw=ex.step===0,unit=ex.u||"rip",rstep=ex.rstep||1;
+      const repLabel=unit==="sec"?"Secondi":(unit==="rip/lato"?"Ripetizioni / lato":"Ripetizioni");
       let allMax=true,setsHtml="";
       for(let s=1;s<=ex.sets;s++){
         const sd=log["s"+s];if(sd.reps<ex.max)allMax=false;
         const dKg=(Math.round(sd.kg*0.7*2)/2).toFixed(1).replace(/\.0$/,"");
         const kgBox=isBw?"":`<div class="stepper-group"><div class="stepper-label">Peso (kg)</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',-${ex.step})">−</button><div class="step-val">${sd.kg}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',${ex.step})">+</button></div></div>`;
-        setsHtml+=`<div class="set-row"><div class="set-head"><span>SERIE ${s} ${isL?"(2-3 RIR)":"(1-2 RIR)"}</span>${ps.deloadMode&&!isBw?`<span class="deload-target">Scarico: ${dKg} kg</span>`:""}</div><div class="controls-grid" style="${isBw?"grid-template-columns:1fr":""}">${kgBox}<div class="stepper-group"><div class="stepper-label">${unit==="rip/lato"?"Ripetizioni / lato":"Ripetizioni"}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',-1)">−</button><div class="step-val">${sd.reps}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',1)">+</button></div></div></div></div>`;
+        setsHtml+=`<div class="set-row"><div class="set-head"><span>SERIE ${s} ${unit==="sec"?"(Tenuta)":(isL?"(2-3 RIR)":"(1-2 RIR)")}</span>${ps.deloadMode&&!isBw?`<span class="deload-target">Scarico: ${dKg} kg</span>`:""}</div><div class="controls-grid" style="${isBw?"grid-template-columns:1fr":""}">${kgBox}<div class="stepper-group"><div class="stepper-label">${repLabel}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',-${rstep})">−</button><div class="step-val">${sd.reps}${unit==="sec"?"s":""}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',${rstep})">+</button></div></div></div></div>`;
       }
       const vids=(ex.v||[]).map(v=>`<button type="button" class="video-btn" onclick="openVideoModal('${v[1]}','${ex.n} · ${v[0]}')">🎥 ${v[0]}</button>`).join("");
+      const timerBtn=unit==="sec"?`<button type="button" class="guide-btn" style="border-color:var(--neon);color:var(--neon)" onclick="startRest(${log.s1.reps})">⏱️ Timer ${log.s1.reps}s</button>`:"";
       const card=document.createElement("div");card.className=`ex-card ${done?"is-done":""}`;
-      card.innerHTML=`<div class="ex-header-top"><h3 class="ex-name"><span class="ex-code">${ex.c}</span>${ex.n}</h3><button type="button" class="done-flag-btn ${done?"checked":""}" onclick="toggleDone('${dk}')">${done?"✓ FATTO":"○ DA FARE"}</button></div><div class="ex-meta">Target: <strong>${ex.sets} serie × ${ex.min}-${ex.max} ${unit}</strong></div><div class="ex-actions"><button type="button" class="guide-btn" onclick="document.getElementById('g_${dk}').classList.toggle('open')">📖 Tecnica</button>${vids}</div><div id="g_${dk}" class="guide-box"><p><span class="g-setup">SETUP:</span> ${ex.s}</p><p><span class="g-exec">ESECUZIONE:</span> ${ex.e}</p><p><span class="g-err">ERRORE:</span> ${ex.x}</p></div><div class="prog-banner ${!ps.deloadMode&&allMax&&!isBw?"show":""}">🚀 Target raggiunto (${ex.max} ${unit})! Prossima volta: +${ex.step} kg e riparti da ${ex.min} ${unit}.</div><div class="sets-wrap">${setsHtml}</div>`;
+      card.innerHTML=`<div class="ex-header-top"><h3 class="ex-name"><span class="ex-code">${ex.c}</span>${ex.n}</h3><button type="button" class="done-flag-btn ${done?"checked":""}" onclick="toggleDone('${dk}')">${done?"✓ FATTO":"○ DA FARE"}</button></div><div class="ex-meta">Target: <strong>${ex.sets} serie × ${ex.min}-${ex.max} ${unit}</strong></div><div class="ex-actions"><button type="button" class="guide-btn" onclick="document.getElementById('g_${dk}').classList.toggle('open')">📖 Tecnica</button>${timerBtn}${vids}</div><div id="g_${dk}" class="guide-box"><p><span class="g-setup">SETUP:</span> ${ex.s}</p><p><span class="g-exec">ESECUZIONE:</span> ${ex.e}</p><p><span class="g-err">ERRORE:</span> ${ex.x}</p></div><div class="prog-banner ${!ps.deloadMode&&allMax&&!isBw?"show":""}">🚀 Target raggiunto (${ex.max} ${unit})! Prossima volta: +${ex.step} kg e riparti da ${ex.min} ${unit}.</div><div class="sets-wrap">${setsHtml}</div>`;
       cont.appendChild(card);
     });
   });
