@@ -1,379 +1,208 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="GYM HIT" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>GYM HIT · Coach Multi-Profilo</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GYM HIT" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>GYM HIT · Coach Multi-Profilo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%231a1a1a' stroke-width='26'/%3E%3Cpath d='M 256 71 A 185 185 0 1 1 85 328' fill='none' stroke='%2395D600' stroke-width='26' stroke-linecap='round'/%3E%3Ctext x='256' y='185' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='285' font-family='system-ui,sans-serif' font-weight='900' font-size='115' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='345' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--bg:#050505;--surface:#121212;--surface-2:#1a1a1a;--border:#2a2a2a;--text:#f8fafc;--muted:#a1a1aa;--neon:#95D600;--neon-dim:rgba(149,214,0,.14);--warn:#f59e0b;--warn-dim:rgba(245,158,11,.16);--danger:#ef4444;--radius:14px;--fs-micro:12px;--fs-small:14px;--fs-body:16px;--fs-title:18px;--fs-header:20px;--fs-num:22px;--fs-timer:26px}
+body.profile-leone{--neon:#38bdf8;--neon-dim:rgba(56,189,248,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-body);line-height:1.45;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{padding-bottom:165px;min-height:100vh}
+button,a{touch-action:manipulation}
+.container{width:100%;max-width:600px;margin:0 auto;padding:12px 12px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand h1{margin:0;font-size:var(--fs-header);font-weight:900;letter-spacing:.5px;line-height:1.1}
+.brand h1 span{color:var(--neon)}
+.brand .sub{font-size:var(--fs-micro);color:var(--muted);margin-top:2px}
+.header-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:var(--fs-small);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.icon-btn.active{border-color:var(--neon);color:var(--neon);background:var(--neon-dim)}
+.profile-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface);padding:6px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:12px}
+.profile-btn{background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 8px;border-radius:10px;font-size:var(--fs-body);font-weight:800;cursor:pointer;text-align:center}
+.profile-btn.active{background:var(--neon-dim);border-color:var(--neon);color:var(--neon)}
+.status-card,.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.status-row,.section-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.section-header{margin-bottom:10px}
+.section-title{font-size:var(--fs-title);font-weight:800;margin:0}
+.week-badge{font-size:var(--fs-small);font-weight:800;color:var(--neon);background:var(--neon-dim);padding:5px 10px;border-radius:999px;border:1px solid rgba(149,214,0,.3)}
+body.profile-leone .week-badge{border-color:rgba(56,189,248,.35)}
+.deload-toggle{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:var(--fs-small);font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer}
+.deload-toggle.active{background:var(--warn-dim);border-color:var(--warn);color:var(--warn)}
+.deload-alert{margin-top:10px;padding:10px;border-radius:10px;background:var(--warn-dim);border:1px solid rgba(245,158,11,.4);color:#fde68a;font-size:var(--fs-small);display:none}
+.deload-alert.show{display:block}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:12px 8px;border-radius:var(--radius);font-size:var(--fs-body);font-weight:800;cursor:pointer;text-align:center}
+.tab-btn .tab-sub{display:block;font-size:var(--fs-micro);font-weight:500;margin-top:3px;opacity:.85}
+.tab-btn.active{background:var(--neon-dim);border-color:var(--neon);color:var(--text)}
+.tab-btn.active .tab-title{color:var(--neon)}
+.breath-bar{background:var(--surface-2);border-left:3px solid var(--neon);padding:10px 12px;border-radius:8px;font-size:var(--fs-small);color:#e4e4e7;margin-bottom:14px}
+.breath-bar strong{color:var(--neon)}
+.chip{font-size:var(--fs-micro);font-weight:700;padding:4px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.mob-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.mob-item:last-child{border-bottom:none;padding-bottom:0}
+.mob-item input{width:24px;height:24px;accent-color:var(--neon);margin-top:2px;flex-shrink:0}
+.mob-text strong{display:block;font-size:var(--fs-body)}
+.mob-text span{font-size:var(--fs-small);color:var(--muted)}
+.pair-label{font-size:var(--fs-small);font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--neon);margin:18px 0 8px 2px}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;transition:opacity .2s,border-color .2s}
+.ex-card.is-done{border-color:var(--neon);background:linear-gradient(180deg,rgba(149,214,0,.06) 0%,var(--surface) 100%);opacity:.72}
+body.profile-leone .ex-card.is-done{background:linear-gradient(180deg,rgba(56,189,248,.07) 0%,var(--surface) 100%)}
+.ex-header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.done-flag-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:var(--fs-micro);font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.done-flag-btn.checked{background:var(--neon);border-color:var(--neon);color:#050505}
+.ex-code{display:inline-block;background:var(--neon);color:#050505;font-weight:900;font-size:var(--fs-micro);padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:middle}
+.ex-name{font-size:var(--fs-title);font-weight:800;margin:0;line-height:1.25}
+.ex-meta{font-size:var(--fs-small);color:var(--muted);margin-top:5px}
+.ex-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.guide-btn,.video-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:var(--fs-small);font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.video-btn{border-color:rgba(239,68,68,.45);color:#fca5a5}
+.guide-box{display:none;margin-top:12px;padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);font-size:var(--fs-body)}
+.guide-box.open{display:block}
+.guide-box p{margin:0 0 8px}
+.guide-box p:last-child{margin-bottom:0}
+.g-setup{color:#38bdf8;font-weight:800}.g-exec{color:var(--neon);font-weight:800}.g-err{color:#f87171;font-weight:800}
+.prog-banner{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:var(--fs-small);font-weight:700;background:var(--neon-dim);border:1px solid var(--neon);color:var(--neon);display:none}
+.prog-banner.show{display:block}
+.sets-wrap{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.set-row{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px}
+.set-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:var(--fs-small);font-weight:700;color:var(--muted)}
+.deload-target{color:var(--warn);font-weight:800}
+.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stepper-group{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px;text-align:center}
+.stepper-label{font-size:var(--fs-micro);color:var(--muted);text-transform:uppercase;margin-bottom:4px;font-weight:700}
+.stepper-controls{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.step-btn{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:22px;font-weight:800;cursor:pointer}
+.step-btn:active{background:var(--neon);color:#050505}
+.step-val{font-size:var(--fs-num);font-weight:900;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+.finish-btn{width:100%;padding:16px;border-radius:var(--radius);border:none;background:var(--neon);color:#050505;font-size:var(--fs-title);font-weight:900;cursor:pointer;margin-top:8px}
+.cardio-presets{display:flex;gap:6px;margin-top:10px}
+.cardio-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--border)}
+.cardio-time{font-size:var(--fs-timer);font-weight:900;font-variant-numeric:tabular-nums;color:var(--neon)}
+.bottom-dock{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.97);border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:100}
+.dock-inner{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+.dock-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.dock-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-micro);font-weight:800;color:var(--muted);margin-bottom:4px}
+.dock-display{font-size:var(--fs-timer);font-weight:900;font-variant-numeric:tabular-nums;text-align:center;line-height:1.1;margin:2px 0 6px}
+.dock-btns{display:flex;gap:5px}
+.d-btn{flex:1;padding:8px 4px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:var(--fs-small);font-weight:800;cursor:pointer}
+.d-btn.primary{background:var(--neon);color:#050505;border-color:var(--neon)}
+.cad-push{color:#38bdf8}.cad-hold{color:var(--warn)}.cad-down{color:#95D600}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px;z-index:200}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;width:100%;max-width:440px;max-height:88vh;overflow-y:auto}
+.modal h3{margin:0 0 12px;font-size:var(--fs-title);color:var(--neon)}
+.modal-btn{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:var(--fs-body);font-weight:700;margin-bottom:10px;cursor:pointer}
+.video-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.video-title{font-size:var(--fs-body);font-weight:800;margin:0}
+.close-x-btn{background:var(--danger);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:var(--fs-small);font-weight:900;cursor:pointer}
+.video-frame-wrap{width:100%;height:58vh;max-height:460px;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:10px}
+.video-frame-wrap iframe{width:100%;height:100%;border:0}
+.video-fallback-link{display:block;text-align:center;font-size:var(--fs-small);color:var(--muted)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--neon);color:#050505;font-weight:900;font-size:var(--fs-body);padding:10px 18px;border-radius:999px;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="toast" class="toast">Salvato!</div>
+<div class="container">
+  <header>
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 512 512" style="flex-shrink:0"><rect width="512" height="512" rx="112" fill="#121212" stroke="#2a2a2a" stroke-width="16"/><circle cx="256" cy="256" r="185" fill="none" stroke="#1a1a1a" stroke-width="26"/><path id="logoArc" d="M 256 71 A 185 185 0 1 1 85 328" fill="none" stroke="#95D600" stroke-width="26" stroke-linecap="round"/><text id="logoTop" x="256" y="185" font-family="system-ui,sans-serif" font-weight="800" font-size="38" fill="#95D600" text-anchor="middle" letter-spacing="6">GYM</text><text x="256" y="285" font-family="system-ui,sans-serif" font-weight="900" font-size="115" fill="#ffffff" text-anchor="middle" letter-spacing="4">HIT</text><text id="logoBot" x="256" y="345" font-family="system-ui,sans-serif" font-weight="800" font-size="38" fill="#95D600" text-anchor="middle" letter-spacing="6">2·1·3</text></svg>
+      <div><h1>GYM <span>HIT</span></h1><div id="headerSub" class="sub">Profilo Simone · Forza & Resistenza</div></div>
+    </div>
+    <div class="header-actions">
+      <button id="wakeBtn" class="icon-btn" onclick="toggleWakeLock()">☀️ Schermo</button>
+      <button class="icon-btn" onclick="openModal()">⚙️</button>
+    </div>
+  </header>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%231a1a1a' stroke-width='26'/%3E%3Cpath d='M 256 71 A 185 185 0 1 1 85 328' fill='none' stroke='%2395D600' stroke-width='26' stroke-linecap='round'/%3E%3Ctext x='256' y='185' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='285' font-family='system-ui, -apple-system, sans-serif' font-weight='900' font-size='115' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='345' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%231a1a1a' stroke-width='26'/%3E%3Cpath d='M 256 71 A 185 185 0 1 1 85 328' fill='none' stroke='%2395D600' stroke-width='26' stroke-linecap='round'/%3E%3Ctext x='256' y='185' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='285' font-family='system-ui, -apple-system, sans-serif' font-weight='900' font-size='115' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='345' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
+  <div class="profile-bar">
+    <button id="profSimone" class="profile-btn active" onclick="switchProfile('simone')">👤 SIMONE (HIT)</button>
+    <button id="profLeone" class="profile-btn" onclick="switchProfile('leone')">🦁 LEONE (16 ANNI)</button>
+  </div>
 
-  <style>
-    :root {
-      --bg: #050505;
-      --surface: #121212;
-      --surface-2: #1a1a1a;
-      --border: #2a2a2a;
-      --text: #f8fafc;
-      --muted: #a1a1aa;
-      --neon: #95D600;
-      --neon-dim: rgba(149, 214, 0, 0.14);
-      --sky: #38bdf8;
-      --sky-dim: rgba(56, 189, 248, 0.14);
-      --warn: #f59e0b;
-      --warn-dim: rgba(245, 158, 11, 0.16);
-      --danger: #ef4444;
-      --radius: 14px;
+  <div class="status-card">
+    <div class="status-row">
+      <span id="weekBadge" class="week-badge">Settimana 1 · Sedute: 0</span>
+      <button id="deloadBtn" class="deload-toggle" onclick="toggleDeload()">Scarico -30%: OFF</button>
+    </div>
+    <div id="deloadAlert" class="deload-alert">⚠️ <strong>Settimana di Scarico consigliata!</strong> Hai completato 15+ sedute. Riduci i pesi del 30% questa settimana.</div>
+  </div>
 
-      --fs-micro: 12px;
-      --fs-small: 14px;
-      --fs-body: 16px;
-      --fs-guide: 16px;
-      --fs-title: 18px;
-      --fs-header: 20px;
-      --fs-num: 22px;
-      --fs-timer: 26px;
-    }
+  <div class="tabs">
+    <button id="tabA" class="tab-btn active" onclick="selectWorkout('A')"><span class="tab-title">SEDUTA A</span><span id="tabASub" class="tab-sub"></span></button>
+    <button id="tabB" class="tab-btn" onclick="selectWorkout('B')"><span class="tab-title">SEDUTA B</span><span id="tabBSub" class="tab-sub"></span></button>
+  </div>
 
-    body.profile-leone {
-      --neon: #38bdf8;
-      --neon-dim: rgba(56, 189, 248, 0.15);
-    }
+  <div id="breathBar" class="breath-bar"></div>
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">Fase 0 · Riscaldamento (5 min)</h2>
+      <button class="icon-btn" onclick="startRest(300)">⏱️ 5:00</button>
+    </div>
+    <div id="mobilityContainer"></div>
+  </div>
 
-    html {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+  <div id="exercisesContainer"></div>
 
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: var(--fs-body);
-      line-height: 1.45;
-      padding-bottom: 165px;
-      min-height: 100vh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+  <div id="cardioSection" class="section-card">
+    <div class="section-header"><h2 class="section-title">Cardio Finale · Borg 12–13</h2><span class="chip">5–10 Min (Opzionale)</span></div>
+    <div style="font-size:var(--fs-small);color:var(--muted)">Camminata in salita (3–5%, 4.5–5 km/h) o Cyclette. <strong>Giorni in cucina:</strong> 5–8 min (o saltalo se sei stanco).</div>
+    <div class="cardio-presets">
+      <button class="d-btn" onclick="setCardioDuration(300)">5 min</button>
+      <button class="d-btn" onclick="setCardioDuration(480)">8 min (Std)</button>
+      <button class="d-btn" onclick="setCardioDuration(600)">10 min</button>
+    </div>
+    <div class="cardio-controls">
+      <div id="cardioDisplay" class="cardio-time">08:00</div>
+      <div style="display:flex;gap:6px">
+        <button id="cardioStartBtn" class="d-btn primary" style="padding:8px 14px" onclick="toggleCardio()">Avvia</button>
+        <button class="d-btn" style="padding:8px 12px" onclick="resetCardio()">Reset</button>
+      </div>
+    </div>
+  </div>
 
-    button, a {
-      touch-action: manipulation;
-    }
+  <button class="finish-btn" onclick="completeWorkout()">✓ Completa e Registra Seduta</button>
+</div>
 
-    .container {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 12px 12px 24px 12px;
-    }
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <div class="dock-box">
+      <div class="dock-top"><span>RECUPERO</span><span id="restStatus" style="color:var(--neon)">PRONTO</span></div>
+      <div id="restDisplay" class="dock-display">01:00</div>
+      <div id="restBtns" class="dock-btns"></div>
+    </div>
+    <div class="dock-box">
+      <div class="dock-top"><span>CADENZA 2·1·3</span><span id="repCounter" style="color:var(--text)">RIP: 0</span></div>
+      <div id="cadencePhase" class="dock-display" style="font-size:16px;padding:4px 0">FERMO</div>
+      <div class="dock-btns">
+        <button id="cadenceBtn" class="d-btn primary" onclick="toggleCadence()">▶ Avvia</button>
+        <button class="d-btn" onclick="resetCadence()">Azzer</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 0 12px 0;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
+<div id="videoModal" class="modal-backdrop" onclick="if(event.target===this)closeVideoModal()">
+  <div class="modal" style="padding:12px">
+    <div class="video-header"><h3 id="videoModalTitle" class="video-title">Esecuzione</h3><button class="close-x-btn" onclick="closeVideoModal()">✕ Chiudi</button></div>
+    <div class="video-frame-wrap"><iframe id="videoIframe" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+    <a id="videoFallbackLink" class="video-fallback-link" href="#" target="_blank" rel="noopener">Apri su YouTube ↗</a>
+  </div>
+</div>
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: var(--fs-header);
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      line-height: 1.1;
-    }
-
-    .brand h1 span {
-      color: var(--neon);
-    }
-
-    .brand .sub {
-      font-size: var(--fs-micro);
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: var(--fs-small);
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .icon-btn.active {
-      border-color: var(--neon);
-      color: var(--neon);
-      background: var(--neon-dim);
-    }
-
-    .profile-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .profile-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 9px 8px;
-      border-radius: 10px;
-      font-size: var(--fs-body);
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-
-    .profile-btn.active {
-      background: var(--neon-dim);
-      border-color: var(--neon);
-      color: var(--neon);
-    }
-
-    .status-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .week-badge {
-      font-size: var(--fs-small);
-      font-weight: 800;
-      color: var(--neon);
-      background: var(--neon-dim);
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(149, 214, 0, 0.3);
-    }
-
-    body.profile-leone .week-badge {
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .deload-toggle {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: var(--fs-small);
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .deload-toggle.active {
-      background: var(--warn-dim);
-      border-color: var(--warn);
-      color: var(--warn);
-    }
-
-    .deload-alert {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--warn-dim);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-      font-size: var(--fs-small);
-      display: none;
-    }
-
-    .deload-alert.show {
-      display: block;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 12px 8px;
-      border-radius: var(--radius);
-      font-size: var(--fs-body);
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .tab-btn .tab-sub {
-      display: block;
-      font-size: var(--fs-micro);
-      font-weight: 500;
-      margin-top: 3px;
-      opacity: 0.85;
-    }
-
-    .tab-btn.active {
-      background: var(--neon-dim);
-      border-color: var(--neon);
-      color: var(--text);
-    }
-
-    .tab-btn.active .tab-title {
-      color: var(--neon);
-    }
-
-    .breath-bar {
-      background: var(--surface-2);
-      border-left: 3px solid var(--neon);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: var(--fs-small);
-      color: #e4e4e7;
-      margin-bottom: 14px;
-    }
-
-    .breath-bar strong {
-      color: var(--neon);
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: var(--fs-title);
-      font-weight: 800;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chip {
-      font-size: var(--fs-micro);
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .mob-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .mob-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .mob-item input[type="checkbox"] {
-      width: 24px;
-      height: 24px;
-      accent-color: var(--neon);
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .mob-text strong {
-      display: block;
-      font-size: var(--fs-body);
-    }
-
-    .mob-text span {
-      font-size: var(--fs-small);
-      color: var(--muted);
-    }
-
-    .pair-label {
-      font-size: var(--fs-small);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--neon);
-      margin: 18px 0 8px 2px;
-    }
-
-    .ex-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-      transition: opacity 0.2s, border-color 0.2s;
-    }
-
-    .ex-card.is-done {
-      border-color: var(--neon);
-      background: linear-gradient
+<div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="modalTitle">Regole & Dati</h3>
+    <div id="modalRules" style="font-size:var(--fs-small);color:#e4e4e7;margin-bottom:14px"></div>
+    <button class="modal-btn" onclick="clearDoneFlags()">🔄 Azzera Flag "Fatto" Seduta</button>
