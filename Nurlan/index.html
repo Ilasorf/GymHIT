@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GYM HIT NURLAN" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>GYM HIT · Nurlan (AZ / SV)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%231a1a1a' stroke-width='26'/%3E%3Cpath d='M 256 71 A 185 185 0 1 1 85 328' fill='none' stroke='%23f59e0b' stroke-width='26' stroke-linecap='round'/%3E%3Ctext x='256' y='185' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%23f59e0b' text-anchor='middle' letter-spacing='6'%3EHIT%3C/text%3E%3Ctext x='256' y='285' font-family='system-ui,sans-serif' font-weight='900' font-size='96' fill='%23ffffff' text-anchor='middle' letter-spacing='2'%3E40%2B%3C/text%3E%3Ctext x='256' y='345' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%23f59e0b' text-anchor='middle' letter-spacing='4'%3ENURLAN%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--bg:#050505;--surface:#121212;--surface-2:#1a1a1a;--border:#2a2a2a;--text:#f8fafc;--muted:#a1a1aa;--neon:#f59e0b;--neon-dim:rgba(245,158,11,.15);--warn:#38bdf8;--warn-dim:rgba(56,189,248,.16);--danger:#ef4444;--radius:14px;--fs-micro:12px;--fs-small:14px;--fs-body:16px;--fs-title:18px;--fs-header:20px;--fs-num:22px;--fs-timer:26px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-body);line-height:1.45;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{padding-bottom:165px;min-height:100vh}
+button,a{touch-action:manipulation}
+.container{width:100%;max-width:600px;margin:0 auto;padding:12px 12px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand h1{margin:0;font-size:var(--fs-header);font-weight:900;letter-spacing:.5px;line-height:1.1}
+.brand h1 span{color:var(--neon)}
+.brand .sub{font-size:var(--fs-micro);color:var(--muted);margin-top:2px}
+.header-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:var(--fs-small);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.icon-btn.active{border-color:var(--neon);color:var(--neon);background:var(--neon-dim)}
+.lang-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface);padding:6px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:12px}
+.lang-btn{background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 8px;border-radius:10px;font-size:var(--fs-small);font-weight:800;cursor:pointer;text-align:center}
+.lang-btn.active{background:var(--neon-dim);border-color:var(--neon);color:var(--neon)}
+.status-card,.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.status-row,.section-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.section-header{margin-bottom:10px}
+.section-title{font-size:var(--fs-title);font-weight:800;margin:0}
+.week-badge{font-size:var(--fs-small);font-weight:800;color:var(--neon);background:var(--neon-dim);padding:5px 10px;border-radius:999px;border:1px solid rgba(245,158,11,.35)}
+.deload-toggle{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:var(--fs-small);font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer}
+.deload-toggle.active{background:var(--warn-dim);border-color:var(--warn);color:var(--warn)}
+.deload-alert{margin-top:10px;padding:10px;border-radius:10px;background:var(--warn-dim);border:1px solid rgba(56,189,248,.4);color:#bae6fd;font-size:var(--fs-small);display:none}
+.deload-alert.show{display:block}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:12px 8px;border-radius:var(--radius);font-size:var(--fs-body);font-weight:800;cursor:pointer;text-align:center}
+.tab-btn .tab-sub{display:block;font-size:var(--fs-micro);font-weight:500;margin-top:3px;opacity:.85}
+.tab-btn.active{background:var(--neon-dim);border-color:var(--neon);color:var(--text)}
+.tab-btn.active .tab-title{color:var(--neon)}
+.breath-bar{background:var(--surface-2);border-left:3px solid var(--neon);padding:10px 12px;border-radius:8px;font-size:var(--fs-small);color:#e4e4e7;margin-bottom:14px}
+.breath-bar strong{color:var(--neon)}
+.chip{font-size:var(--fs-micro);font-weight:700;padding:4px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.mob-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.mob-item:last-child{border-bottom:none;padding-bottom:0}
+.mob-item input{width:24px;height:24px;accent-color:var(--neon);margin-top:2px;flex-shrink:0}
+.mob-text strong{display:block;font-size:var(--fs-body)}
+.mob-text span{font-size:var(--fs-small);color:var(--muted)}
+.pair-label{font-size:var(--fs-small);font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--neon);margin:18px 0 8px 2px}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;transition:opacity .2s,border-color .2s}
+.ex-card.is-done{border-color:var(--neon);background:linear-gradient(180deg,rgba(245,158,11,.07) 0%,var(--surface) 100%);opacity:.72}
+.ex-header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.done-flag-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:var(--fs-micro);font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.done-flag-btn.checked{background:var(--neon);border-color:var(--neon);color:#050505}
+.ex-code{display:inline-block;background:var(--neon);color:#050505;font-weight:900;font-size:var(--fs-micro);padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:middle}
+.ex-name{font-size:var(--fs-title);font-weight:800;margin:0;line-height:1.25}
+.ex-meta{font-size:var(--fs-small);color:var(--muted);margin-top:5px}
+.ex-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.guide-btn,.video-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:var(--fs-small);font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.video-btn{border-color:rgba(239,68,68,.45);color:#fca5a5}
+.guide-box{display:none;margin-top:12px;padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);font-size:var(--fs-body)}
+.guide-box.open{display:block}
+.guide-box p{margin:0 0 8px}
+.guide-box p:last-child{margin-bottom:0}
+.g-setup{color:#38bdf8;font-weight:800}.g-exec{color:#95D600;font-weight:800}.g-err{color:#f87171;font-weight:800}
+.prog-banner{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:var(--fs-small);font-weight:700;background:var(--neon-dim);border:1px solid var(--neon);color:var(--neon);display:none}
+.prog-banner.show{display:block}
+.sets-wrap{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.set-row{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px}
+.set-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:var(--fs-small);font-weight:700;color:var(--muted)}
+.deload-target{color:var(--warn);font-weight:800}
+.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stepper-group{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px;text-align:center}
+.stepper-label{font-size:var(--fs-micro);color:var(--muted);text-transform:uppercase;margin-bottom:4px;font-weight:700}
+.stepper-controls{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.step-btn{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:22px;font-weight:800;cursor:pointer}
+.step-btn:active{background:var(--neon);color:#050505}
+.step-val{font-size:var(--fs-num);font-weight:900;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+.finish-btn{width:100%;padding:16px;border-radius:var(--radius);border:none;background:var(--neon);color:#050505;font-size:var(--fs-title);font-weight:900;cursor:pointer;margin-top:8px}
+.cardio-presets{display:flex;gap:6px;margin-top:10px}
+.cardio-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--border)}
+.cardio-time{font-size:var(--fs-timer);font-weight:900;font-variant-numeric:tabular-nums;color:var(--neon)}
+.bottom-dock{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.97);border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:100}
+.dock-inner{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+.dock-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.dock-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-micro);font-weight:800;color:var(--muted);margin-bottom:4px}
+.dock-display{font-size:var(--fs-timer);font-weight:900;font-variant-numeric:tabular-nums;text-align:center;line-height:1.1;margin:2px 0 6px}
+.dock-btns{display:flex;gap:5px}
+.d-btn{flex:1;padding:8px 4px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:var(--fs-small);font-weight:800;cursor:pointer}
+.d-btn.primary{background:var(--neon);color:#050505;border-color:var(--neon)}
+.cad-push{color:#38bdf8}.cad-hold{color:var(--warn)}.cad-down{color:#95D600}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px;z-index:200}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;width:100%;max-width:440px;max-height:88vh;overflow-y:auto}
+.modal h3{margin:0 0 12px;font-size:var(--fs-title);color:var(--neon)}
+.modal-btn{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:var(--fs-body);font-weight:700;margin-bottom:10px;cursor:pointer}
+.video-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.video-title{font-size:var(--fs-body);font-weight:800;margin:0}
+.close-x-btn{background:var(--danger);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:var(--fs-small);font-weight:900;cursor:pointer}
+.video-frame-wrap{width:100%;height:58vh;max-height:460px;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:10px}
+.video-frame-wrap iframe{width:100%;height:100%;border:0}
+.video-fallback-link{display:block;text-align:center;font-size:var(--fs-small);color:var(--muted)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--neon);color:#050505;font-weight:900;font-size:var(--fs-body);padding:10px 18px;border-radius:999px;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="toast" class="toast">OK</div>
+<div class="container">
+  <header>
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 512 512" style="flex-shrink:0"><rect width="512" height="512" rx="112" fill="#121212" stroke="#2a2a2a" stroke-width="16"/><circle cx="256" cy="256" r="185" fill="none" stroke="#1a1a1a" stroke-width="26"/><path d="M 256 71 A 185 185 0 1 1 85 328" fill="none" stroke="#f59e0b" stroke-width="26" stroke-linecap="round"/><text x="256" y="185" font-family="system-ui,sans-serif" font-weight="800" font-size="38" fill="#f59e0b" text-anchor="middle" letter-spacing="6">HIT</text><text x="256" y="285" font-family="system-ui,sans-serif" font-weight="900" font-size="96" fill="#ffffff" text-anchor="middle" letter-spacing="2">40+</text><text x="256" y="345" font-family="system-ui,sans-serif" font-weight="800" font-size="34" fill="#f59e0b" text-anchor="middle" letter-spacing="4">NURLAN</text></svg>
+      <div><h1>GYM <span>HIT</span></h1><div id="headerSub" class="sub">Nurlan · Bədən Rekompozisiyası</div></div>
+    </div>
+    <div class="header-actions">
+      <button id="wakeBtn" class="icon-btn" onclick="toggleWakeLock()">☀️ Ekran</button>
+      <button class="icon-btn" onclick="openModal()">⚙️</button>
+    </div>
+  </header>
+
+  <div class="lang-bar">
+    <button id="langAz" class="lang-btn active" onclick="setLang('az')">🇦🇿 AZƏRBAYCANCA</button>
+    <button id="langSv" class="lang-btn" onclick="setLang('sv')">🇸🇪 SVENSKA</button>
+  </div>
+
+  <div class="status-card">
+    <div class="status-row">
+      <span id="weekBadge" class="week-badge">Həftə 1 · Məşqlər: 0</span>
+      <button id="deloadBtn" class="deload-toggle" onclick="toggleDeload()">Yüngül -30%: OFF</button>
+    </div>
+    <div id="deloadAlert" class="deload-alert"></div>
+  </div>
+
+  <div class="tabs">
+    <button id="tabA" class="tab-btn active" onclick="selectWorkout('A')"><span id="tabATitle" class="tab-title">MƏŞQ A</span><span id="tabASub" class="tab-sub">Leg Press · Chest · Row · Core</span></button>
+    <button id="tabB" class="tab-btn" onclick="selectWorkout('B')"><span id="tabBTitle" class="tab-title">MƏŞQ B</span><span id="tabBSub" class="tab-sub">Leg Ext/Curl · Çiyin · Lat · Qollar</span></button>
+  </div>
+
+  <div id="breathBar" class="breath-bar"></div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <h2 id="warmTitle" class="section-title">Faza 0 · İsinmə (5 dəq)</h2>
+      <button class="icon-btn" onclick="startRest(300)">⏱️ 5:00</button>
+    </div>
+    <div id="mobilityContainer"></div>
+  </div>
+
+  <div id="exercisesContainer"></div>
+
+  <div class="section-card">
+    <div class="section-header"><h2 id="cardioTitle" class="section-title">Metabolik Kardio · Zona 2</h2><span id="cardioChip" class="chip">10–15 Dəq</span></div>
+    <div id="cardioDesc" style="font-size:var(--fs-small);color:var(--muted)"></div>
+    <div class="cardio-presets">
+      <button id="cMin10" class="d-btn" onclick="setCardioDuration(600)">10 dəq</button>
+      <button id="cMin12" class="d-btn" onclick="setCardioDuration(720)">12 dəq (Std)</button>
+      <button id="cMin15" class="d-btn" onclick="setCardioDuration(900)">15 dəq</button>
+    </div>
+    <div class="cardio-controls">
+      <div id="cardioDisplay" class="cardio-time">12:00</div>
+      <div style="display:flex;gap:6px">
+        <button id="cardioStartBtn" class="d-btn primary" style="padding:8px 14px" onclick="toggleCardio()">Başla</button>
+        <button id="cardioResetBtn" class="d-btn" style="padding:8px 12px" onclick="resetCardio()">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="finishBtn" class="finish-btn" onclick="completeWorkout()">✓ Məşqi Tamamla və Yadda Saxla</button>
+</div>
+
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <div class="dock-box">
+      <div class="dock-top"><span id="restLbl">İSTİRAHƏT</span><span id="restStatus" style="color:var(--neon)">HAZIR</span></div>
+      <div id="restDisplay" class="dock-display">01:30</div>
+      <div class="dock-btns">
+        <button class="d-btn primary" onclick="startRest(90)">90s</button>
+        <button class="d-btn" onclick="startRest(60)">60s</button>
+        <button id="restStopBtn" class="d-btn" onclick="stopRest()">Stop</button>
+      </div>
+    </div>
+    <div class="dock-box">
+      <div class="dock-top"><span id="cadLbl">TEMP 2·1·3</span><span id="repCounter" style="color:var(--text)">TƏK: 0</span></div>
+      <div id="cadencePhase" class="dock-display" style="font-size:16px;padding:4px 0">DAYANIB</div>
+      <div class="dock-btns">
+        <button id="cadenceBtn" class="d-btn primary" onclick="toggleCadence()">▶ Başla</button>
+        <button id="cadResetBtn" class="d-btn" onclick="resetCadence()">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="videoModal" class="modal-backdrop" onclick="if(event.target===this)closeVideoModal()">
+  <div class="modal" style="padding:12px">
+    <div class="video-header"><h3 id="videoModalTitle" class="video-title">Video</h3><button id="videoCloseBtn" class="close-x-btn" onclick="closeVideoModal()">✕ Bağla</button></div>
+    <div class="video-frame-wrap"><iframe id="videoIframe" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+    <a id="videoFallbackLink" class="video-fallback-link" href="#" target="_blank" rel="noopener">YouTube-da aç ↗</a>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="modalTitle">Qaydalar & Məlumatlar</h3>
+    <div id="modalRules" style="font-size:var(--fs-small);color:#e4e4e7;margin-bottom:14px"></div>
+    <button id="mClearBtn" class="modal-btn" onclick="clearDoneFlags()">🔄 "Bitdi" İşarələrini Sıfırla</button>
+    <button id="mExpBtn" class="modal-btn" onclick="exportData()">📤 Ehtiyat Nüsxəni Yüklə (JSON)</button>
+    <button id="mImpBtn" class="modal-btn" onclick="importData()">📥 Ehtiyat Nüsxəni Yüklə (Import)</button>
+    <button id="mResetBtn" class="modal-btn" style="color:#f87171;border-color:rgba(239,68,68,.4)" onclick="resetAllData()">🗑️ Hər Şeyi Sıfırla</button>
+    <button id="mCloseBtn" class="modal-btn" style="background:var(--neon);color:#050505;border:none" onclick="closeModal()">Bağla</button>
+  </div>
+</div>
+
+<script>
+const UI={
+  az:{
+    sub:"Nurlan · Bədən Rekompozisiyası (100% Trenajor)",
+    wake:"☀️ Ekran",wakeOn:"Ekran açıq qalacaq",wakeOff:"Normal ekran",wakeNo:"Dəstəklənmir",
+    week:(w,c)=>`Həftə ${w} · Məşqlər: ${c}`,
+    deloadOff:"Yüngül -30%: OFF",deloadOn:"Yüngül -30%: ON",
+    deloadAlert:"⚠️ <strong>Yüngülləşdirmə həftəsi tövsiyə olunur!</strong> 15+ məşq tamamlamısınız. Bu həftə çəkiləri 30% azaldın.",
+    tabA:"MƏŞQ A",tabASub:"Leg Press · Chest · Row · Core",
+    tabB:"MƏŞQ B",tabBSub:"Leg Ext/Curl · Çiyin · Lat · Qollar",
+    breath:"<strong>Nurlan üçün HIT qaydası:</strong> İtələyəndə/çəkəndə nəfəs verin (<strong>2 san</strong>), <strong>1 san</strong> saxlayın, qaytaranda nəfəs alın (<strong>3 san</strong>). Nəfəsi tutmayın. İlk 2 həftə texnikanı öyrənmək üçün <strong>2–3 təkrar ehtiyat</strong> saxlayın.",
+    warmTitle:"Faza 0 · İsinmə (5 dəq)",
+    mob:[
+      {id:"mob1",t:"1. Velotrenajor və ya Qaçış zolağı (5 dəq)",d:"Ağır çəkilərdən əvvəl diz, çanaq və çiyinləri qızdırmaq üçün yüngül temp."},
+      {id:"mob2",t:"2. Yaxınlaşma yanaşması (1x8 təkrar yarı çəki ilə)",d:"Ayaq və yuxarı bədənin ilk hərəkətindən əvvəl yarı çəki ilə 8 yavaş təkrar edin."}
+    ],
+    cardioTitle:"Metabolik Kardio · Zona 2",cardioChip:"10–15 Dəq",
+    cardioDesc:"Maili qaçış zolağında yeriş (meyillilik 5–7%, sürət 4.5–5.2 km/saat) və ya Velotrenajor. 92 kq çəkidə dizləri yükləmədən yağ yandırmaq üçün idealdır.",
+    m10:"10 dəq",m12:"12 dəq (Std)",m15:"15 dəq",
+    cStart:"Başla",cPause:"Fasilə",cResume:"Davam et",cDone:"Bitdi!",cReset:"Sıfırla",
+    finish:"✓ Məşqi Tamamla və Yadda Saxla",
+    savedNext:"Məşq yadda saxlanıldı! Növbəti: ",
+    restLbl:"İSTİRAHƏT",restReady:"HAZIR",restRun:"DAVAM EDİR",restGo:"BAŞLA!",
+    cadLbl:"TEMP 2·1·3",repPref:"TƏK: ",cadStop:"DAYANIB",cadPause:"FASİLƏ",
+    cadPush:"İTƏLƏ · ",cadHold:"SAXLA · 1",cadDown:"ENDİR · ",
+    vidBtn:"Video",vidTitle:"İcra texnikası",vidClose:"✕ Bağla",vidExt:"YouTube-da aç ↗",
+    guideBtn:"📖 Texnika",setup:"QURULUŞ:",exec:"İCRA:",err:"SƏHV:",
+    done:"✓ BİTDİ",todo:"○ EDİLƏCƏK",target:"Hədəf:",sets:"yanaşma",
+    uRip:"təkrar",uSide:"təkrar/tərəf",uSec:"san",
+    setLbl:"YANAŞMA",holdLbl:"(Saxlama)",deloadKg:"Yüngül:",
+    kgLbl:"Çəki (kq)",repsLbl:"Təkrar",sideLbl:"Təkrar / tərəf",secLbl:"Saniyə",
+    prog:(max,u,step,min)=>`🚀 Hədəf tamamlandı (${max} ${u})! Növbəti dəfə: +${step} kq artırın və ${min} ${u} ilə başlayın.`,
+    modalTitle:"Qaydalar & Məlumatlar",
+    modalRules:"<p><strong>1. Tezlik (Həftədə 3 dəfə):</strong> Məşq A və Məşq B-ni növbələşdirin (məs. B.e A, Çər B, Cümə A — gələn həftə B.e B, Çər A, Cümə B).</p><p><strong>2. İsinmə yanaşması:</strong> Hər əzələ qrupunun ilk hərəkətindən əvvəl yarı çəki ilə 1x8 təkrar edin.</p><p><strong>3. Artım qaydası:</strong> Bütün yanaşmalarda maksimum təkrarı təmiz texnika ilə etdikdə çəkini 1 pillə artırın.</p>",
+    mClear:"🔄 \"Bitdi\" İşarələrini Sıfırla",mExp:"📤 Ehtiyat Nüsxəni Yüklə (JSON)",mImp:"📥 Ehtiyat Nüsxəni Yüklə (Import)",mReset:"🗑️ Hər Şeyi Sıfırla",mClose:"Bağla",
+    confirmReset:"Bütün məlumatlar silinsin?",toastClear:"İşarələr sıfırlandı",toastExp:"Fayl yükləndi",toastImp:"Bərpa olundu!",badFile:"Yanlış fayl"
+  },
+  sv:{
+    sub:"Nurlan · Kroppsrekomposition (100% Maskiner)",
+    wake:"☀️ Skärm",wakeOn:"Skärm alltid på",wakeOff:"Normal skärm",wakeNo:"Stöds ej",
+    week:(w,c)=>`Vecka ${w} · Pass: ${c}`,
+    deloadOff:"Deload -30%: AV",deloadOn:"Deload -30%: PÅ",
+    deloadAlert:"⚠️ <strong>Deload-vecka rekommenderas!</strong> Du har gjort 15+ pass. Sänk vikterna med 30% denna vecka för återhämtning.",
+    tabA:"PASS A",tabASub:"Leg Press · Chest · Row · Core",
+    tabB:"PASS B",tabBSub:"Leg Ext/Curl · Axlar · Lat · Armar",
+    breath:"<strong>HIT-regel för Nurlan:</strong> Andas ut vid press/drag (<strong>2 sek</strong>), håll <strong>1 sek</strong>, andas in på vägen tillbaka (<strong>3 sek</strong>). Håll aldrig andan. Första 2 veckorna: lämna <strong>2–3 reps i reserv</strong>.",
+    warmTitle:"Fas 0 · Uppvärmning (5 min)",
+    mob:[
+      {id:"mob1",t:"1. Motionscykel eller Löpband (5 min)",d:"Lätt tempo för att värma upp knän, höfter och axlar före tunga vikter."},
+      {id:"mob2",t:"2. Uppvärmningsset (1x8 reps på halva vikten)",d:"Gör 8 långsamma reps på halva arbetsvikten före första ben- och överkroppsövningen."}
+    ],
+    cardioTitle:"Metabolisk Kondition · Zon 2",cardioChip:"10–15 Min",
+    cardioDesc:"Gång i uppförsbacke på löpband (lutning 5–7%, 4.5–5.2 km/h) eller motionscykel i jämnt tempo. Skonsamt för knäna vid 92 kg och effektivt för fettförbränning.",
+    m10:"10 min",m12:"12 min (Std)",m15:"15 min",
+    cStart:"Starta",cPause:"Paus",cResume:"Fortsätt",cDone:"Klart!",cReset:"Nollställ",
+    finish:"✓ Avsluta och Spara Pass",
+    savedNext:"Pass sparat! Nästa: ",
+    restLbl:"VILA",restReady:"REDO",restRun:"PÅGÅR",restGo:"KÖR!",
+    cadLbl:"TEMPO 2·1·3",repPref:"REPS: ",cadStop:"STOPP",cadPause:"PAUS",
+    cadPush:"TRYCK · ",cadHold:"HÅLL · 1",cadDown:"SÄNK · ",
+    vidBtn:"Video",vidTitle:"Utförande",vidClose:"✕ Stäng",vidExt:"Öppna på YouTube ↗",
+    guideBtn:"📖 Teknik",setup:"INSTÄLLNING:",exec:"UTFÖRANDE:",err:"MISSTAG:",
+    done:"✓ KLAR",todo:"○ ATT GÖRA",target:"Mål:",sets:"set",
+    uRip:"reps",uSide:"reps/sida",uSec:"sek",
+    setLbl:"SET",holdLbl:"(Håll)",deloadKg:"Deload:",
+    kgLbl:"Vikt (kg)",repsLbl:"Repetitioner",sideLbl:"Reps / sida",secLbl:"Sekunder",
+    prog:(max,u,step,min)=>`🚀 Mål uppnått (${max} ${u})! Nästa gång: öka +${step} kg och börja på ${min} ${u}.`,
+    modalTitle:"Regler & Data",
+    modalRules:"<p><strong>1. Frekvens (3 ggr/vecka):</strong> Växla mellan Pass A och Pass B (t.ex. Mån A, Ons B, Fre A — nästa vecka Mån B, Ons A, Fre B).</p><p><strong>2. Uppvärmningsset:</strong> Gör 1x8 reps på halva vikten före första övningen för under- och överkropp.</p><p><strong>3. Progression:</strong> När du klarar max antal reps i alla set med strikt teknik, höj vikten ett steg.</p>",
+    mClear:"🔄 Nollställ \"Klar\"-markeringar",mExp:"📤 Exportera Backup (JSON)",mImp:"📥 Importera Backup",mReset:"🗑️ Nollställ Allt",mClose:"Stäng",
+    confirmReset:"Nollställa all sparad data?",toastClear:"Markeringar nollställda",toastExp:"Backup nedladdad",toastImp:"Återställd!",badFile:"Ogiltig fil"
+  }
+};
+
+const WORKOUTS={
+  A:[
+    {
+      p:{az:"Blok 1 · Ayaqlar & Sağrı (İstirahət 90s)",sv:"Block 1 · Ben & Säte (Vila 90s)"},
+      i:[
+        {id:"N_A_1A",c:"1A",n:"Leg Press (Horizontal Machine)",sets:3,min:10,max:12,step:5,kg:45,v:[["59s","https://www.youtube.com/watch?v=nDh_BlnLCGc"]],
+          az:{s:"Oturacağı rahat tənzimləyin, ayaqlar platformanın mərkəzində çiyin enində, dizlər 90 dərəcə.",e:"Dabanlarla 2 san nəfəs verərək itələyin (dizləri tam kilidləməyin), 3 san yavaş endirin.",x:"Çanağı oturacaqdan qaldırmaq və ya dizləri içəri sıxmaq."},
+          sv:{s:"Justera ryggstödet bekvämt, fötterna axelbrett mitt på plattan, 90 grader i knäna.",e:"Tryck ifrån med hälarna i 2 sek på utandning (lås ej knäna), sänk långsamt i 3 sek.",x:"Lyfta rumpan från dynan eller låta knäna falla inåt."}
+        },
+        {id:"N_A_1B",c:"1B",n:"Seated Leg Curl (Arxa Bud)",sets:2,min:10,max:12,step:2.5,kg:25,v:[["29s","https://www.youtube.com/watch?v=Orxowest56U"]],
+          az:{s:"Diz oynağını trenajorun oxu ilə bərabərləşdirin, yastıq topuqların üstündə olsun.",e:"Ayaqları 2 san nəfəs verərək oturacağın altına bükün, 1 san saxlayın, 3 san yavaş qaytarın.",x:"Bədəni irəli atmaq və ya beli söykənəcəkdən ayırmaq."},
+          sv:{s:"Rikta in knäleden mot maskinens rörelseaxel, dynan strax ovanför hälarna.",e:"Böj benen under sitsen i 2 sek på utandning, håll 1 sek, återgå långsamt i 3 sek.",x:"Kasta överkroppen framåt eller släppa svanken från ryggstödet."}
+        }
+      ]
+    },
+    {
+      p:{az:"Blok 2 · Sinə & Kürək (İstirahət 90s)",sv:"Block 2 · Bröst & Rygg (Vila 90s)"},
+      i:[
+        {id:"N_A_2A",c:"2A",n:"Chest Press (Sinə Trenajoru)",sets:3,min:8,max:12,step:2.5,kg:25,v:[["14s","https://www.youtube.com/watch?v=YXjhMV7uz4c"]],
+          az:{s:"Oturacaq hündürlüyü tutacaqları sinənin ortası səviyyəsində saxlasın, kürək tam söykənsin.",e:"Çiyinləri ayırmadan 2 san nəfəs verərək irəli itələyin, 3 san geri qaytarın.",x:"Çiyinləri qulaqlara doğru qaldırmaq və ya boynu gərmək."},
+          sv:{s:"Ställ in sitsen så handtagen är i höjd med bröstets mitt, skuldrorna mot dynan.",e:"Pressa framåt i 2 sek på utandning utan att lyfta axlarna, återgå i 3 sek.",x:"Dra upp axlarna mot öronen eller spänna nacken."}
+        },
+        {id:"N_A_2B",c:"2B",n:"Seated Row (Kürək Çəkmə)",sets:3,min:8,max:12,step:2.5,kg:30,v:[["24s","https://www.youtube.com/watch?v=GZbfZ033f74"]],
+          az:{s:"Sinəni yastığa söykəyin (və ya düz bel ilə oturun), çiyinlər aşağıda.",e:"Kürək sümüklərini sıxaraq tutacaqları göbəyə doğru 2 san çəkin, 1 san saxlayın, 3 san açın.",x:"Bellə yellənmək və ya çiyinləri yuxarı çəkmək."},
+          sv:{s:"Stöd bröstet mot dynan (eller sitt med rak rygg), axlarna sänkta.",e:"Dra handtagen mot naveln och kläm ihop skulderbladen i 2 sek, håll 1 sek, sträck ut i 3 sek.",x:"Gunga med ryggen eller dra upp axlarna."}
+        }
+      ]
+    },
+    {
+      p:{az:"Blok 3 · Çiyin & Qorunan Qarın (İstirahət 60s)",sv:"Block 3 · Axlar & Skonsam Core (Vila 60s)"},
+      i:[
+        {id:"N_A_3A",c:"3A",n:"Face Pull (Kabel · Duruş)",sets:2,min:12,max:15,step:1.25,kg:10,v:[["16s","https://www.youtube.com/watch?v=pB9qVPwWp1I"]],
+          az:{s:"Kabel üz səviyyəsində, kəndiri baş barmaqlar özünüzə tərəf tutun.",e:"Dirsəkləri yana açaraq alına doğru 2 san çəkin, 3 san geri qaytarın.",x:"Çəkməyə kömək etmək üçün beli arxaya əymək."},
+          sv:{s:"Kabeln i ansiktshöjd, greppa repet med tummarna pekande mot dig.",e:"Dra mot pannan samtidigt som du för isär armbågarna i 2 sek, återgå i 3 sek.",x:"Svanka ländryggen för att hjälpa till i draget."}
+        },
+        {id:"N_A_3B",c:"3B",n:"Pallof Press (Kabel · Core)",u:"side",sets:2,min:10,max:12,step:1.25,kg:7.5,v:[["31s","https://www.youtube.com/watch?v=AH_QZLm_0-s"]],
+          az:{s:"Kabelə yan durun (sinə səviyyəsi), tutacağı iki əllə sinənin ortasında saxlayın.",e:"Bədəni döndərmədən əlləri düz irəli 2 san itələyin, 1 san saxlayın, 3 san sinəyə qaytarın.",x:"Kabelin çiyinləri və ya çanağı özünə tərəf döndərməsinə imkan vermək."},
+          sv:{s:"Stå med sidan mot kabeln (brösthöjd), håll handtaget med båda händerna mot bröstbenet.",e:"Tryck händerna rakt fram i 2 sek utan att rotera bålen, håll 1 sek, återgå i 3 sek.",x:"Låta kabeln dra med sig axlar eller höfter i en rotation."}
+        }
+      ]
+    }
+  ],
+  B:[
+    {
+      p:{az:"Blok 1 · Ayaqlar & Baldır (İstirahət 90s)",sv:"Block 1 · Ben & Vader (Vila 90s)"},
+      i:[
+        {id:"N_B_1A",c:"1A",n:"Leg Extension (Ön Bud)",sets:2,min:10,max:15,step:2.5,kg:25,v:[["26s","https://www.youtube.com/watch?v=YyvSfVjQeL0"]],
+          az:{s:"Dizi trenajorun qırmızı oxu ilə bərabərləşdirin, yastıq topuqların üstündə.",e:"Ayaqları 2 san nəfəs verərək düzəldin, yuxarıda 1 san sıxın, 3 san nəzarətlə endirin.",x:"Sürətlə təpik atmaq və ya çanağı qaldırmaq."},
+          sv:{s:"Rikta in knäna mot maskinens rörelseaxel, dynan strax ovanför fotlederna.",e:"Sträck ut benen i 2 sek på utandning, spänn 1 sek i toppläget, sänk kontrollerat i 3 sek.",x:"Sparka upp vikten snabbt eller lyfta höften från sitsen."}
+        },
+        {id:"N_B_1B",c:"1B",n:"Calf Raise (Leg Press · Baldır)",sets:2,min:12,max:15,step:5,kg:40,v:[["22s","https://www.youtube.com/watch?v=M4FojyRAowE"]],
+          az:{s:"Yalnız pəncə uclarını Leg Press platformasının aşağı kənarına qoyun, dizlər azca bükülü.",e:"Pəncə uclarında 2 san itələyin, 1 san saxlayın, dabanları 3 san aşağı endirin.",x:"Topuqlar üzərində sürətlə sıçramaq."},
+          sv:{s:"Placera endast framfötterna på nedre kanten av benpressplattan, lätt böjda knän.",e:"Pressa upp på tå i 2 sek, håll 1 sek i toppläget, sänk hälarna i 3 sek.",x:"Studsa snabbt i bottenläget."}
+        }
+      ]
+    },
+    {
+      p:{az:"Blok 2 · Şaquli Çəkmə & İtələmə (İstirahət 90s)",sv:"Block 2 · Vertikalt Drag & Press (Vila 90s)"},
+      i:[
+        {id:"N_B_2A",c:"2A",n:"Lat Pulldown (Kürək Eni)",sets:3,min:8,max:12,step:2.5,kg:30,v:[["48s","https://www.youtube.com/watch?v=hnSqbBk15tw"]],
+          az:{s:"Budları yastıqların altına sıx bərkidin, tutuş çiyinlərdən bir az geniş.",e:"Ştanqı sinənin yuxarı hissəsinə 2 san nəfəs verərək çəkin, 3 san yavaş yuxarı buraxın.",x:"Boyun arxasına çəkmək və ya arxaya çox əyilmək."},
+          sv:{s:"Lås låren stadigt under dynorna, greppa stången något bredare än axelbrett.",e:"Dra stången mot övre delen av bröstet i 2 sek på utandning, återgå långsamt i 3 sek.",x:"Dra bakom nacken eller luta överkroppen för långt bakåt."}
+        },
+        {id:"N_B_2B",c:"2B",n:"Shoulder Press (Çiyin Trenajoru)",sets:2,min:8,max:12,step:2.5,kg:15,v:[["11s","https://www.youtube.com/watch?v=GcY6TZxfS0k"]],
+          az:{s:"Tutacaqlar çiyin səviyyəsində, kürək tam söykənəcəyə yapışsın.",e:"Dirsəkləri kilidləmədən 2 san yuxarı itələyin, 3 san yavaş endirin.",x:"Beli söykənəcəkdən ayırmaq."},
+          sv:{s:"Handtagen i axelhöjd, ryggen stadigt pressad mot ryggstödet.",e:"Pressa uppåt i 2 sek utan att låsa armbågarna, sänk långsamt i 3 sek.",x:"Släppa ländryggen från dynan."}
+        }
+      ]
+    },
+    {
+      p:{az:"Blok 3 · Qollar & Core (İstirahət 60s)",sv:"Block 3 · Armar & Core (Vila 60s)"},
+      i:[
+        {id:"N_B_3A",c:"3A",n:"Triceps Pushdown (Yuxarı Kabel)",sets:2,min:10,max:15,step:1.25,kg:12.5,v:[["30s","https://www.youtube.com/watch?v=NvZKjiZ8NYc"]],
+          az:{s:"Yuxarı kabeldə kəndir və ya tutacaq, dirsəklər yanlara yapışsın.",e:"Saidləri 2 san aşağı açın, 3 san yuxarı qaytarın.",x:"Dirsəkləri irəli-geri hərəkət etdirmək."},
+          sv:{s:"Hög kabel med rep eller stång, armbågarna låsta intill sidorna.",e:"Sträck underarmarna nedåt i 2 sek på utandning, återgå i 3 sek.",x:"Flytta armbågarna fram och tillbaka."}
+        },
+        {id:"N_B_3B",c:"3B",n:"Biceps Curl (Aşağı Kabel)",sets:2,min:10,max:15,step:1.25,kg:10,v:[["21s","https://www.youtube.com/watch?v=NFzTWp2qpiE"]],
+          az:{s:"Aşağı kabelin qarşısında durun, dirsəklər bədən yanında sabit.",e:"Qolları 2 san bükün, 1 san saxlayın, gərginliyi buraxmadan 3 san endirin.",x:"Çəkini qaldırmaq üçün belli yelləmək."},
+          sv:{s:"Stå framför låg kabel, armbågarna stilla längs sidorna.",e:"Böj armarna i 2 sek på utandning, håll 1 sek, sänk i 3 sek med bibehållen spänning.",x:"Gunga med ryggen för att få upp vikten."}
+        },
+        {id:"N_B_4",c:"4",n:"Plank (Skamya və ya Döşəmə · Core)",u:"sec",rstep:5,sets:2,min:30,max:45,step:0,kg:0,v:[["42s","https://www.youtube.com/watch?v=pSHjTRCQxIw"]],
+          az:{s:"Əlləri skamyanın kənarına (daha rahatdır) və ya dirsəkləri yerə qoyun, bədən düz xəttdə.",e:"Qarın və sağrını güclü sıxın, göbəyi içəri çəkin, yavaş nəfəs alın.",x:"Çanağı aşağı salıb beli əymək."},
+          sv:{s:"Händerna på en bänk (bekvämare) eller armbågarna i golvet, kroppen i en rak linje.",e:"Spänn mage och säte hårt, dra in naveln, andas lugnt och jämnt.",x:"Låta höften sjunka ner och svanka."}
+        }
+      ]
+    }
+  ]
+};
+
+const KEY="gym_hit_nurlan_az_sv_v1",TKEY="gym_hit_nurlan_timers_v1";
+let state={lang:"az",currentTab:"A",completedCount:0,deloadMode:false,mobility:{},doneMap:{},logs:{}};
+let tState={restEnd:null,cardioEnd:null,cardioDef:720,cardioPaused:720};
+
+function L(){return UI[state.lang]||UI.az}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(tState))}catch(e){}}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
+
+function load(){
+  try{
+    const r=localStorage.getItem(KEY);if(r)state={...state,...JSON.parse(r)};
+    const tr=localStorage.getItem(TKEY);if(tr)tState={...tState,...JSON.parse(tr)};
+  }catch(e){}
+  if(!state.lang)state.lang="az";
+  if(!state.doneMap)state.doneMap={};if(!state.mobility)state.mobility={};if(!state.logs)state.logs={};
+  ["A","B"].forEach(w=>WORKOUTS[w].forEach(g=>g.i.forEach(ex=>{
+    if(!state.logs[ex.id])state.logs[ex.id]={};
+    for(let s=1;s<=ex.sets;s++)if(!state.logs[ex.id]["s"+s])state.logs[ex.id]["s"+s]={kg:ex.kg,reps:ex.min};
+  })));
+}
+
+function setLang(l){state.lang=l;document.documentElement.lang=l;save();render()}
+function openVideoModal(url,title){
+  try{const v=new URL(url).searchParams.get("v");document.getElementById("videoModalTitle").textContent=title;document.getElementById("videoIframe").src=v?`https://www.youtube.com/embed/${v}?autoplay=1&rel=0&playsinline=1`:url;document.getElementById("videoFallbackLink").href=url;document.getElementById("videoModal").classList.add("open")}catch(e){window.open(url,"_blank")}
+}
+function closeVideoModal(){document.getElementById("videoModal").classList.remove("open");document.getElementById("videoIframe").src=""}
+
+function render(){
+  const t=L(),lng=state.lang;
+  document.getElementById("langAz").classList.toggle("active",lng==="az");
+  document.getElementById("langSv").classList.toggle("active",lng==="sv");
+  document.getElementById("headerSub").textContent=t.sub;
+  document.getElementById("wakeBtn").textContent=t.wake;
+  document.getElementById("weekBadge").textContent=t.week(Math.floor(state.completedCount/3)+1,state.completedCount);
+  const db=document.getElementById("deloadBtn"),da=document.getElementById("deloadAlert");
+  db.textContent=state.deloadMode?t.deloadOn:t.deloadOff;
+  db.classList.toggle("active",!!state.deloadMode);
+  da.innerHTML=t.deloadAlert;
+  da.classList.toggle("show",state.completedCount>=15&&!state.deloadMode);
+  document.getElementById("tabA").classList.toggle("active",state.currentTab==="A");
+  document.getElementById("tabB").classList.toggle("active",state.currentTab==="B");
+  document.getElementById("tabATitle").textContent=t.tabA;
+  document.getElementById("tabASub").textContent=t.tabASub;
+  document.getElementById("tabBTitle").textContent=t.tabB;
+  document.getElementById("tabBSub").textContent=t.tabBSub;
+  document.getElementById("breathBar").innerHTML=t.breath;
+  document.getElementById("warmTitle").textContent=t.warmTitle;
+  document.getElementById("mobilityContainer").innerHTML=t.mob.map(m=>`<label class="mob-item"><input type="checkbox" ${state.mobility[m.id]?"checked":""} onchange="toggleMob('${m.id}',this.checked)"/><div class="mob-text"><strong>${m.t}</strong><span>${m.d}</span></div></label>`).join("");
+  document.getElementById("cardioTitle").textContent=t.cardioTitle;
+  document.getElementById("cardioChip").textContent=t.cardioChip;
+  document.getElementById("cardioDesc").textContent=t.cardioDesc;
+  document.getElementById("cMin10").textContent=t.m10;
+  document.getElementById("cMin12").textContent=t.m12;
+  document.getElementById("cMin15").textContent=t.m15;
+  document.getElementById("cardioStartBtn").textContent=tState.cardioEnd?t.cPause:t.cStart;
+  document.getElementById("cardioResetBtn").textContent=t.cReset;
+  document.getElementById("finishBtn").textContent=t.finish;
+  document.getElementById("restLbl").textContent=t.restLbl;
+  if(!tState.restEnd)document.getElementById("restStatus").textContent=t.restReady;
+  document.getElementById("restStopBtn").textContent=lng==="az"?"Dayan":"Stopp";
+  document.getElementById("cadLbl").textContent=t.cadLbl;
+  document.getElementById("repCounter").textContent=t.repPref+reps;
+  if(!cRun){document.getElementById("cadencePhase").textContent=t.cadStop;document.getElementById("cadenceBtn").textContent="▶ "+t.cStart}
+  document.getElementById("cadResetBtn").textContent=t.cReset;
+  document.getElementById("videoCloseBtn").textContent=t.vidClose;
+  document.getElementById("videoFallbackLink").textContent=t.vidExt;
+  document.getElementById("modalTitle").textContent=t.modalTitle;
+  document.getElementById("modalRules").innerHTML=t.modalRules;
+  document.getElementById("mClearBtn").textContent=t.mClear;
+  document.getElementById("mExpBtn").textContent=t.mExp;
+  document.getElementById("mImpBtn").textContent=t.mImp;
+  document.getElementById("mResetBtn").textContent=t.mReset;
+  document.getElementById("mCloseBtn").textContent=t.mClose;
+
+  const cont=document.getElementById("exercisesContainer");
+  cont.innerHTML="";
+  WORKOUTS[state.currentTab].forEach(g=>{
+    const lbl=document.createElement("div");lbl.className="pair-label";lbl.textContent=g.p[lng];cont.appendChild(lbl);
+    g.i.forEach(ex=>{
+      const log=state.logs[ex.id],dk=`${state.currentTab}_${ex.id}`,done=!!state.doneMap[dk],isBw=ex.step===0,rstep=ex.rstep||1;
+      const uTxt=ex.u==="sec"?t.uSec:(ex.u==="side"?t.uSide:t.uRip);
+      const repLabel=ex.u==="sec"?t.secLbl:(ex.u==="side"?t.sideLbl:t.repsLbl);
+      const gx=ex[lng];
+      let allMax=true,setsHtml="";
+      for(let s=1;s<=ex.sets;s++){
+        const sd=log["s"+s];if(sd.reps<ex.max)allMax=false;
+        const dKg=(Math.round(sd.kg*0.7*2)/2).toFixed(1).replace(/\.0$/,"");
+        const kgBox=isBw?"":`<div class="stepper-group"><div class="stepper-label">${t.kgLbl}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',-${ex.step})">−</button><div class="step-val">${sd.kg}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',${ex.step})">+</button></div></div>`;
+        setsHtml+=`<div class="set-row"><div class="set-head"><span>${t.setLbl} ${s} ${ex.u==="sec"?t.holdLbl:"(1-2 RIR)"}</span>${state.deloadMode&&!isBw?`<span class="deload-target">${t.deloadKg} ${dKg} kg</span>`:""}</div><div class="controls-grid" style="${isBw?"grid-template-columns:1fr":""}">${kgBox}<div class="stepper-group"><div class="stepper-label">${repLabel}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',-${rstep})">−</button><div class="step-val">${sd.reps}${ex.u==="sec"?"s":""}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',${rstep})">+</button></div></div></div></div>`;
+      }
+      const vids=(ex.v||[]).map(v=>`<button type="button" class="video-btn" onclick="openVideoModal('${v[1]}','${ex.n} · ${t.vidBtn}')">🎥 ${t.vidBtn} (${v[0]})</button>`).join("");
+      const timerBtn=ex.u==="sec"?`<button type="button" class="guide-btn" style="border-color:var(--neon);color:var(--neon)" onclick="startRest(${log.s1.reps})">⏱️ ${log.s1.reps}s</button>`:"";
+      const card=document.createElement("div");card.className=`ex-card ${done?"is-done":""}`;
+      card.innerHTML=`<div class="ex-header-top"><h3 class="ex-name"><span class="ex-code">${ex.c}</span>${ex.n}</h3><button type="button" class="done-flag-btn ${done?"checked":""}" onclick="toggleDone('${dk}')">${done?t.done:t.todo}</button></div><div class="ex-meta">${t.target} <strong>${ex.sets} ${t.sets} × ${ex.min}-${ex.max} ${uTxt}</strong></div><div class="ex-actions"><button type="button" class="guide-btn" onclick="document.getElementById('g_${dk}').classList.toggle('open')">${t.guideBtn}</button>${timerBtn}${vids}</div><div id="g_${dk}" class="guide-box"><p><span class="g-setup">${t.setup}</span> ${gx.s}</p><p><span class="g-exec">${t.exec}</span> ${gx.e}</p><p><span class="g-err">${t.err}</span> ${gx.x}</p></div><div class="prog-banner ${!state.deloadMode&&allMax&&!isBw?"show":""}">${t.prog(ex.max,uTxt,ex.step,ex.min)}</div><div class="sets-wrap">${setsHtml}</div>`;
+      cont.appendChild(card);
+    });
+  });
+}
+
+function toggleDone(dk){state.doneMap[dk]=!state.doneMap[dk];save();render()}
+function clearDoneFlags(){state.doneMap={};save();render();closeModal();toast(L().toastClear)}
+function selectWorkout(t){state.currentTab=t;save();render()}
+function toggleDeload(){state.deloadMode=!state.deloadMode;save();render()}
+function toggleMob(id,v){state.mobility[id]=v;save()}
+function upd(id,s,f,d){let v=Math.max(0,Math.round((state.logs[id]["s"+s][f]+d)*100)/100);state.logs[id]["s"+s][f]=v;save();render()}
+function completeWorkout(){state.completedCount++;state.mobility={};state.doneMap={};state.currentTab=state.currentTab==="A"?"B":"A";save();render();window.scrollTo({top:0,behavior:"smooth"});toast(L().savedNext+state.currentTab)}
+
+let actx=null;
+function beep(f=600,d=.08){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function fmt(s){const c=Math.max(0,s);return`${String(Math.floor(c/60)).padStart(2,"0")}:${String(c%60).padStart(2,"0")}`}
+
+let rInt=null;
+function startRest(sec){clearInterval(rInt);tState.restEnd=Date.now()+sec*1000;saveT();beep(520,.06);tickRest();rInt=setInterval(tickRest,250)}
+function tickRest(){if(!tState.restEnd)return;const t=L(),rem=Math.ceil((tState.restEnd-Date.now())/1000);if(rem<=0){clearInterval(rInt);tState.restEnd=null;saveT();document.getElementById("restDisplay").textContent="00:00";document.getElementById("restStatus").textContent=t.restGo;document.getElementById("restStatus").style.color="var(--neon)";beep(880,.2);if(navigator.vibrate)navigator.vibrate([200,100,200])}else{document.getElementById("restDisplay").textContent=fmt(rem);document.getElementById("restStatus").textContent=t.restRun;document.getElementById("restStatus").style.color="var(--warn)"}}
+function stopRest(){clearInterval(rInt);tState.restEnd=null;saveT();document.getElementById("restDisplay").textContent="01:30";document.getElementById("restStatus").textContent=L().restReady;document.getElementById("restStatus").style.color="var(--neon)"}
+
+let cInt=null,cRun=false,cTick=0,reps=0;
+function toggleCadence(){const t=L();if(cRun){clearInterval(cInt);cRun=false;document.getElementById("cadenceBtn").textContent="▶ "+t.cStart;document.getElementById("cadencePhase").textContent=t.cadPause}else{cRun=true;document.getElementById("cadenceBtn").textContent="❚❚ "+t.cPause;stepCad();cInt=setInterval(stepCad,1000)}}
+function stepCad(){const t=L(),el=document.getElementById("cadencePhase");if(cTick===0){reps++;document.getElementById("repCounter").textContent=t.repPref+reps;el.textContent=t.cadPush+"1";el.className="dock-display cad-push";beep(740,.08)}else if(cTick===1){el.textContent=t.cadPush+"2"}else if(cTick===2){el.textContent=t.cadHold;el.className="dock-display cad-hold";beep(580,.06)}else{el.textContent=t.cadDown+(cTick-2);el.className="dock-display cad-down";if(cTick===3)beep(420,.06)}cTick=(cTick+1)%6}
+function resetCadence(){const t=L();clearInterval(cInt);cRun=false;cTick=0;reps=0;document.getElementById("cadenceBtn").textContent="▶ "+t.cStart;document.getElementById("cadencePhase").textContent=t.cadStop;document.getElementById("cadencePhase").className="dock-display";document.getElementById("repCounter").textContent=t.repPref+"0"}
+
+let caInt=null;
+function setCardioDuration(s){clearInterval(caInt);tState.cardioEnd=null;tState.cardioDef=s;tState.cardioPaused=s;saveT();document.getElementById("cardioDisplay").textContent=fmt(s);document.getElementById("cardioStartBtn").textContent=L().cStart}
+function toggleCardio(){const t=L(),b=document.getElementById("cardioStartBtn"),base=tState.cardioDef||720;if(tState.cardioEnd){const rem=Math.max(0,Math.ceil((tState.cardioEnd-Date.now())/1000));clearInterval(caInt);tState.cardioEnd=null;tState.cardioPaused=rem;saveT();document.getElementById("cardioDisplay").textContent=fmt(rem);b.textContent=t.cResume}else{tState.cardioEnd=Date.now()+(tState.cardioPaused>0?tState.cardioPaused:base)*1000;saveT();b.textContent=t.cPause;tickCa();caInt=setInterval(tickCa,250)}}
+function tickCa(){if(!tState.cardioEnd)return;const t=L(),b=document.getElementById("cardioStartBtn"),rem=Math.ceil((tState.cardioEnd-Date.now())/1000);if(rem<=0){clearInterval(caInt);tState.cardioEnd=null;tState.cardioPaused=0;saveT();document.getElementById("cardioDisplay").textContent="00:00";b.textContent=t.cDone;beep(880,.3)}else{document.getElementById("cardioDisplay").textContent=fmt(rem);b.textContent=t.cPause}}
+function resetCardio(){const base=tState.cardioDef||720;clearInterval(caInt);tState.cardioEnd=null;tState.cardioPaused=base;saveT();document.getElementById("cardioDisplay").textContent=fmt(base);document.getElementById("cardioStartBtn").textContent=L().cStart}
+
+let wl=null;
+async function toggleWakeLock(){const t=L(),b=document.getElementById("wakeBtn");if(!("wakeLock" in navigator))return toast(t.wakeNo);if(wl){await wl.release();wl=null;b.classList.remove("active");toast(t.wakeOff)}else{try{wl=await navigator.wakeLock.request("screen");b.classList.add("active");toast(t.wakeOn)}catch(e){}}}
+
+function openModal(){document.getElementById("settingsModal").classList.add("open")}
+function closeModal(){document.getElementById("settingsModal").classList.remove("open")}
+function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="gym_hit_nurlan_backup.json";a.click();toast(L().toastExp)}
+function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;load();save();render();closeModal();toast(L().toastImp)}}catch(x){alert(L().badFile)}};r.readAsText(e.target.files[0])};i.click()}
+function resetAllData(){if(confirm(L().confirmReset)){localStorage.removeItem(KEY);localStorage.removeItem(TKEY);location.reload()}}
+
+load();render();stopRest();resetCardio();
+</script>
+</body>
+</html>
