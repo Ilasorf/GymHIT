@@ -1,0 +1,18 @@
+{
+  "name": "GYM HIT · Francesco",
+  "short_name": "GYM HIT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='210' fill='none' stroke='%231a1a1a' stroke-width='28'/%3E%3Cpath d='M 256 46 A 210 210 0 1 1 62 338' fill='none' stroke='%2395D600' stroke-width='28' stroke-linecap='round'/%3E%3Ctext x='256' y='178' font-family='system-ui,sans-serif' font-weight='800' font-size='42' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='288' font-family='system-ui,sans-serif' font-weight='900' font-size='124' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='354' font-family='system-ui,sans-serif' font-weight='800' font-size='42' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
