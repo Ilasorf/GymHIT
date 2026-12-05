@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GYM HIT · Francesco</title>
+
+  <!-- PWA & iOS Standalone (nessuna barra indirizzi su iPhone) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GYM HIT" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='210' fill='none' stroke='%231a1a1a' stroke-width='28'/%3E%3Cpath d='M 256 46 A 210 210 0 1 1 62 338' fill='none' stroke='%2395D600' stroke-width='28' stroke-linecap='round'/%3E%3Ctext x='256' y='178' font-family='system-ui,sans-serif' font-weight='800' font-size='42' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='288' font-family='system-ui,sans-serif' font-weight='900' font-size='124' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='354' font-family='system-ui,sans-serif' font-weight='800' font-size='42' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #111111;
+      --card-done: #0c1705;
+      --border: #222222;
+      --accent: #95D600;
+      --accent-dim: rgba(149, 214, 0, 0.14);
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 10px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #050505;
+      border-color: var(--accent);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 16px 6px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+
+    .stats-bar strong {
+      color: var(--accent);
+    }
+
+    .container {
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ex-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ex-card.done {
+      border-color: var(--accent);
+      background: var(--card-done);
+    }
+
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ex-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .ex-meta {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .ex-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 8px 0 12px;
+      line-height: 1.35;
+    }
+
+    .check-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #0a0a0a;
+      color: transparent;
+      font-size: 1.1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ex-card.done .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #050505;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .field input {
+      width: 100%;
+      background: #070707;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .video-btn {
+      background: var(--accent-dim);
+      border: 1px solid rgba(149, 214, 0, 0.35);
+      color: var(--accent);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      height: 38px;
+    }
+
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 25;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      min-width: 54px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #050505;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #121212;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .modal h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .modal p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0 0 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-actions button {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #1a1a1a;
+      color: var(--text);
+    }
+
+    .modal-actions button.accent {
+      background: var(--accent);
+      color: #050505;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-row">
+      <div>
+        <div class="brand">GYM <span>HIT</span> · FRANCESCO</div>
+        <div class="subtitle">Cadenza 2·1·3 · 1–2 RIR · Piastre 15 lbs (6,8 kg)</div>
+      </div>
+      <button class="icon-btn" onclick="openModal()">⚙️ Dati</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-A" onclick="switchDay('A')">GIORNO A</div>
+      <div class="tab" id="tab-B" onclick="switchDay('B')">GIORNO B</div>
+      <div class="tab" id="tab-C" onclick="switchDay('C')">GIORNO C</div>
+    </div>
+  </header>
+
+  <div class="stats-bar">
+    <span>Sedute completate: <strong id="sessions-count">0</strong></span>
+    <span>Progresso oggi: <strong id="day-progress">0/5</strong></span>
+  </div>
+
+  <main class="container" id="exercise-list"></main>
+
+  <div class="footer-bar">
+    <div class="timer-box">
+      <span class="timer-display" id="timer-val">01:00</span>
+      <button class="icon-btn" onclick="startTimer(60)">60s</button>
+      <button class="icon-btn" onclick="startTimer(90)">90s</button>
+      <button class="icon-btn" onclick="resetTimer()">Stop</button>
+    </div>
+    <button class="btn-primary" onclick="finishWorkout()">Concludi Seduta</button>
+  </div>
+
+  <!-- Modal Backup & Reset -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h3>Gestione Progressi · Francesco</h3>
+      <p>Protocollo definizione & tono muscolare (51 anni · 180 cm · 84 kg). Quando arrivi a 15 ripetizioni pulite in entrambe le serie, aggiungi 1 piastra (+6,8 kg) e riparti da 8 ripetizioni.</p>
+      <div class="modal-actions">
+        <button class="accent" onclick="exportBackup()">Esporta Backup (JSON)</button>
+        <button onclick="document.getElementById('import-file').click()">Importa Backup (JSON)</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
+        <button onclick="resetDayChecks()">Azzera spunte giorno corrente</button>
+        <button onclick="closeModal()">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKOUTS = {
+      A: [
+        {
+          id: "a1",
+          name: "Chest Press (Multifunzione)",
+          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
+          note: "Spalle basse e scapole appoggiate allo schienale. 2s spinta, 1s fermo, 3s ritorno controllato senza far sbattere le piastre.",
+          video: "https://www.youtube.com/results?search_query=chest+press+multifunzione+esecuzione+corretta"
+        },
+        {
+          id: "a2",
+          name: "Lat Machine Avanti (Presa Larga)",
+          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
+          note: "Busto leggermente inclinato indietro, porta la barra al petto alto stringendo i dorsali. Risalita lenta in 3 secondi.",
+          video: "https://www.youtube.com/results?search_query=lat+machine+avanti+esecuzione+corretta"
+        },
+        {
+          id: "a3",
+          name: "Leg Extension (Rulli Inferiori)",
+          sets: "2 serie allenanti · 10–15 rip · Rec. 60s",
+          note: "Ginocchia allineate al perno della macchina. Distendi completamente le gambe, 1s di contrazione in alto, discesa lenta 3s.",
+          video: "https://www.youtube.com/results?search_query=leg+extension+esecuzione+corretta"
+        },
+        {
+          id: "a4",
+          name: "Pushdown Tricipiti (Barra Alta)",
+          sets: "2 serie allenanti · 10–15 rip · Rec. 45s",
+          note: "Gomiti bloccati ai fianchi, distendi completamente le braccia verso il basso senza slanciare il busto.",
+          video: "https://www.youtube.com/results?search_query=pushdown+tricipiti+barra+esecuzione"
+        },
+        {
+          id: "a5",
+          name: "Panca Addominali + Ellittica",
+          sets: "Crunch 2×12–15 + Ellittica 10 min",
+          note: "Crunch controllati senza tirare il collo. A seguire 10 minuti su ellittica Pro-Form a ritmo costante (respiro impegnato ma fluido).",
+          video: "https://www.youtube.com/results?search_query=crunch+panca+inclinata+addominali+esecuzione"
+        }
+      ],
+      B: [
+        {
+          id: "b1",
+          name: "Pulley Basso Seduto (Puleggia Bassa)",
+          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
+          note: "Piedi ben puntati sulla pedana frontale, schiena dritta. Tira l'impugnatura verso l'ombelico chiudendo le scapole.",
+          video: "https://www.youtube.com/results?search_query=pulley+basso+esecuzione+corretta"
+        },
+        {
+          id: "b2",
+          name: "Pec Deck / Croci ai Bracci",
+          sets: "2 serie allenanti · 10–15 rip · Rec. 60s",
+          note: "Avambracci appoggiati alle imbottiture laterali, gomiti all'altezza del petto. Chiudi al centro e controlla l'apertura in 3s.",
+          video: "https://www.youtube.com/results?search_query=pec+deck+fly+esecuzione+corretta"
+        },
+        {
+          id: "b3",
+          name: "Leg Curl in Piedi (Gamba Singola)",
+          sets: "2 serie per gamba · 10–15 rip · Rec. 45s",
+          note: "In piedi davanti ai rulli, appoggia la coscia e porta il tallone verso il gluteo. Discesa lenta senza dondolare il bacino.",
+          video: "https://www.youtube.com/results?search_query=standing+leg+curl+machine+esecuzione"
+        },
+        {
+          id: "b4",
+          name: "Curl Bicipiti (Puleggia Bassa)",
+          sets: "2 serie allenanti · 10–15 rip · Rec. 45s",
+          note: "In piedi davanti alla puleggia bassa, gomiti fermi lungo i fianchi. Porta la barra alle spalle e scendi in 3 secondi.",
+          video: "https://www.youtube.com/results?search_query=curl+bicipiti+cavo+basso+esecuzione"
+        },
+        {
+          id: "b5",
+          name: "Ab Wheel (Ruota) + Ellittica",
+          sets: "Ab Wheel 2×8–12 + Ellittica 10 min",
+          note: "Ginocchia a terra, glutei contratti e addome attivo (non inarcare la zona lombare). Poi 10 min di ellittica Pro-Form.",
+          video: "https://www.youtube.com/results?search_query=ab+wheel+rollout+esecuzione+corretta"
+        }
+      ],
+      C: [
+        {
+          id: "c1",
+          name: "Lat Machine Presa Inversa (Palmi verso di te)",
+          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
+          note: "Mani alla larghezza delle spalle con palmi rivolti verso il viso. Porta la barra allo sterno guidando con i gomiti.",
+          video: "https://www.youtube.com/results?search_query=lat+machine+presa+inversa+esecuzione"
+        },
+        {
+          id: "c2",
+          name: "Chest Press (Focus Spalle/Petto Alto)",
+          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
+          note: "Impugnatura alta o sedile regolato più in basso per enfatizzare fasci clavicolari e deltoidi anteriori. Cadenza 2·1·3.",
+          video: "https://www.youtube.com/results?search_query=chest+press+macchina+esecuzione+corretta"
+        },
+        {
+          id: "c3",
+          name: "Leg Extension Cadenza Lenta (3·1·4)",
+          sets: "2 serie allenanti · 10–12 rip · Rec. 60s",
+          note: "3 secondi in salita, 1 secondo di blocco in alto, 4 secondi in discesa. Aumenta l'intensità anche con meno piastre.",
+          video: "https://www.youtube.com/results?search_query=leg+extension+esecuzione+lenta"
+        },
+        {
+          id: "c4",
+          name: "Tirate al Mento / Alzate (Puleggia Bassa)",
+          sets: "2 serie allenanti · 10–15 rip · Rec. 45s",
+          note: "Tira la barra dalla puleggia bassa verso le clavicole tenendo i gomiti più alti dei polsi. Controllo totale in discesa.",
+          video: "https://www.youtube.com/results?search_query=tirate+al+mento+cavo+basso+esecuzione"
+        },
+        {
+          id: "c5",
+          name: "Crunch su Panca + Ellittica",
+          sets: "Crunch 2×15 + Ellittica 12 min",
+          note: "Addominali lenti su panca inclinata + 12 minuti finali su ellittica Pro-Form a ritmo aerobico costante.",
+          video: "https://www.youtube.com/results?search_query=ellittica+allenamento+brucia+grassi"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "gym_hit_francesco_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      day: "A",
+      sessions: 0,
+      logs: {}
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function switchDay(day) {
+      state.day = day;
+      saveState();
+      render();
+    }
+
+    function updateField(id, field, val) {
+      if (!state.logs[id]) state.logs[id] = { weight: "", reps: "", done: false };
+      state.logs[id][field] = val;
+      saveState();
+      updateCounters();
+    }
+
+    function toggleDone(id) {
+      if (!state.logs[id]) state.logs[id] = { weight: "", reps: "", done: false };
+      state.logs[id].done = !state.logs[id].done;
+      saveState();
+      render();
+    }
+
+    function updateCounters() {
+      document.getElementById("sessions-count").textContent = state.sessions;
+      const list = WORKOUTS[state.day];
+      const doneCount = list.filter(ex => state.logs[ex.id]?.done).length;
+      document.getElementById("day-progress").textContent = `${doneCount}/${list.length}`;
+    }
+
+    function render() {
+      ["A", "B", "C"].forEach(d => {
+        document.getElementById(`tab-${d}`).classList.toggle("active", state.day === d);
+      });
+
+      const container = document.getElementById("exercise-list");
+      container.innerHTML = "";
+
+      WORKOUTS[state.day].forEach(ex => {
+        const entry = state.logs[ex.id] || { weight: "", reps: "", done: false };
+        const card = document.createElement("div");
+        card.className = `ex-card ${entry.done ? "done" : ""}`;
+        card.innerHTML = `
+          <div class="ex-header">
+            <div>
+              <h2 class="ex-title">${ex.name}</h2>
+              <div class="ex-meta">${ex.sets}</div>
+            </div>
+            <button class="check-btn" onclick="toggleDone('${ex.id}')">✓</button>
+          </div>
+          <p class="ex-note">${ex.note}</p>
+          <div class="controls">
+            <div class="field">
+              <label>Peso / Piastre</label>
+              <input type="text" placeholder="es. 3 piastre / 20kg" value="${entry.weight}"
+                onchange="updateField('${ex.id}', 'weight', this.value)" />
+            </div>
+            <div class="field">
+              <label>Ripetizioni</label>
+              <input type="text" placeholder="es. 12 - 11" value="${entry.reps}"
+                onchange="updateField('${ex.id}', 'reps', this.value)" />
+            </div>
+            <a class="video-btn" href="${ex.video}" target="_blank" rel="noopener">▶ Video</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateCounters();
+    }
+
+    let timerInt = null;
+    let remaining = 60;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer(sec) {
+      clearInterval(timerInt);
+      remaining = sec;
+      document.getElementById("timer-val").textContent = formatTime(remaining);
+      timerInt = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(timerInt);
+          document.getElementById("timer-val").textContent = "VAI!";
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        } else {
+          document.getElementById("timer-val").textContent = formatTime(remaining);
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInt);
+      remaining = 60;
+      document.getElementById("timer-val").textContent = "01:00";
+    }
+
+    function finishWorkout() {
+      state.sessions++;
+      WORKOUTS[state.day].forEach(ex => {
+        if (state.logs[ex.id]) state.logs[ex.id].done = false;
+      });
+      const next = state.day === "A" ? "B" : state.day === "B" ? "C" : "A";
+      state.day = next;
+      saveState();
+      render();
+      alert(`Ottimo lavoro Francesco! Seduta #${state.sessions} salvata. Prossimo allenamento pronto: Giorno ${next}.`);
+    }
+
+    function openModal() { document.getElementById("modal").classList.add("open"); }
+    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+    function resetDayChecks() {
+      WORKOUTS[state.day].forEach(ex => {
+        if (state.logs[ex.id]) state.logs[ex.id].done = false;
+      });
+      saveState();
+      render();
+      closeModal();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gym_hit_francesco_backup.json";
+      a.click();
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          render();
+          closeModal();
+          alert("Backup ripristinato correttamente.");
+        } catch {
+          alert("File di backup non valido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+
+    render();
+  </script>
+</body>
+</html>
