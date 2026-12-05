@@ -1,679 +1,352 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GYM HIT · Francesco</title>
-
-  <!-- PWA & iOS Standalone (nessuna barra indirizzi su iPhone) -->
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="GYM HIT" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='210' fill='none' stroke='%231a1a1a' stroke-width='28'/%3E%3Cpath d='M 256 46 A 210 210 0 1 1 62 338' fill='none' stroke='%2395D600' stroke-width='28' stroke-linecap='round'/%3E%3Ctext x='256' y='178' font-family='system-ui,sans-serif' font-weight='800' font-size='42' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='288' font-family='system-ui,sans-serif' font-weight='900' font-size='124' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='354' font-family='system-ui,sans-serif' font-weight='800' font-size='42' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
-
-  <style>
-    :root {
-      --bg: #050505;
-      --card: #111111;
-      --card-done: #0c1705;
-      --border: #222222;
-      --accent: #95D600;
-      --accent-dim: rgba(149, 214, 0, 0.14);
-      --text: #f5f5f5;
-      --muted: #9a9a9a;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(5, 5, 5, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 10px;
-    }
-
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .subtitle {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .icon-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .tab {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 6px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: var(--accent);
-      color: #050505;
-      border-color: var(--accent);
-    }
-
-    .stats-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 12px 16px 6px;
-      padding: 10px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 0.8rem;
-    }
-
-    .stats-bar strong {
-      color: var(--accent);
-    }
-
-    .container {
-      padding: 8px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .ex-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .ex-card.done {
-      border-color: var(--accent);
-      background: var(--card-done);
-    }
-
-    .ex-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .ex-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin: 0;
-    }
-
-    .ex-meta {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-top: 3px;
-    }
-
-    .ex-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 8px 0 12px;
-      line-height: 1.35;
-    }
-
-    .check-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: #0a0a0a;
-      color: transparent;
-      font-size: 1.1rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .ex-card.done .check-btn {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #050505;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .field input {
-      width: 100%;
-      background: #070707;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .video-btn {
-      background: var(--accent-dim);
-      border: 1px solid rgba(149, 214, 0, 0.35);
-      color: var(--accent);
-      border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      height: 38px;
-    }
-
-    .footer-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(10, 10, 10, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 25;
-    }
-
-    .timer-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .timer-display {
-      font-variant-numeric: tabular-nums;
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--accent);
-      min-width: 54px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #050505;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 900;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      z-index: 50;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #121212;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      width: 100%;
-      max-width: 380px;
-    }
-
-    .modal h3 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
-    }
-
-    .modal p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.4;
-      margin: 0 0 14px;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .modal-actions button {
-      width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: #1a1a1a;
-      color: var(--text);
-    }
-
-    .modal-actions button.accent {
-      background: var(--accent);
-      color: #050505;
-      border-color: var(--accent);
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GYM HIT" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>GYM HIT · Francesco</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%231a1a1a' stroke-width='26'/%3E%3Cpath d='M 256 71 A 185 185 0 1 1 85 328' fill='none' stroke='%2395D600' stroke-width='26' stroke-linecap='round'/%3E%3Ctext x='256' y='185' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='285' font-family='system-ui,sans-serif' font-weight='900' font-size='115' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='345' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='185' fill='none' stroke='%231a1a1a' stroke-width='26'/%3E%3Cpath d='M 256 71 A 185 185 0 1 1 85 328' fill='none' stroke='%2395D600' stroke-width='26' stroke-linecap='round'/%3E%3Ctext x='256' y='185' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3EGYM%3C/text%3E%3Ctext x='256' y='285' font-family='system-ui,sans-serif' font-weight='900' font-size='115' fill='%23ffffff' text-anchor='middle' letter-spacing='4'%3EHIT%3C/text%3E%3Ctext x='256' y='345' font-family='system-ui,sans-serif' font-weight='800' font-size='38' fill='%2395D600' text-anchor='middle' letter-spacing='6'%3E2%C2%B71%C2%B73%3C/text%3E%3C/svg%3E" />
+<style>
+:root{--bg:#050505;--surface:#121212;--surface-2:#1a1a1a;--border:#2a2a2a;--text:#f8fafc;--muted:#a1a1aa;--neon:#95D600;--neon-dim:rgba(149,214,0,.14);--warn:#f59e0b;--warn-dim:rgba(245,158,11,.16);--danger:#ef4444;--radius:14px;--fs-micro:12px;--fs-small:14px;--fs-body:16px;--fs-title:18px;--fs-header:20px;--fs-num:22px;--fs-timer:26px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:var(--fs-body);line-height:1.45;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{padding-top:env(safe-area-inset-top);padding-bottom:165px;min-height:100vh}
+button,a{touch-action:manipulation}
+.container{width:100%;max-width:600px;margin:0 auto;padding:12px 12px 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand h1{margin:0;font-size:var(--fs-header);font-weight:900;letter-spacing:.5px;line-height:1.1}
+.brand h1 span{color:var(--neon)}
+.brand .sub{font-size:var(--fs-micro);color:var(--muted);margin-top:2px}
+.header-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:var(--fs-small);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.icon-btn.active{border-color:var(--neon);color:var(--neon);background:var(--neon-dim)}
+.status-card,.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.status-row,.section-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.section-header{margin-bottom:10px}
+.section-title{font-size:var(--fs-title);font-weight:800;margin:0}
+.week-badge{font-size:var(--fs-small);font-weight:800;color:var(--neon);background:var(--neon-dim);padding:5px 10px;border-radius:999px;border:1px solid rgba(149,214,0,.3)}
+.deload-toggle{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:var(--fs-small);font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer}
+.deload-toggle.active{background:var(--warn-dim);border-color:var(--warn);color:var(--warn)}
+.deload-alert{margin-top:10px;padding:10px;border-radius:10px;background:var(--warn-dim);border:1px solid rgba(245,158,11,.4);color:#fde68a;font-size:var(--fs-small);display:none}
+.deload-alert.show{display:block}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tab-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:12px 8px;border-radius:var(--radius);font-size:var(--fs-body);font-weight:800;cursor:pointer;text-align:center}
+.tab-btn .tab-sub{display:block;font-size:var(--fs-micro);font-weight:500;margin-top:3px;opacity:.85}
+.tab-btn.active{background:var(--neon-dim);border-color:var(--neon);color:var(--text)}
+.tab-btn.active .tab-title{color:var(--neon)}
+.breath-bar{background:var(--surface-2);border-left:3px solid var(--neon);padding:10px 12px;border-radius:8px;font-size:var(--fs-small);color:#e4e4e7;margin-bottom:14px}
+.breath-bar strong{color:var(--neon)}
+.chip{font-size:var(--fs-micro);font-weight:700;padding:4px 9px;border-radius:6px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.mob-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.mob-item:last-child{border-bottom:none;padding-bottom:0}
+.mob-item input{width:24px;height:24px;accent-color:var(--neon);margin-top:2px;flex-shrink:0}
+.mob-text strong{display:block;font-size:var(--fs-body)}
+.mob-text span{font-size:var(--fs-small);color:var(--muted)}
+.pair-label{font-size:var(--fs-small);font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--neon);margin:18px 0 8px 2px}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;transition:opacity .2s,border-color .2s}
+.ex-card.is-done{border-color:var(--neon);background:linear-gradient(180deg,rgba(149,214,0,.06) 0%,var(--surface) 100%);opacity:.72}
+.ex-header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.done-flag-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--muted);font-size:var(--fs-micro);font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.done-flag-btn.checked{background:var(--neon);border-color:var(--neon);color:#050505}
+.ex-code{display:inline-block;background:var(--neon);color:#050505;font-weight:900;font-size:var(--fs-micro);padding:2px 7px;border-radius:5px;margin-right:6px;vertical-align:middle}
+.ex-name{font-size:var(--fs-title);font-weight:800;margin:0;line-height:1.25}
+.ex-meta{font-size:var(--fs-small);color:var(--muted);margin-top:5px}
+.ex-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.guide-btn,.video-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:var(--fs-small);font-weight:700;padding:8px 12px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.video-btn{border-color:rgba(239,68,68,.45);color:#fca5a5}
+.guide-box{display:none;margin-top:12px;padding:12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border);font-size:var(--fs-body)}
+.guide-box.open{display:block}
+.guide-box p{margin:0 0 8px}
+.guide-box p:last-child{margin-bottom:0}
+.g-setup{color:#38bdf8;font-weight:800}.g-exec{color:var(--neon);font-weight:800}.g-err{color:#f87171;font-weight:800}
+.prog-banner{margin-top:10px;padding:8px 10px;border-radius:8px;font-size:var(--fs-small);font-weight:700;background:var(--neon-dim);border:1px solid var(--neon);color:var(--neon);display:none}
+.prog-banner.show{display:block}
+.sets-wrap{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.set-row{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px}
+.set-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:var(--fs-small);font-weight:700;color:var(--muted)}
+.deload-target{color:var(--warn);font-weight:800}
+.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stepper-group{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px;text-align:center}
+.stepper-label{font-size:var(--fs-micro);color:var(--muted);text-transform:uppercase;margin-bottom:4px;font-weight:700}
+.stepper-controls{display:flex;align-items:center;justify-content:space-between;gap:2px}
+.step-btn{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:22px;font-weight:800;cursor:pointer}
+.step-btn:active{background:var(--neon);color:#050505}
+.step-val{font-size:var(--fs-num);font-weight:900;font-variant-numeric:tabular-nums;flex:1;text-align:center}
+.finish-btn{width:100%;padding:16px;border-radius:var(--radius);border:none;background:var(--neon);color:#050505;font-size:var(--fs-title);font-weight:900;cursor:pointer;margin-top:8px}
+.cardio-presets{display:flex;gap:6px;margin-top:10px}
+.cardio-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;background:var(--surface-2);padding:10px 12px;border-radius:10px;border:1px solid var(--border)}
+.cardio-time{font-size:var(--fs-timer);font-weight:900;font-variant-numeric:tabular-nums;color:var(--neon)}
+.bottom-dock{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,12,.97);border-top:1px solid var(--border);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:100}
+.dock-inner{max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+.dock-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.dock-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--fs-micro);font-weight:800;color:var(--muted);margin-bottom:4px}
+.dock-display{font-size:var(--fs-timer);font-weight:900;font-variant-numeric:tabular-nums;text-align:center;line-height:1.1;margin:2px 0 6px}
+.dock-btns{display:flex;gap:5px}
+.d-btn{flex:1;padding:8px 4px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:var(--fs-small);font-weight:800;cursor:pointer}
+.d-btn.primary{background:var(--neon);color:#050505;border-color:var(--neon)}
+.cad-push{color:#38bdf8}.cad-hold{color:var(--warn)}.cad-down{color:#95D600}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:14px;z-index:200}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;width:100%;max-width:440px;max-height:88vh;overflow-y:auto}
+.modal h3{margin:0 0 12px;font-size:var(--fs-title);color:var(--neon)}
+.modal-btn{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:var(--fs-body);font-weight:700;margin-bottom:10px;cursor:pointer}
+.video-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.video-title{font-size:var(--fs-body);font-weight:800;margin:0}
+.close-x-btn{background:var(--danger);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-size:var(--fs-small);font-weight:900;cursor:pointer}
+.video-frame-wrap{width:100%;height:58vh;max-height:460px;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:10px}
+.video-frame-wrap iframe{width:100%;height:100%;border:0}
+.video-fallback-link{display:block;text-align:center;font-size:var(--fs-small);color:var(--muted)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--neon);color:#050505;font-weight:900;font-size:var(--fs-body);padding:10px 18px;border-radius:999px;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+</style>
 </head>
 <body>
-
+<div id="toast" class="toast">Salvato!</div>
+<div class="container">
   <header>
-    <div class="top-row">
-      <div>
-        <div class="brand">GYM <span>HIT</span> · FRANCESCO</div>
-        <div class="subtitle">Cadenza 2·1·3 · 1–2 RIR · Piastre 15 lbs (6,8 kg)</div>
-      </div>
-      <button class="icon-btn" onclick="openModal()">⚙️ Dati</button>
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 512 512" style="flex-shrink:0"><rect width="512" height="512" rx="112" fill="#121212" stroke="#2a2a2a" stroke-width="16"/><circle cx="256" cy="256" r="185" fill="none" stroke="#1a1a1a" stroke-width="26"/><path d="M 256 71 A 185 185 0 1 1 85 328" fill="none" stroke="#95D600" stroke-width="26" stroke-linecap="round"/><text x="256" y="185" font-family="system-ui,sans-serif" font-weight="800" font-size="38" fill="#95D600" text-anchor="middle" letter-spacing="6">GYM</text><text x="256" y="285" font-family="system-ui,sans-serif" font-weight="900" font-size="115" fill="#ffffff" text-anchor="middle" letter-spacing="4">HIT</text><text x="256" y="345" font-family="system-ui,sans-serif" font-weight="800" font-size="38" fill="#95D600" text-anchor="middle" letter-spacing="6">2·1·3</text></svg>
+      <div><h1>GYM <span>HIT</span></h1><div class="sub">Profilo Francesco · Definizione & Massa</div></div>
     </div>
-
-    <div class="tabs">
-      <div class="tab active" id="tab-A" onclick="switchDay('A')">GIORNO A</div>
-      <div class="tab" id="tab-B" onclick="switchDay('B')">GIORNO B</div>
-      <div class="tab" id="tab-C" onclick="switchDay('C')">GIORNO C</div>
+    <div class="header-actions">
+      <button id="wakeBtn" class="icon-btn" onclick="toggleWakeLock()">☀️ Schermo</button>
+      <button class="icon-btn" onclick="openModal()">⚙️</button>
     </div>
   </header>
 
-  <div class="stats-bar">
-    <span>Sedute completate: <strong id="sessions-count">0</strong></span>
-    <span>Progresso oggi: <strong id="day-progress">0/5</strong></span>
-  </div>
-
-  <main class="container" id="exercise-list"></main>
-
-  <div class="footer-bar">
-    <div class="timer-box">
-      <span class="timer-display" id="timer-val">01:00</span>
-      <button class="icon-btn" onclick="startTimer(60)">60s</button>
-      <button class="icon-btn" onclick="startTimer(90)">90s</button>
-      <button class="icon-btn" onclick="resetTimer()">Stop</button>
+  <div class="status-card">
+    <div class="status-row">
+      <span id="weekBadge" class="week-badge">Francesco · Sett. 1 · Sedute: 0</span>
+      <button id="deloadBtn" class="deload-toggle" onclick="toggleDeload()">Scarico -30%: OFF</button>
     </div>
-    <button class="btn-primary" onclick="finishWorkout()">Concludi Seduta</button>
+    <div id="deloadAlert" class="deload-alert">⚠️ <strong>Settimana di Scarico consigliata!</strong> Hai completato 15+ sedute. Riduci il carico (1–2 piastre in meno) questa settimana.</div>
   </div>
 
-  <!-- Modal Backup & Reset -->
-  <div class="modal-backdrop" id="modal">
-    <div class="modal">
-      <h3>Gestione Progressi · Francesco</h3>
-      <p>Protocollo definizione & tono muscolare (51 anni · 180 cm · 84 kg). Quando arrivi a 15 ripetizioni pulite in entrambe le serie, aggiungi 1 piastra (+6,8 kg) e riparti da 8 ripetizioni.</p>
-      <div class="modal-actions">
-        <button class="accent" onclick="exportBackup()">Esporta Backup (JSON)</button>
-        <button onclick="document.getElementById('import-file').click()">Importa Backup (JSON)</button>
-        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
-        <button onclick="resetDayChecks()">Azzera spunte giorno corrente</button>
-        <button onclick="closeModal()">Chiudi</button>
+  <div class="tabs">
+    <button id="tabA" class="tab-btn active" onclick="selectWorkout('A')"><span class="tab-title">SEDUTA A</span><span class="tab-sub">Leg Ext · Chest · Lat · Tricipiti · Core</span></button>
+    <button id="tabB" class="tab-btn" onclick="selectWorkout('B')"><span class="tab-title">SEDUTA B</span><span class="tab-sub">Leg Curl · Pec Deck · Pulley · Bicipiti</span></button>
+  </div>
+
+  <div class="breath-bar"><strong>Regola Francesco:</strong> Espira in spinta/tirata (<strong>2s</strong>), ferma <strong>1s</strong>, inspira in discesa (<strong>3s</strong>). Fermati a <strong>1-2 rip</strong> dal cedimento. Ogni piastra = <strong>15 lbs (~6,8 kg)</strong>.</div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">Fase 0 · Riscaldamento (5 min)</h2>
+      <button class="icon-btn" onclick="startRest(300)">⏱️ 5:00</button>
+    </div>
+    <div id="mobilityContainer"></div>
+  </div>
+
+  <div id="exercisesContainer"></div>
+
+  <div class="section-card">
+    <div class="section-header"><h2 class="section-title">Ellittica Pro-Form · Borg 12–13</h2><span class="chip">8–12 Min Definizione</span></div>
+    <div style="font-size:var(--fs-small);color:var(--muted)">Ritmo costante e fluido sull'ellittica a fine seduta (respiro impegnato ma senza affanno eccessivo) per massimizzare il consumo calorico senza intaccare il muscolo.</div>
+    <div class="cardio-presets">
+      <button class="d-btn" onclick="setCardioDuration(480)">8 min</button>
+      <button class="d-btn" onclick="setCardioDuration(600)">10 min (Std)</button>
+      <button class="d-btn" onclick="setCardioDuration(720)">12 min</button>
+    </div>
+    <div class="cardio-controls">
+      <div id="cardioDisplay" class="cardio-time">10:00</div>
+      <div style="display:flex;gap:6px">
+        <button id="cardioStartBtn" class="d-btn primary" style="padding:8px 14px" onclick="toggleCardio()">Avvia</button>
+        <button class="d-btn" style="padding:8px 12px" onclick="resetCardio()">Reset</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const WORKOUTS = {
-      A: [
-        {
-          id: "a1",
-          name: "Chest Press (Multifunzione)",
-          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
-          note: "Spalle basse e scapole appoggiate allo schienale. 2s spinta, 1s fermo, 3s ritorno controllato senza far sbattere le piastre.",
-          video: "https://www.youtube.com/results?search_query=chest+press+multifunzione+esecuzione+corretta"
-        },
-        {
-          id: "a2",
-          name: "Lat Machine Avanti (Presa Larga)",
-          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
-          note: "Busto leggermente inclinato indietro, porta la barra al petto alto stringendo i dorsali. Risalita lenta in 3 secondi.",
-          video: "https://www.youtube.com/results?search_query=lat+machine+avanti+esecuzione+corretta"
-        },
-        {
-          id: "a3",
-          name: "Leg Extension (Rulli Inferiori)",
-          sets: "2 serie allenanti · 10–15 rip · Rec. 60s",
-          note: "Ginocchia allineate al perno della macchina. Distendi completamente le gambe, 1s di contrazione in alto, discesa lenta 3s.",
-          video: "https://www.youtube.com/results?search_query=leg+extension+esecuzione+corretta"
-        },
-        {
-          id: "a4",
-          name: "Pushdown Tricipiti (Barra Alta)",
-          sets: "2 serie allenanti · 10–15 rip · Rec. 45s",
-          note: "Gomiti bloccati ai fianchi, distendi completamente le braccia verso il basso senza slanciare il busto.",
-          video: "https://www.youtube.com/results?search_query=pushdown+tricipiti+barra+esecuzione"
-        },
-        {
-          id: "a5",
-          name: "Panca Addominali + Ellittica",
-          sets: "Crunch 2×12–15 + Ellittica 10 min",
-          note: "Crunch controllati senza tirare il collo. A seguire 10 minuti su ellittica Pro-Form a ritmo costante (respiro impegnato ma fluido).",
-          video: "https://www.youtube.com/results?search_query=crunch+panca+inclinata+addominali+esecuzione"
-        }
-      ],
-      B: [
-        {
-          id: "b1",
-          name: "Pulley Basso Seduto (Puleggia Bassa)",
-          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
-          note: "Piedi ben puntati sulla pedana frontale, schiena dritta. Tira l'impugnatura verso l'ombelico chiudendo le scapole.",
-          video: "https://www.youtube.com/results?search_query=pulley+basso+esecuzione+corretta"
-        },
-        {
-          id: "b2",
-          name: "Pec Deck / Croci ai Bracci",
-          sets: "2 serie allenanti · 10–15 rip · Rec. 60s",
-          note: "Avambracci appoggiati alle imbottiture laterali, gomiti all'altezza del petto. Chiudi al centro e controlla l'apertura in 3s.",
-          video: "https://www.youtube.com/results?search_query=pec+deck+fly+esecuzione+corretta"
-        },
-        {
-          id: "b3",
-          name: "Leg Curl in Piedi (Gamba Singola)",
-          sets: "2 serie per gamba · 10–15 rip · Rec. 45s",
-          note: "In piedi davanti ai rulli, appoggia la coscia e porta il tallone verso il gluteo. Discesa lenta senza dondolare il bacino.",
-          video: "https://www.youtube.com/results?search_query=standing+leg+curl+machine+esecuzione"
-        },
-        {
-          id: "b4",
-          name: "Curl Bicipiti (Puleggia Bassa)",
-          sets: "2 serie allenanti · 10–15 rip · Rec. 45s",
-          note: "In piedi davanti alla puleggia bassa, gomiti fermi lungo i fianchi. Porta la barra alle spalle e scendi in 3 secondi.",
-          video: "https://www.youtube.com/results?search_query=curl+bicipiti+cavo+basso+esecuzione"
-        },
-        {
-          id: "b5",
-          name: "Ab Wheel (Ruota) + Ellittica",
-          sets: "Ab Wheel 2×8–12 + Ellittica 10 min",
-          note: "Ginocchia a terra, glutei contratti e addome attivo (non inarcare la zona lombare). Poi 10 min di ellittica Pro-Form.",
-          video: "https://www.youtube.com/results?search_query=ab+wheel+rollout+esecuzione+corretta"
-        }
-      ],
-      C: [
-        {
-          id: "c1",
-          name: "Lat Machine Presa Inversa (Palmi verso di te)",
-          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
-          note: "Mani alla larghezza delle spalle con palmi rivolti verso il viso. Porta la barra allo sterno guidando con i gomiti.",
-          video: "https://www.youtube.com/results?search_query=lat+machine+presa+inversa+esecuzione"
-        },
-        {
-          id: "c2",
-          name: "Chest Press (Focus Spalle/Petto Alto)",
-          sets: "2 serie allenanti · 8–15 rip · Rec. 60s",
-          note: "Impugnatura alta o sedile regolato più in basso per enfatizzare fasci clavicolari e deltoidi anteriori. Cadenza 2·1·3.",
-          video: "https://www.youtube.com/results?search_query=chest+press+macchina+esecuzione+corretta"
-        },
-        {
-          id: "c3",
-          name: "Leg Extension Cadenza Lenta (3·1·4)",
-          sets: "2 serie allenanti · 10–12 rip · Rec. 60s",
-          note: "3 secondi in salita, 1 secondo di blocco in alto, 4 secondi in discesa. Aumenta l'intensità anche con meno piastre.",
-          video: "https://www.youtube.com/results?search_query=leg+extension+esecuzione+lenta"
-        },
-        {
-          id: "c4",
-          name: "Tirate al Mento / Alzate (Puleggia Bassa)",
-          sets: "2 serie allenanti · 10–15 rip · Rec. 45s",
-          note: "Tira la barra dalla puleggia bassa verso le clavicole tenendo i gomiti più alti dei polsi. Controllo totale in discesa.",
-          video: "https://www.youtube.com/results?search_query=tirate+al+mento+cavo+basso+esecuzione"
-        },
-        {
-          id: "c5",
-          name: "Crunch su Panca + Ellittica",
-          sets: "Crunch 2×15 + Ellittica 12 min",
-          note: "Addominali lenti su panca inclinata + 12 minuti finali su ellittica Pro-Form a ritmo aerobico costante.",
-          video: "https://www.youtube.com/results?search_query=ellittica+allenamento+brucia+grassi"
-        }
-      ]
-    };
+  <button class="finish-btn" onclick="completeWorkout()">✓ Completa e Registra Seduta</button>
+</div>
 
-    const STORAGE_KEY = "gym_hit_francesco_v1";
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      day: "A",
-      sessions: 0,
-      logs: {}
-    };
+<div class="bottom-dock">
+  <div class="dock-inner">
+    <div class="dock-box">
+      <div class="dock-top"><span>RECUPERO</span><span id="restStatus" style="color:var(--neon)">PRONTO</span></div>
+      <div id="restDisplay" class="dock-display">01:00</div>
+      <div id="restBtns" class="dock-btns">
+        <button class="d-btn primary" onclick="startRest(60)">60s</button>
+        <button class="d-btn" onclick="startRest(45)">45s</button>
+        <button class="d-btn" onclick="stopRest()">Stop</button>
+      </div>
+    </div>
+    <div class="dock-box">
+      <div class="dock-top"><span>CADENZA 2·1·3</span><span id="repCounter" style="color:var(--text)">RIP: 0</span></div>
+      <div id="cadencePhase" class="dock-display" style="font-size:16px;padding:4px 0">FERMO</div>
+      <div class="dock-btns">
+        <button id="cadenceBtn" class="d-btn primary" onclick="toggleCadence()">▶ Avvia</button>
+        <button class="d-btn" onclick="resetCadence()">Azzer</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+<div id="videoModal" class="modal-backdrop" onclick="if(event.target===this)closeVideoModal()">
+  <div class="modal" style="padding:12px">
+    <div class="video-header"><h3 id="videoModalTitle" class="video-title">Esecuzione</h3><button class="close-x-btn" onclick="closeVideoModal()">✕ Chiudi</button></div>
+    <div class="video-frame-wrap"><iframe id="videoIframe" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+    <a id="videoFallbackLink" class="video-fallback-link" href="#" target="_blank" rel="noopener">Apri su YouTube ↗</a>
+  </div>
+</div>
 
-    function switchDay(day) {
-      state.day = day;
-      saveState();
-      render();
-    }
+<div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3>Regole (Francesco) & Dati</h3>
+    <div style="font-size:var(--fs-small);color:#e4e4e7;margin-bottom:14px">
+      <p><strong>1. Margine (1-2 RIR):</strong> Fermati 1-2 rip prima che il movimento perda pulizia.</p>
+      <p><strong>2. Doppia Progressione (Piastre 15 lbs ≈ 6,8 kg):</strong> Quando chiudi 15 rip pulite in entrambe le serie, aggiungi 1 piastra (+6,8 kg) e riparti da 8 rip.</p>
+    </div>
+    <button class="modal-btn" onclick="clearDoneFlags()">🔄 Azzera Flag "Fatto" Seduta</button>
+    <button class="modal-btn" onclick="exportData()">📤 Esporta Backup (JSON)</button>
+    <button class="modal-btn" onclick="importData()">📥 Importa Backup</button>
+    <button class="modal-btn" style="color:#f87171;border-color:rgba(239,68,68,.4)" onclick="resetAllData()">🗑️ Azzera Tutto</button>
+    <button class="modal-btn" style="background:var(--neon);color:#050505;border:none" onclick="closeModal()">Chiudi</button>
+  </div>
+</div>
 
-    function updateField(id, field, val) {
-      if (!state.logs[id]) state.logs[id] = { weight: "", reps: "", done: false };
-      state.logs[id][field] = val;
-      saveState();
-      updateCounters();
-    }
+<script>
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+const MOB=[
+  {id:"mob1",t:"1. Ellittica Pro-Form (4-5 min)",d:"Pedalata fluida a resistenza leggera per scaldare articolazioni, ginocchia e spalle."},
+  {id:"mob2",t:"2. Avvicinamento Spalle & Petto (1 serie x 8 rip)",d:"8 ripetizioni lente con 1-2 piastre sulla Chest Press prima di iniziare."}
+];
+const WORKOUTS={
+  A:[
+    {p:"Coppia 1 · Gambe & Dorso (Alterna 1A/1B · 60s)",i:[
+      {id:"F_A_1A",c:"1A",n:"Leg Extension (Rulli Inferiori)",sets:2,min:10,max:15,step:6.8,kg:20.4,v:[["Video (25s)","https://www.youtube.com/watch?v=YyvSfVjQeL0"]],s:"Seduto con ginocchia allineate al perno della macchina, caviglie dietro i rulli imbottiti.",e:"Distendi completamente le gambe in 2s espirando, ferma 1s in contrazione, scendi in 3s senza far sbattere le piastre.",x:"Slanciare il busto o staccare il bacino dal sedile."},
+      {id:"F_A_1B",c:"1B",n:"Lat Machine Avanti (Barra Alta)",sets:2,min:8,max:15,step:6.8,kg:27.2,v:[["Video (48s)","https://www.youtube.com/watch?v=hnSqbBk15tw"]],s:"Presa poco piu larga delle spalle, busto leggermente inclinato indietro, petto aperto.",e:"Tira la sbarra allo sterno in 2s espirando guidando con i gomiti, ferma 1s, risali in 3s.",x:"Dondolare indietro con la schiena o tirare dietro la nuca."}
+    ]},
+    {p:"Coppia 2 · Petto & Tricipiti (Alterna 2A/2B · 60s)",i:[
+      {id:"F_A_2A",c:"2A",n:"Chest Press (Multifunzione)",sets:2,min:8,max:15,step:6.8,kg:27.2,v:[["Video (14s)","https://www.youtube.com/watch?v=YXjhMV7uz4c"]],s:"Schiena e scapole ben appoggiate allo schienale, impugnature ad altezza centro petto.",e:"Spingi avanti in 2s espirando senza bloccare i gomiti, ferma 1s, torna indietro in 3s.",x:"Alzare le spalle verso le orecchie o inarcare la bassa schiena."},
+      {id:"F_A_2B",c:"2B",n:"Pushdown Tricipiti (Barra Alta)",sets:2,min:10,max:15,step:6.8,kg:13.6,v:[["Video (30s)","https://www.youtube.com/watch?v=NvZKjiZ8NYc"]],s:"In piedi davanti alla stazione, busto leggermente flesso avanti, gomiti bloccati ai fianchi.",e:"Estendi completamente gli avambracci verso il basso in 2s espirando, ferma 1s, risali in 3s.",x:"Muovere i gomiti avanti e indietro durante la spinta."}
+    ]},
+    {p:"Coppia 3 · Addome & Core (Alterna 3A/3B · 45s)",i:[
+      {id:"F_A_3A",c:"3A",n:"Crunch su Panca Inclinata",sets:2,min:12,max:15,step:0,kg:0,v:[["Video (28s)","https://www.youtube.com/watch?v=Xyd_fa5zoEU"]],s:"Caviglie bloccate nei rulli della panca inclinata, mani alle tempie o incrociate sul petto.",e:"Arrotola il busto verso le ginocchia espirando in 2s, contrai 1s, scendi in 3s senza appoggiare del tutto le spalle.",x:"Tirare il collo con le mani o salire di slancio."},
+      {id:"F_A_3B",c:"3B",n:"Plank (Isometria Core)",u:"sec",rstep:5,sets:2,min:30,max:45,step:0,kg:0,v:[["Video (42s)","https://www.youtube.com/watch?v=pSHjTRCQxIw"]],s:"Gomiti sotto le spalle a terra, corpo in linea retta dalla testa ai talloni.",e:"Contrai forte addome e glutei spingendo ombelico verso la colonna, respira lento e regolare.",x:"Lasciar cadere il bacino inarcando la bassa schiena."}
+    ]}
+  ],
+  B:[
+    {p:"Coppia 1 · Femorali & Tirata Bassa (Alterna 1A/1B · 60s)",i:[
+      {id:"F_B_1A",c:"1A",n:"Leg Curl in Piedi (Gamba Singola)",u:"rip/lato",sets:2,min:10,max:15,step:6.8,kg:13.6,v:[["Video (21s)","https://www.youtube.com/watch?v=uNPWyzhzbBI"]],s:"In piedi davanti ai rulli, mani appoggiate al telaio, coscia ferma contro l'imbottitura.",e:"Porta il tallone verso il gluteo in 2s espirando, ferma 1s, scendi in 3s controllando il peso.",x:"Inarcare la zona lombare o slanciare la gamba."},
+      {id:"F_B_1B",c:"1B",n:"Pulley Basso Seduto (Pedana)",sets:2,min:8,max:15,step:6.8,kg:27.2,v:[["Video (26s)","https://www.youtube.com/watch?v=GZbfZ033f74"]],s:"Piedi ben puntati sulla pedana frontale, ginocchia leggermente piegate, schiena dritta.",e:"Tira l'impugnatura dalla puleggia bassa verso l'ombelico chiudendo le scapole, torna in 3s.",x:"Curvare la schiena in avanti o dondolare indietro."}
+    ]},
+    {p:"Coppia 2 · Petto & Spalle (Alterna 2A/2B · 60s)",i:[
+      {id:"F_B_2A",c:"2A",n:"Pec Deck / Croci ai Bracci",sets:2,min:10,max:15,step:6.8,kg:20.4,v:[["Video (24s)","https://www.youtube.com/watch?v=Z57CtFmRMxA"]],s:"Avambracci appoggiati alle imbottiture laterali, gomiti all'altezza del petto.",e:"Chiudi i bracci al centro in 2s espirando, stringi il petto 1s, apri controllando in 3s.",x:"Portare i gomiti troppo indietro oltre la linea delle spalle."},
+      {id:"F_B_2B",c:"2B",n:"Tirate al Mento (Puleggia Bassa)",sets:2,min:10,max:15,step:6.8,kg:13.6,v:[["Video (20s)","https://www.youtube.com/watch?v=amCU-ziHITM"]],s:"In piedi davanti alla puleggia bassa, presa alla larghezza delle spalle.",e:"Tira la barra verso le clavicole guidando con i gomiti alti, ferma 1s, scendi in 3s.",x:"Alzare i polsi piu dei gomiti o slanciare la schiena."}
+    ]},
+    {p:"Coppia 3 · Bicipiti & Ab Wheel (Alterna 3A/3B · 45s)",i:[
+      {id:"F_B_3A",c:"3A",n:"Curl Bicipiti (Puleggia Bassa)",sets:2,min:10,max:15,step:6.8,kg:13.6,v:[["Video (19s)","https://www.youtube.com/watch?v=NFzTWp2qpiE"]],s:"In piedi davanti alla puleggia bassa, gomiti fermi lungo i fianchi, petto aperto.",e:"Fletti i gomiti portando la barra alle spalle in 2s espirando, ferma 1s, scendi in 3s.",x:"Portare avanti i gomiti o dondolare con il busto."},
+      {id:"F_B_3B",c:"3B",n:"Ab Wheel (Ruota Addominale)",sets:2,min:8,max:12,step:0,kg:0,v:[["Video (35s)","https://www.youtube.com/watch?v=rqiTPdK1c_I"]],s:"In ginocchio su tappetino, mani salde sulle impugnature della ruota sotto le spalle.",e:"Srotola avanti mantenendo glutei contratti e addome attivo, ferma prima di perdere tensione, torna espirando.",x:"Lasciar cedere la zona lombare verso il pavimento."}
+    ]}
+  ]
+};
 
-    function toggleDone(id) {
-      if (!state.logs[id]) state.logs[id] = { weight: "", reps: "", done: false };
-      state.logs[id].done = !state.logs[id].done;
-      saveState();
-      render();
-    }
+const KEY="gym_hit_2026_francesco_v1",TKEY="gym_hit_2026_francesco_timers_v1";
+let state={currentTab:"A",completedCount:0,deloadMode:false,mobility:{},doneMap:{},logs:{}};
+let tState={restEnd:null,cardioEnd:null,cardioDef:600,cardioPaused:600};
 
-    function updateCounters() {
-      document.getElementById("sessions-count").textContent = state.sessions;
-      const list = WORKOUTS[state.day];
-      const doneCount = list.filter(ex => state.logs[ex.id]?.done).length;
-      document.getElementById("day-progress").textContent = `${doneCount}/${list.length}`;
-    }
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(tState))}catch(e){}}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)}
 
-    function render() {
-      ["A", "B", "C"].forEach(d => {
-        document.getElementById(`tab-${d}`).classList.toggle("active", state.day === d);
-      });
+function load(){
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){const p=JSON.parse(r);if(p&&p.logs)state={...state,...p}}
+    const tr=localStorage.getItem(TKEY);
+    if(tr)tState={...tState,...JSON.parse(tr)};
+  }catch(e){}
+  if(!state.doneMap)state.doneMap={};if(!state.mobility)state.mobility={};if(!state.logs)state.logs={};
+  ["A","B"].forEach(w=>WORKOUTS[w].forEach(g=>g.i.forEach(ex=>{
+    if(!state.logs[ex.id])state.logs[ex.id]={};
+    for(let s=1;s<=ex.sets;s++)if(!state.logs[ex.id]["s"+s])state.logs[ex.id]["s"+s]={kg:ex.kg,reps:ex.min};
+  })));
+}
 
-      const container = document.getElementById("exercise-list");
-      container.innerHTML = "";
+function openVideoModal(url,title){
+  try{const v=new URL(url).searchParams.get("v");document.getElementById("videoModalTitle").textContent=title;document.getElementById("videoIframe").src=v?`https://www.youtube.com/embed/${v}?autoplay=1&rel=0&playsinline=1`:url;document.getElementById("videoFallbackLink").href=url;document.getElementById("videoModal").classList.add("open")}catch(e){window.open(url,"_blank")}
+}
+function closeVideoModal(){document.getElementById("videoModal").classList.remove("open");document.getElementById("videoIframe").src=""}
 
-      WORKOUTS[state.day].forEach(ex => {
-        const entry = state.logs[ex.id] || { weight: "", reps: "", done: false };
-        const card = document.createElement("div");
-        card.className = `ex-card ${entry.done ? "done" : ""}`;
-        card.innerHTML = `
-          <div class="ex-header">
-            <div>
-              <h2 class="ex-title">${ex.name}</h2>
-              <div class="ex-meta">${ex.sets}</div>
-            </div>
-            <button class="check-btn" onclick="toggleDone('${ex.id}')">✓</button>
-          </div>
-          <p class="ex-note">${ex.note}</p>
-          <div class="controls">
-            <div class="field">
-              <label>Peso / Piastre</label>
-              <input type="text" placeholder="es. 3 piastre / 20kg" value="${entry.weight}"
-                onchange="updateField('${ex.id}', 'weight', this.value)" />
-            </div>
-            <div class="field">
-              <label>Ripetizioni</label>
-              <input type="text" placeholder="es. 12 - 11" value="${entry.reps}"
-                onchange="updateField('${ex.id}', 'reps', this.value)" />
-            </div>
-            <a class="video-btn" href="${ex.video}" target="_blank" rel="noopener">▶ Video</a>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+function render(){
+  document.getElementById("weekBadge").textContent=`Francesco · Sett. ${Math.floor(state.completedCount/3)+1} · Sedute: ${state.completedCount}`;
+  const db=document.getElementById("deloadBtn"),da=document.getElementById("deloadAlert");
+  db.textContent=state.deloadMode?"Scarico -30%: ON":"Scarico -30%: OFF";
+  db.classList.toggle("active",!!state.deloadMode);
+  da.classList.toggle("show",state.completedCount>=15&&!state.deloadMode);
+  document.getElementById("tabA").classList.toggle("active",state.currentTab==="A");
+  document.getElementById("tabB").classList.toggle("active",state.currentTab==="B");
+  document.getElementById("mobilityContainer").innerHTML=MOB.map(m=>`<label class="mob-item"><input type="checkbox" ${state.mobility[m.id]?"checked":""} onchange="toggleMob('${m.id}',this.checked)"/><div class="mob-text"><strong>${m.t}</strong><span>${m.d}</span></div></label>`).join("");
 
-      updateCounters();
-    }
+  const cont=document.getElementById("exercisesContainer");
+  cont.innerHTML="";
+  WORKOUTS[state.currentTab].forEach(g=>{
+    const lbl=document.createElement("div");lbl.className="pair-label";lbl.textContent=g.p;cont.appendChild(lbl);
+    g.i.forEach(ex=>{
+      const log=state.logs[ex.id],dk=`${state.currentTab}_${ex.id}`,done=!!state.doneMap[dk],isBw=ex.step===0,unit=ex.u||"rip",rstep=ex.rstep||1;
+      const repLabel=unit==="sec"?"Secondi":(unit==="rip/lato"?"Ripetizioni / lato":"Ripetizioni");
+      let allMax=true,setsHtml="";
+      for(let s=1;s<=ex.sets;s++){
+        const sd=log["s"+s];if(sd.reps<ex.max)allMax=false;
+        const plates=Math.max(1,Math.round(sd.kg/6.8));
+        const dKg=(Math.round(sd.kg*0.7*10)/10).toFixed(1).replace(/\.0$/,"");
+        const kgBox=isBw?"":`<div class="stepper-group"><div class="stepper-label">Peso (~${plates} piastre)</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',-${ex.step})">−</button><div class="step-val">${sd.kg}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',${ex.step})">+</button></div></div>`;
+        setsHtml+=`<div class="set-row"><div class="set-head"><span>SERIE ${s} ${unit==="sec"?"(Tenuta)":"(1-2 RIR)"}</span>${state.deloadMode&&!isBw?`<span class="deload-target">Scarico: ${dKg} kg</span>`:""}</div><div class="controls-grid" style="${isBw?"grid-template-columns:1fr":""}">${kgBox}<div class="stepper-group"><div class="stepper-label">${repLabel}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',-${rstep})">−</button><div class="step-val">${sd.reps}${unit==="sec"?"s":""}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',${rstep})">+</button></div></div></div></div>`;
+      }
+      const vids=(ex.v||[]).map(v=>`<button type="button" class="video-btn" onclick="openVideoModal('${v[1]}','${ex.n} · ${v[0]}')">🎥 ${v[0]}</button>`).join("");
+      const timerBtn=unit==="sec"?`<button type="button" class="guide-btn" style="border-color:var(--neon);color:var(--neon)" onclick="startRest(${log.s1.reps})">⏱️ Timer ${log.s1.reps}s</button>`:"";
+      const card=document.createElement("div");card.className=`ex-card ${done?"is-done":""}`;
+      card.innerHTML=`<div class="ex-header-top"><h3 class="ex-name"><span class="ex-code">${ex.c}</span>${ex.n}</h3><button type="button" class="done-flag-btn ${done?"checked":""}" onclick="toggleDone('${dk}')">${done?"✓ FATTO":"○ DA FARE"}</button></div><div class="ex-meta">Target: <strong>${ex.sets} serie × ${ex.min}-${ex.max} ${unit}</strong></div><div class="ex-actions"><button type="button" class="guide-btn" onclick="document.getElementById('g_${dk}').classList.toggle('open')">📖 Tecnica</button>${timerBtn}${vids}</div><div id="g_${dk}" class="guide-box"><p><span class="g-setup">SETUP:</span> ${ex.s}</p><p><span class="g-exec">ESECUZIONE:</span> ${ex.e}</p><p><span class="g-err">ERRORE:</span> ${ex.x}</p></div><div class="prog-banner ${!state.deloadMode&&allMax&&!isBw?"show":""}">🚀 Target raggiunto (${ex.max} ${unit})! Prossima volta: +1 piastra (+${ex.step} kg) e riparti da ${ex.min} ${unit}.</div><div class="sets-wrap">${setsHtml}</div>`;
+      cont.appendChild(card);
+    });
+  });
+}
 
-    let timerInt = null;
-    let remaining = 60;
+function toggleDone(dk){state.doneMap[dk]=!state.doneMap[dk];save();render()}
+function clearDoneFlags(){state.doneMap={};save();render();closeModal();toast("Flag azzerati")}
+function selectWorkout(t){state.currentTab=t;save();render()}
+function toggleDeload(){state.deloadMode=!state.deloadMode;save();render()}
+function toggleMob(id,v){state.mobility[id]=v;save()}
+function upd(id,s,f,d){let v=Math.max(0,Math.round((state.logs[id]["s"+s][f]+d)*10)/10);state.logs[id]["s"+s][f]=v;save();render()}
+function completeWorkout(){state.completedCount++;state.mobility={};state.doneMap={};state.currentTab=state.currentTab==="A"?"B":"A";save();render();window.scrollTo({top:0,behavior:"smooth"});toast("Seduta salvata! Prossima: "+state.currentTab)}
 
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
+let actx=null;
+function beep(f=600,d=.08){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function fmt(s){const c=Math.max(0,s);return`${String(Math.floor(c/60)).padStart(2,"0")}:${String(c%60).padStart(2,"0")}`}
 
-    function startTimer(sec) {
-      clearInterval(timerInt);
-      remaining = sec;
-      document.getElementById("timer-val").textContent = formatTime(remaining);
-      timerInt = setInterval(() => {
-        remaining--;
-        if (remaining <= 0) {
-          clearInterval(timerInt);
-          document.getElementById("timer-val").textContent = "VAI!";
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-        } else {
-          document.getElementById("timer-val").textContent = formatTime(remaining);
-        }
-      }, 1000);
-    }
+let rInt=null;
+function startRest(sec){clearInterval(rInt);tState.restEnd=Date.now()+sec*1000;saveT();beep(520,.06);tickRest();rInt=setInterval(tickRest,250)}
+function tickRest(){if(!tState.restEnd)return;const rem=Math.ceil((tState.restEnd-Date.now())/1000);if(rem<=0){clearInterval(rInt);tState.restEnd=null;saveT();document.getElementById("restDisplay").textContent="00:00";document.getElementById("restStatus").textContent="VAI!";document.getElementById("restStatus").style.color="var(--neon)";beep(880,.2);if(navigator.vibrate)navigator.vibrate([200,100,200])}else{document.getElementById("restDisplay").textContent=fmt(rem);document.getElementById("restStatus").textContent="IN CORSO";document.getElementById("restStatus").style.color="var(--warn)"}}
+function stopRest(){clearInterval(rInt);tState.restEnd=null;saveT();document.getElementById("restDisplay").textContent="01:00";document.getElementById("restStatus").textContent="PRONTO";document.getElementById("restStatus").style.color="var(--neon)"}
 
-    function resetTimer() {
-      clearInterval(timerInt);
-      remaining = 60;
-      document.getElementById("timer-val").textContent = "01:00";
-    }
+let cInt=null,cRun=false,cTick=0,reps=0;
+function toggleCadence(){if(cRun){clearInterval(cInt);cRun=false;document.getElementById("cadenceBtn").textContent="▶ Avvia";document.getElementById("cadencePhase").textContent="PAUSA"}else{cRun=true;document.getElementById("cadenceBtn").textContent="❚❚ Pausa";stepCad();cInt=setInterval(stepCad,1000)}}
+function stepCad(){const el=document.getElementById("cadencePhase");if(cTick===0){reps++;document.getElementById("repCounter").textContent="RIP: "+reps;el.textContent="SPINGI · 1";el.className="dock-display cad-push";beep(740,.08)}else if(cTick===1){el.textContent="SPINGI · 2"}else if(cTick===2){el.textContent="FERMO · 1";el.className="dock-display cad-hold";beep(580,.06)}else{el.textContent="SCENDI · "+(cTick-2);el.className="dock-display cad-down";if(cTick===3)beep(420,.06)}cTick=(cTick+1)%6}
+function resetCadence(){clearInterval(cInt);cRun=false;cTick=0;reps=0;document.getElementById("cadenceBtn").textContent="▶ Avvia";document.getElementById("cadencePhase").textContent="FERMO";document.getElementById("cadencePhase").className="dock-display";document.getElementById("repCounter").textContent="RIP: 0"}
 
-    function finishWorkout() {
-      state.sessions++;
-      WORKOUTS[state.day].forEach(ex => {
-        if (state.logs[ex.id]) state.logs[ex.id].done = false;
-      });
-      const next = state.day === "A" ? "B" : state.day === "B" ? "C" : "A";
-      state.day = next;
-      saveState();
-      render();
-      alert(`Ottimo lavoro Francesco! Seduta #${state.sessions} salvata. Prossimo allenamento pronto: Giorno ${next}.`);
-    }
+let caInt=null;
+function setCardioDuration(s){clearInterval(caInt);tState.cardioEnd=null;tState.cardioDef=s;tState.cardioPaused=s;saveT();document.getElementById("cardioDisplay").textContent=fmt(s);document.getElementById("cardioStartBtn").textContent="Avvia"}
+function toggleCardio(){const b=document.getElementById("cardioStartBtn"),base=tState.cardioDef||600;if(tState.cardioEnd){const rem=Math.max(0,Math.ceil((tState.cardioEnd-Date.now())/1000));clearInterval(caInt);tState.cardioEnd=null;tState.cardioPaused=rem;saveT();document.getElementById("cardioDisplay").textContent=fmt(rem);b.textContent="Riprendi"}else{tState.cardioEnd=Date.now()+(tState.cardioPaused>0?tState.cardioPaused:base)*1000;saveT();b.textContent="Pausa";tickCa();caInt=setInterval(tickCa,250)}}
+function tickCa(){if(!tState.cardioEnd)return;const b=document.getElementById("cardioStartBtn"),rem=Math.ceil((tState.cardioEnd-Date.now())/1000);if(rem<=0){clearInterval(caInt);tState.cardioEnd=null;tState.cardioPaused=0;saveT();document.getElementById("cardioDisplay").textContent="00:00";b.textContent="Fatto!";beep(880,.3)}else{document.getElementById("cardioDisplay").textContent=fmt(rem);b.textContent="Pausa"}}
+function resetCardio(){const base=tState.cardioDef||600;clearInterval(caInt);tState.cardioEnd=null;tState.cardioPaused=base;saveT();document.getElementById("cardioDisplay").textContent=fmt(base);document.getElementById("cardioStartBtn").textContent="Avvia"}
 
-    function openModal() { document.getElementById("modal").classList.add("open"); }
-    function closeModal() { document.getElementById("modal").classList.remove("open"); }
+let wl=null;
+async function toggleWakeLock(){const b=document.getElementById("wakeBtn");if(!("wakeLock" in navigator))return toast("Non supportato");if(wl){await wl.release();wl=null;b.classList.remove("active");toast("Schermo normale")}else{try{wl=await navigator.wakeLock.request("screen");b.classList.add("active");toast("Schermo sempre acceso")}catch(e){}}}
 
-    function resetDayChecks() {
-      WORKOUTS[state.day].forEach(ex => {
-        if (state.logs[ex.id]) state.logs[ex.id].done = false;
-      });
-      saveState();
-      render();
-      closeModal();
-    }
+function openModal(){document.getElementById("settingsModal").classList.add("open")}
+function closeModal(){document.getElementById("settingsModal").classList.remove("open")}
+function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="gym_hit_francesco_backup.json";a.click();toast("Backup scaricato")}
+function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;load();save();render();closeModal();toast("Ripristinato!")}}catch(x){alert("File non valido")}};r.readAsText(e.target.files[0])};i.click()}
+function resetAllData(){if(confirm("Azzerare tutti i dati?")){localStorage.removeItem(KEY);localStorage.removeItem(TKEY);location.reload()}}
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "gym_hit_francesco_backup.json";
-      a.click();
-    }
-
-    function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          state = JSON.parse(ev.target.result);
-          saveState();
-          render();
-          closeModal();
-          alert("Backup ripristinato correttamente.");
-        } catch {
-          alert("File di backup non valido.");
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js");
-    }
-
-    render();
-  </script>
+load();render();stopRest();resetCardio();
+</script>
 </body>
 </html>
