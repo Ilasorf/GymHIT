@@ -224,7 +224,7 @@ const EX={
   A_1A:{c:"1A",n:"Leg Press (Macchina)",v:[["Video (59s)","https://www.youtube.com/watch?v=nDh_BlnLCGc"]],s:"Schienale a 90 gradi ginocchia, piedi larghezza spalle.",e:"Spingi espirando senza bloccare ginocchia, scendi in 3s inspirando.",x:"Alzare il sedere dallo schienale."},
   A_2A:{c:"2A",n:"Chest Press (Macchina)",v:[["Video (14s)","https://www.youtube.com/watch?v=YXjhMV7uz4c"]],s:"Maniglie ad altezza centro petto, scapole appoggiate.",e:"Spingi espirando, torna indietro in 3s inspirando.",x:"Alzare le spalle verso le orecchie."},
   A_2B:{c:"2B",n:"Rematore con Manubrio su Panca",v:[["Video (19s)","https://www.youtube.com/watch?v=qN54-QNO1eQ"]],s:"Ginocchio e mano su panca, schiena piatta.",e:"Tira il manubrio verso anca espirando, ferma 1s, scendi in 3s.",x:"Ruotare il busto o strattonare."},
-  A_3A:{c:"3A",n:"Face Pull ai Cavi (Postura)",v:[["Video (16s)","https://www.youtube.com/watch?v=pB9qVPwWp1I"]],s:"Corda ad altezza viso, pollici verso di te.",e:"Tira verso la fronte allargando gomiti espirando, torna in 3s.",x:"Tirare verso il petto o inarcare la schiena."},
+  A_3A:{c:"3A",n:"Alzate Posteriori su Panca Inclinata",v:[["Video (26s)","https://www.youtube.com/watch?v=ttvfGg9d76c"]],s:"Petto appoggiato su panca inclinata a 30-45°, manubri leggeri, braccia perpendicolari al pavimento.",e:"Apri le braccia lateralmente in 2s espirando portando i gomiti verso l'alto, ferma 1s, scendi in 3s.",x:"Slanciare il busto staccando il petto dalla panca o chiudere eccessivamente le scapole."},
   A_3B:{c:"3B",n:"Pushdown Tricipiti al Cavo",v:[["Video (30s)","https://www.youtube.com/watch?v=NvZKjiZ8NYc"]],s:"Cavo alto, busto leggermente avanti, gomiti fermi ai fianchi.",e:"Estendi gli avambracci espirando, risali in 3s.",x:"Muovere i gomiti avanti e indietro."},
   A_4A:{c:"4A",n:"Pallof Press ai Cavi (Anti-Rotazione)",u:"rip/lato",v:[["Video (31s)","https://www.youtube.com/watch?v=AH_QZLm_0-s"]],s:"In piedi di fianco al cavo (altezza petto), piedi larghezza spalle, maniglia al centro dello sterno con entrambe le mani.",e:"Spingi le mani dritto avanti in 2s espirando senza far ruotare il busto, ferma 1s a braccia tese, torna al petto in 3s.",x:"Lasciare che il cavo tiri e ruoti spalle o bacino verso la macchina."},
   A_4B:{c:"4B",n:"Plank (Isometria Core)",u:"sec",rstep:5,v:[["Video (42s)","https://www.youtube.com/watch?v=pSHjTRCQxIw"]],s:"Gomiti sotto le spalle su tappetino (o mani su panca per versione piu leggera), corpo in linea retta.",e:"Contrai forte addome e glutei spingendo ombelico verso la colonna, respira lento e regolare per tutto il tempo.",x:"Lasciar cadere il bacino inarcando la bassa schiena o alzare troppo i glutei."},
@@ -246,7 +246,7 @@ const PROFILES={
       A:[
         {p:"Coppia 1 · Gambe (Alterna 1A/1B · 60s)",i:[{id:"S_A_1A",...EX.A_1A,sets:2,min:10,max:12,step:2.5,kg:40},{id:"S_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:20}]},
         {p:"Coppia 2 · Torace & Dorso (Alterna 2A/2B · 60s)",i:[{id:"S_A_2A",...EX.A_2A,sets:2,min:8,max:10,step:2.5,kg:25},{id:"S_A_2B",...EX.A_2B,sets:2,min:8,max:10,step:1,kg:12}]},
-        {p:"Coppia 3 · Spalle & Tricipiti (Alterna 3A/3B · 45s)",i:[{id:"S_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1.25,kg:10},{id:"S_A_3B",...EX.A_3B,sets:2,min:12,max:15,step:1.25,kg:15}]},
+        {p:"Coppia 3 · Spalle Post. & Tricipiti (Alterna 3A/3B · 45s)",i:[{id:"S_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1,kg:5},{id:"S_A_3B",...EX.A_3B,sets:2,min:12,max:15,step:1.25,kg:15}]},
         {p:"Coppia 4 · Core Completo (Pallof + Plank · 45s)",i:[{id:"S_A_4_PP",...EX.A_4A,sets:2,min:10,max:12,step:1.25,kg:7.5},{id:"S_A_4_PL",...EX.A_4B,sets:2,min:30,max:45,step:0,kg:0}]}
       ],
       B:[
@@ -266,7 +266,7 @@ const PROFILES={
       A:[
         {p:"Coppia 1 · Gambe (Stesse macchine · 90s)",i:[{id:"L_A_1A",...EX.A_1A,sets:3,min:10,max:12,step:2.5,kg:30},{id:"L_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:15}]},
         {p:"Coppia 2 · Torace & Dorso (90s)",i:[{id:"L_A_2A",...EX.A_2A,sets:3,min:8,max:12,step:2,kg:15},{id:"L_A_2B",...EX.A_2B,sets:3,min:8,max:12,step:1,kg:8}]},
-        {p:"Coppia 3 · Spalle & Tricipiti (60s)",i:[{id:"L_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1.25,kg:7.5},{id:"L_A_3B",...EX.A_3B,sets:2,min:10,max:12,step:1.25,kg:10}]},
+        {p:"Coppia 3 · Spalle Post. & Tricipiti (60s)",i:[{id:"L_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1,kg:4},{id:"L_A_3B",...EX.A_3B,sets:2,min:10,max:12,step:1.25,kg:10}]},
         {p:"Coppia 4 · Core Completo (Pallof + Plank · 60s)",i:[{id:"L_A_4_PP",...EX.A_4A,sets:2,min:10,max:12,step:1.25,kg:5},{id:"L_A_4_PL",...EX.A_4B,sets:2,min:30,max:45,step:0,kg:0}]}
       ],
       B:[
