@@ -256,7 +256,7 @@ const UI={
     wake:"☀️ Skärm",wakeOn:"Skärm alltid på",wakeOff:"Normal skärm",wakeNo:"Stöds ej",
     week:(w,c)=>`Vecka ${w} · Pass: ${c}`,
     deloadOff:"Deload -30%: AV",deloadOn:"Deload -30%: PÅ",
-    deloadAlert:"⚠️ <strong>Deload-vecka rekommenderas!</strong> Du har gjort 15+ pass. Sänk vikterna med 30% denna vecka för återhämtning.",
+    deloadAlert:"⚠️ <strong>Deload-vecka rekommenderas!</strong> Du har gjort 15+ pass sedan senaste deload. Sänk vikterna med 30% denna vecka för återhämtning.",
     tabA:"PASS A",tabASub:"Leg Press · Chest · Row · Core",
     tabB:"PASS B",tabBSub:"Leg Ext/Curl · Axlar · Lat · Armar",
     breath:"<strong>HIT-regel för Nurlan:</strong> Andas ut vid press/drag (<strong>2 sek</strong>), håll <strong>1 sek</strong>, andas in på vägen tillbaka (<strong>3 sek</strong>). Håll aldrig andan. Första 2 veckorna: lämna <strong>2–3 reps i reserv</strong>.",
@@ -395,7 +395,7 @@ function load(){
 }
 function normalize(){
   if(!state.lang)state.lang="az";
-  if(!state.doneMap)state.doneMap={};if(!state.mobility)state.mobility={};if(!state.logs)state.logs={};
+  if(!state.doneMap)state.doneMap={};if(state.sinceDeload==null)state.sinceDeload=state.completedCount||0;if(!state.history)state.history=[];if(!state.mobility)state.mobility={};if(!state.logs)state.logs={};
   ["A","B"].forEach(w=>WORKOUTS[w].forEach(g=>g.i.forEach(ex=>{
     if(!state.logs[ex.id])state.logs[ex.id]={};
     for(let s=1;s<=ex.sets;s++)if(!state.logs[ex.id]["s"+s])state.logs[ex.id]["s"+s]={kg:ex.kg,reps:ex.min};
@@ -419,7 +419,7 @@ function render(){
   db.textContent=state.deloadMode?t.deloadOn:t.deloadOff;
   db.classList.toggle("active",!!state.deloadMode);
   da.innerHTML=t.deloadAlert;
-  da.classList.toggle("show",state.completedCount>=15&&!state.deloadMode);
+  da.classList.toggle("show",(state.sinceDeload||0)>=15&&!state.deloadMode);
   document.getElementById("tabA").classList.toggle("active",state.currentTab==="A");
   document.getElementById("tabB").classList.toggle("active",state.currentTab==="B");
   document.getElementById("tabATitle").textContent=t.tabA;
@@ -474,7 +474,7 @@ function render(){
       const vids=(ex.v||[]).map(v=>`<button type="button" class="video-btn" onclick="openVideoModal('${v[1]}','${ex.n} · ${t.vidBtn}')">🎥 ${t.vidBtn} (${v[0]})</button>`).join("");
       const timerBtn=ex.u==="sec"?`<button type="button" class="guide-btn" style="border-color:var(--neon);color:var(--neon)" onclick="startRest(${log.s1.reps})">⏱️ ${log.s1.reps}s</button>`:"";
       const card=document.createElement("div");card.className=`ex-card ${done?"is-done":""}`;
-      card.innerHTML=`<div class="ex-header-top"><h3 class="ex-name"><span class="ex-code">${ex.c}</span>${ex.n}</h3><button type="button" class="done-flag-btn ${done?"checked":""}" onclick="toggleDone('${dk}')">${done?t.done:t.todo}</button></div><div class="ex-meta">${t.target} <strong>${ex.sets} ${t.sets} × ${ex.min}-${ex.max} ${uTxt}</strong></div><div class="ex-actions"><button type="button" class="guide-btn" onclick="document.getElementById('g_${dk}').classList.toggle('open')">${t.guideBtn}</button>${timerBtn}${vids}</div><div id="g_${dk}" class="guide-box"><p><span class="g-setup">${t.setup}</span> ${gx.s}</p><p><span class="g-exec">${t.exec}</span> ${gx.e}</p><p><span class="g-err">${t.err}</span> ${gx.x}</p></div><div class="prog-banner ${!state.deloadMode&&allMax&&!isBw?"show":""}">${t.prog(ex.max,uTxt,ex.step,ex.min)}</div><div class="sets-wrap">${setsHtml}</div>`;
+      card.innerHTML=`<div class="ex-header-top"><h3 class="ex-name"><span class="ex-code">${ex.c}</span>${ex.n}</h3><button type="button" class="done-flag-btn ${done?"checked":""}" onclick="toggleDone('${dk}')">${done?t.done:t.todo}</button></div><div class="ex-meta">${t.target} <strong>${ex.sets} ${t.sets} × ${ex.min}-${ex.max} ${uTxt}</strong></div><div class="ex-actions"><button type="button" class="guide-btn" onclick="document.getElementById('g_${dk}').classList.toggle('open')">${t.guideBtn}</button>${timerBtn}<button type="button" class="guide-btn" onclick="openHist('${ex.id}')">📈 ${HT().btn}</button>${vids}</div><div id="g_${dk}" class="guide-box"><p><span class="g-setup">${t.setup}</span> ${gx.s}</p><p><span class="g-exec">${t.exec}</span> ${gx.e}</p><p><span class="g-err">${t.err}</span> ${gx.x}</p></div><div class="prog-banner ${!state.deloadMode&&allMax&&!isBw?"show":""}">${t.prog(ex.max,uTxt,ex.step,ex.min)}</div><div class="sets-wrap">${setsHtml}</div>`;
       cont.appendChild(card);
     });
   });
@@ -483,10 +483,10 @@ function render(){
 function toggleDone(dk){state.doneMap[dk]=!state.doneMap[dk];save();render()}
 function clearDoneFlags(){state.doneMap={};save();render();closeModal();toast(L().toastClear)}
 function selectWorkout(t){state.currentTab=t;save();render()}
-function toggleDeload(){state.deloadMode=!state.deloadMode;save();render()}
+function toggleDeload(){state.deloadMode=!state.deloadMode;if(!state.deloadMode)state.sinceDeload=0;save();render()}
 function toggleMob(id,v){state.mobility[id]=v;save()}
 function upd(id,s,f,d){let v=Math.max(0,Math.round((state.logs[id]["s"+s][f]+d)*100)/100);state.logs[id]["s"+s][f]=v;save();render()}
-function completeWorkout(){state.completedCount++;state.mobility={};state.doneMap={};state.currentTab=state.currentTab==="A"?"B":"A";save();render();window.scrollTo({top:0,behavior:"smooth"});toast(L().savedNext+state.currentTab)}
+function completeWorkout(){recordHistory();state.completedCount++;if(!state.deloadMode)state.sinceDeload=(state.sinceDeload||0)+1;state.mobility={};state.doneMap={};state.currentTab=state.currentTab==="A"?"B":"A";save();render();window.scrollTo({top:0,behavior:"smooth"});toast(L().savedNext+state.currentTab)}
 
 let actx=null;
 function beep(f=600,d=.08){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
@@ -517,7 +517,39 @@ function exportData(){const a=document.createElement("a");a.href=URL.createObjec
 function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;normalize();save();render();closeModal();toast(L().toastImp)}}catch(x){alert(L().badFile)}};r.readAsText(e.target.files[0])};i.click()}
 function resetAllData(){if(confirm(L().confirmReset)){localStorage.removeItem(KEY);localStorage.removeItem(TKEY);location.reload()}}
 
-load();render();stopRest();resetCardio();
+function HPS(){return state}function HW(){return WORKOUTS}
+const HTX={az:{btn:"Tarixçə",empty:"Hələ qeyd yoxdur.",close:"Bağla",sessions:"məşq",chartKg:"Maks. çəki (kq)",chartReps:"Maks. dəyər",dl:"yüngül"},sv:{btn:"Historik",empty:"Ingen historik än – den fylls på varje gång du avslutar och sparar ett pass.",close:"Stäng",sessions:"pass",chartKg:"Högsta vikt per pass (kg)",chartReps:"Högsta värde per pass",dl:"deload"}};
+function HT(){return HTX[state.lang]||HTX.az}
+
+/* ===== Storico sedute, timer ripresi, schermo acceso ===== */
+function recordHistory(){const ps=HPS(),tab=ps.currentTab,e={d:new Date().toISOString().slice(0,10),t:tab,dl:!!ps.deloadMode,x:{}};
+  HW()[tab].forEach(g=>g.i.forEach(ex=>{const l=ps.logs[ex.id];if(!l)return;e.x[ex.id]=[];for(let s=1;s<=ex.sets;s++){const v=l["s"+s];if(v)e.x[ex.id].push([v.kg,v.reps])}}));
+  ps.history=(ps.history||[]).concat(e).slice(-500)}
+function findEx(id){for(const w of ["A","B"])for(const g of HW()[w])for(const ex of g.i)if(ex.id===id)return ex;return null}
+function openHist(id){const t=HT(),ex=findEx(id),ps=HPS();if(!ex)return;
+  const bw=ex.step===0,un=ex.u==="sec"?"s":"",rows=(ps.history||[]).filter(h=>h.x&&h.x[id]&&h.x[id].length);
+  let m=document.getElementById("histModal");
+  if(!m){m=document.createElement("div");m.id="histModal";m.className="modal-backdrop";m.onclick=ev=>{if(ev.target===m)m.classList.remove("open")};document.body.appendChild(m)}
+  let body;
+  if(!rows.length)body=`<p style="color:var(--muted)">${t.empty}</p>`;
+  else{
+    const pts=rows.slice(-30).map(h=>Math.max(...h.x[id].map(s=>bw?s[1]:s[0])));
+    const W=300,H=120,P=14,mn=Math.min(...pts),mx=Math.max(...pts),rg=(mx-mn)||1;
+    const xy=pts.map((v,i)=>[P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)),H-P-(v-mn)*(H-2*P)/rg]);
+    const svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--surface-2);border-radius:10px;margin-bottom:6px"><polyline fill="none" stroke="var(--neon)" stroke-width="3" stroke-linejoin="round" points="${xy.map(p=>p.join(",")).join(" ")}"/>${xy.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="var(--neon)"/>`).join("")}<text x="${P}" y="12" fill="#a1a1aa" font-size="11">max ${mx}${bw?un:" kg"}</text><text x="${P}" y="${H-3}" fill="#a1a1aa" font-size="11">min ${mn}${bw?un:" kg"}</text></svg>`;
+    const list=rows.slice(-15).reverse().map(h=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-small)"><span style="color:var(--muted);white-space:nowrap">${h.d.slice(8,10)}/${h.d.slice(5,7)}/${h.d.slice(2,4)}${h.dl?` <span style="color:var(--warn)">${t.dl}</span>`:""}</span><span style="text-align:right;font-variant-numeric:tabular-nums">${h.x[id].map(s=>bw?s[1]+un:s[0]+"×"+s[1]).join(" · ")}</span></div>`).join("");
+    body=`<div style="font-size:var(--fs-micro);color:var(--muted);margin-bottom:4px">${bw?t.chartReps:t.chartKg} · ${rows.length} ${t.sessions}</div>${svg}${list}`}
+  m.innerHTML=`<div class="modal"><h3>📈 ${ex.n}</h3>${body}<button class="modal-btn" style="margin-top:12px;background:var(--neon);color:#050505;border:none" onclick="document.getElementById('histModal').classList.remove('open')">${t.close}</button></div>`;
+  m.classList.add("open")}
+function initTimers(){
+  if(tState.restEnd&&tState.restEnd>Date.now()){tickRest();rInt=setInterval(tickRest,250)}else stopRest();
+  if(tState.cardioEnd&&tState.cardioEnd>Date.now()){tickCa();caInt=setInterval(tickCa,250)}
+  else{const p=tState.cardioPaused,wasRunning=!!tState.cardioEnd;resetCardio();const base=tState.cardioPaused;
+    if(!wasRunning&&p>0&&p<base){tState.cardioPaused=p;saveT();document.getElementById("cardioDisplay").textContent=fmt(p)}}}
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return;
+  if(wl&&wl.released){try{wl=await navigator.wakeLock.request("screen")}catch(e){wl=null;document.getElementById("wakeBtn").classList.remove("active")}}
+  if(tState.restEnd)tickRest();if(tState.cardioEnd)tickCa()});
+load();render();initTimers();
 </script>
 </body>
 </html>
