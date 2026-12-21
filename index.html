@@ -295,6 +295,10 @@ function load(){
     const tr=localStorage.getItem(TKEY);
     if(tr)tState={...tState,...JSON.parse(tr)};
   }catch(e){}
+  normalize();
+}
+function normalize(){
+  if(!state.profiles)state.profiles={};if(!state.profiles[state.activeProfile])state.activeProfile="simone";
   ["simone","leone"].forEach(k=>{
     if(!state.profiles[k])state.profiles[k]={currentTab:"A",completedCount:0,deloadMode:false,mobility:{},doneMap:{},logs:{}};
     const ps=state.profiles[k];
@@ -393,7 +397,7 @@ async function toggleWakeLock(){const b=document.getElementById("wakeBtn");if(!(
 function openModal(){document.getElementById("settingsModal").classList.add("open")}
 function closeModal(){document.getElementById("settingsModal").classList.remove("open")}
 function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="gym_hit_backup.json";a.click();toast("Backup scaricato")}
-function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.profiles){state=p;load();save();render();closeModal();toast("Ripristinato!")}}catch(x){alert("File non valido")}};r.readAsText(e.target.files[0])};i.click()}
+function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.profiles){state=p;normalize();save();render();closeModal();toast("Ripristinato!")}}catch(x){alert("File non valido")}};r.readAsText(e.target.files[0])};i.click()}
 function resetAllData(){if(confirm("Azzerare tutti i dati?")){localStorage.removeItem(KEY);localStorage.removeItem(TKEY);location.reload()}}
 
 load();render();stopRest();resetCardio();

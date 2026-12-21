@@ -263,6 +263,9 @@ function load(){
     const tr=localStorage.getItem(TKEY);
     if(tr)tState={...tState,...JSON.parse(tr)};
   }catch(e){}
+  normalize();
+}
+function normalize(){
   if(!state.doneMap)state.doneMap={};if(!state.mobility)state.mobility={};if(!state.logs)state.logs={};
   ["A","B"].forEach(w=>WORKOUTS[w].forEach(g=>g.i.forEach(ex=>{
     if(!state.logs[ex.id])state.logs[ex.id]={};
@@ -343,7 +346,7 @@ async function toggleWakeLock(){const b=document.getElementById("wakeBtn");if(!(
 function openModal(){document.getElementById("settingsModal").classList.add("open")}
 function closeModal(){document.getElementById("settingsModal").classList.remove("open")}
 function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="gym_hit_francesco_backup.json";a.click();toast("Backup scaricato")}
-function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;load();save();render();closeModal();toast("Ripristinato!")}}catch(x){alert("File non valido")}};r.readAsText(e.target.files[0])};i.click()}
+function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;normalize();save();render();closeModal();toast("Ripristinato!")}}catch(x){alert("File non valido")}};r.readAsText(e.target.files[0])};i.click()}
 function resetAllData(){if(confirm("Azzerare tutti i dati?")){localStorage.removeItem(KEY);localStorage.removeItem(TKEY);location.reload()}}
 
 load();render();stopRest();resetCardio();

@@ -391,6 +391,9 @@ function load(){
     const r=localStorage.getItem(KEY);if(r)state={...state,...JSON.parse(r)};
     const tr=localStorage.getItem(TKEY);if(tr)tState={...tState,...JSON.parse(tr)};
   }catch(e){}
+  normalize();
+}
+function normalize(){
   if(!state.lang)state.lang="az";
   if(!state.doneMap)state.doneMap={};if(!state.mobility)state.mobility={};if(!state.logs)state.logs={};
   ["A","B"].forEach(w=>WORKOUTS[w].forEach(g=>g.i.forEach(ex=>{
@@ -511,7 +514,7 @@ async function toggleWakeLock(){const t=L(),b=document.getElementById("wakeBtn")
 function openModal(){document.getElementById("settingsModal").classList.add("open")}
 function closeModal(){document.getElementById("settingsModal").classList.remove("open")}
 function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.download="gym_hit_nurlan_backup.json";a.click();toast(L().toastExp)}
-function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;load();save();render();closeModal();toast(L().toastImp)}}catch(x){alert(L().badFile)}};r.readAsText(e.target.files[0])};i.click()}
+function importData(){const i=document.createElement("input");i.type="file";i.accept="application/json";i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p&&p.logs){state=p;normalize();save();render();closeModal();toast(L().toastImp)}}catch(x){alert(L().badFile)}};r.readAsText(e.target.files[0])};i.click()}
 function resetAllData(){if(confirm(L().confirmReset)){localStorage.removeItem(KEY);localStorage.removeItem(TKEY);location.reload()}}
 
 load();render();stopRest();resetCardio();
