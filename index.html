@@ -163,6 +163,7 @@ body.profile-leone .ex-card.is-done{background:linear-gradient(180deg,rgba(56,18
       <button class="d-btn" onclick="setCardioDuration(300)">5 min</button>
       <button class="d-btn" onclick="setCardioDuration(480)">8 min (Std)</button>
       <button class="d-btn" onclick="setCardioDuration(600)">10 min</button>
+<button class="d-btn" onclick="setCardioDuration(720)">12 min</button>
     </div>
     <div class="cardio-controls">
       <div id="cardioDisplay" class="cardio-time">08:00</div>
@@ -239,20 +240,20 @@ const PROFILES={
   simone:{
     label:"Simone",sub:"Profilo Simone · Forza & Resistenza",
     subA:"Leg Press · Lying Curl · Chest · Pallof & Plank",subB:"Squat · Lying Curl · Spalle · Lat · Alzate",
-    breath:"<strong>Regola Simone:</strong> Espira in spinta/tirata, inspira in discesa (<strong>3 sec</strong>). No Valsalva. Fermati a <strong>1-2 rip</strong> dal cedimento.",
-    cardio:true,deload:true,rest:[60,45],
-    rules:"<p><strong>1. Margine (1-2 RIR):</strong> Fermati 1-2 rip prima che il movimento perda pulizia.</p><p><strong>2. Doppia Progressione:</strong> Quando chiudi il max rip in entrambe le serie, aumenta il peso e riparti dal minimo.</p>",
+    breath:"<strong>Regola Simone:</strong> Espira in spinta/tirata, inspira in discesa (<strong>3 sec</strong>). No Valsalva. Fermati a <strong>1-2 rip</strong> dal cedimento. Solo dove indicato, l'<strong>ultima serie</strong> può arrivare a cedimento (opzionale, mai su Leg Press, Squat o spinte).",
+    cardio:true,cardioMin:{A:480,B:720},deload:true,rest:[60,45],
+    rules:"<p><strong>1. Margine (1-2 RIR):</strong> Fermati 1-2 rip prima che il movimento perda pulizia.</p><p><strong>2. Doppia Progressione:</strong> Quando chiudi il max rip in tutte le serie, aumenta il peso e riparti dal minimo.</p>",
     w:{
       A:[
-        {p:"Coppia 1 · Gambe (Alterna 1A/1B · 60s)",i:[{id:"S_A_1A",...EX.A_1A,sets:2,min:10,max:12,step:2.5,kg:40},{id:"S_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:20}]},
-        {p:"Coppia 2 · Torace & Dorso (Alterna 2A/2B · 60s)",i:[{id:"S_A_2A",...EX.A_2A,sets:2,min:8,max:10,step:2.5,kg:25},{id:"S_A_2B",...EX.A_2B,sets:2,min:8,max:10,step:1,kg:12}]},
-        {p:"Coppia 3 · Spalle Post. & Tricipiti (Alterna 3A/3B · 45s)",i:[{id:"S_A_3A",...EX.A_3A,sets:2,min:12,max:15,step:1,kg:5},{id:"S_A_3B",...EX.A_3B,sets:2,min:12,max:15,step:1.25,kg:15}]},
+        {p:"Coppia 1 · Gambe (Alterna 1A/1B · 60s)",i:[{id:"S_A_1A",...EX.A_1A,sets:3,min:10,max:12,step:2.5,kg:40},{id:"S_B_1B",...EX.B_1B,fail:true,sets:2,min:10,max:12,step:2.5,kg:20}]},
+        {p:"Coppia 2 · Torace & Dorso (Alterna 2A/2B · 60s)",i:[{id:"S_A_2A",...EX.A_2A,sets:3,min:8,max:10,step:2.5,kg:25},{id:"S_A_2B",...EX.A_2B,sets:3,min:8,max:10,step:1,kg:12}]},
+        {p:"Coppia 3 · Spalle Post. & Tricipiti (Alterna 3A/3B · 45s)",i:[{id:"S_A_3A",...EX.A_3A,fail:true,sets:2,min:12,max:15,step:1,kg:5},{id:"S_A_3B",...EX.A_3B,fail:true,sets:2,min:12,max:15,step:1.25,kg:15}]},
         {p:"Coppia 4 · Core Completo (Pallof + Plank · 45s)",i:[{id:"S_A_4_PP",...EX.A_4A,sets:2,min:10,max:12,step:1.25,kg:7.5},{id:"S_A_4_PL",...EX.A_4B,sets:2,min:30,max:45,step:0,kg:0}]}
       ],
       B:[
-        {p:"Coppia 1 · Gambe Funzionali (Alterna 1A/1B · 60s)",i:[{id:"S_B_1A",...EX.B_1A,sets:2,min:10,max:12,step:2,kg:12},{id:"S_B_1B",...EX.B_1B,sets:2,min:10,max:12,step:2.5,kg:20}]},
-        {p:"Coppia 2 · Spinta & Tirata Verticale (60s)",i:[{id:"S_B_2A",...EX.B_2A,sets:2,min:8,max:10,step:2.5,kg:15},{id:"S_B_2B",...EX.B_2B,sets:2,min:8,max:12,step:2.5,kg:30}]},
-        {p:"Coppia 3 · Deltoidi, Braccia & Polpacci (60s)",i:[{id:"S_B_3A",...EX.B_3A,sets:2,min:12,max:15,step:1,kg:5},{id:"S_B_3B",...EX.B_3B,sets:2,min:10,max:12,step:1,kg:8}]}
+        {p:"Coppia 1 · Gambe Funzionali (Alterna 1A/1B · 60s)",i:[{id:"S_B_1A",...EX.B_1A,sets:3,min:10,max:12,step:2,kg:12},{id:"S_B_1B",...EX.B_1B,fail:true,sets:2,min:10,max:12,step:2.5,kg:20}]},
+        {p:"Coppia 2 · Spinta & Tirata Verticale (60s)",i:[{id:"S_B_2A",...EX.B_2A,sets:3,min:8,max:10,step:2.5,kg:15},{id:"S_B_2B",...EX.B_2B,sets:3,min:8,max:12,step:2.5,kg:30}]},
+        {p:"Coppia 3 · Deltoidi, Braccia & Polpacci (60s)",i:[{id:"S_B_3A",...EX.B_3A,fail:true,sets:2,min:12,max:15,step:1,kg:5},{id:"S_B_3B",...EX.B_3B,sets:2,min:10,max:12,step:1,kg:8}]}
       ]
     }
   },
@@ -305,7 +306,7 @@ function normalize(){
     if(!ps.doneMap)ps.doneMap={};if(ps.sinceDeload==null)ps.sinceDeload=ps.completedCount||0;if(!ps.history)ps.history=[];if(!ps.mobility)ps.mobility={};if(!ps.logs)ps.logs={};
     ["A","B"].forEach(w=>PROFILES[k].w[w].forEach(g=>g.i.forEach(ex=>{
       if(!ps.logs[ex.id])ps.logs[ex.id]={};
-      for(let s=1;s<=ex.sets;s++)if(!ps.logs[ex.id]["s"+s])ps.logs[ex.id]["s"+s]={kg:ex.kg,reps:ex.min};
+      for(let s=1;s<=ex.sets;s++)if(!ps.logs[ex.id]["s"+s]){const pv=ps.logs[ex.id]["s"+(s-1)];ps.logs[ex.id]["s"+s]=pv?{kg:pv.kg,reps:pv.reps}:{kg:ex.kg,reps:ex.min}}
     })));
   });
 }
@@ -315,7 +316,8 @@ function openVideoModal(url,title){
 }
 function closeVideoModal(){document.getElementById("videoModal").classList.remove("open");document.getElementById("videoIframe").src=""}
 
-function render(){
+let _cardioTab=null;
+function render(){syncCardio();
   const ps=getS(),pc=getC(),isL=state.activeProfile==="leone",col=isL?"#38bdf8":"#95D600";
   document.body.classList.toggle("profile-leone",isL);
   ["logoArc","logoTop","logoBot"].forEach((id,idx)=>document.getElementById(id).setAttribute(idx===0?"stroke":"fill",col));
@@ -349,7 +351,7 @@ function render(){
         const sd=log["s"+s];if(sd.reps<ex.max)allMax=false;
         const dKg=(Math.round(sd.kg*0.7*2)/2).toFixed(1).replace(/\.0$/,"");
         const kgBox=isBw?"":`<div class="stepper-group"><div class="stepper-label">Peso (kg)</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',-${ex.step})">−</button><div class="step-val">${sd.kg}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'kg',${ex.step})">+</button></div></div>`;
-        setsHtml+=`<div class="set-row"><div class="set-head"><span>SERIE ${s} ${unit==="sec"?"(Tenuta)":(isL?"(2-3 RIR)":"(1-2 RIR)")}</span>${ps.deloadMode&&!isBw?`<span class="deload-target">Scarico: ${dKg} kg</span>`:""}</div><div class="controls-grid" style="${isBw?"grid-template-columns:1fr":""}">${kgBox}<div class="stepper-group"><div class="stepper-label">${repLabel}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',-${rstep})">−</button><div class="step-val">${sd.reps}${unit==="sec"?"s":""}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',${rstep})">+</button></div></div></div></div>`;
+        setsHtml+=`<div class="set-row"><div class="set-head"><span>SERIE ${s} ${unit==="sec"?"(Tenuta)":(isL?"(2-3 RIR)":(ex.fail&&s===ex.sets?"(Cedimento opzionale)":"(1-2 RIR)"))}</span>${ps.deloadMode&&!isBw?`<span class="deload-target">Scarico: ${dKg} kg</span>`:""}</div><div class="controls-grid" style="${isBw?"grid-template-columns:1fr":""}">${kgBox}<div class="stepper-group"><div class="stepper-label">${repLabel}</div><div class="stepper-controls"><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',-${rstep})">−</button><div class="step-val">${sd.reps}${unit==="sec"?"s":""}</div><button class="step-btn" onclick="upd('${ex.id}',${s},'reps',${rstep})">+</button></div></div></div></div>`;
       }
       const vids=(ex.v||[]).map(v=>`<button type="button" class="video-btn" onclick="openVideoModal('${v[1]}','${ex.n} · ${v[0]}')">🎥 ${v[0]}</button>`).join("");
       const timerBtn=unit==="sec"?`<button type="button" class="guide-btn" style="border-color:var(--neon);color:var(--neon)" onclick="startRest(${log.s1.reps})">⏱️ Timer ${log.s1.reps}s</button>`:"";
@@ -365,6 +367,7 @@ function render(){
 function toggleDone(dk){const ps=getS();ps.doneMap[dk]=!ps.doneMap[dk];save();render()}
 function clearDoneFlags(){getS().doneMap={};save();render();closeModal();toast("Flag azzerati")}
 function switchProfile(k){state.activeProfile=k;stopRest();resetCadence();save();render();toast("Profilo: "+PROFILES[k].label)}
+function syncCardio(){const pc=getC(),t=getS().currentTab;const k=state.activeProfile+t;if(_cardioTab===k)return;_cardioTab=k;if(pc.cardioMin&&!tState.cardioEnd&&tState.cardioDef!==pc.cardioMin[t])setCardioDuration(pc.cardioMin[t])}
 function selectWorkout(t){getS().currentTab=t;save();render()}
 function toggleDeload(){const ps=getS();ps.deloadMode=!ps.deloadMode;if(!ps.deloadMode)ps.sinceDeload=0;save();render()}
 function toggleMob(id,v){getS().mobility[id]=v;save()}
